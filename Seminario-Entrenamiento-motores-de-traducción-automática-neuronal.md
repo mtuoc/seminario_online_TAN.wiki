@@ -1,3 +1,5 @@
+* Seminario Entrenamiento motores de traducción automática neuronal *
+
 Este es el Wiki del seminario online sobre entrenaminento de motores de traducción automática neuronal, organizado por la Universitat Oberta de Catalunya.
 
 **Inscripción en el seminario (edición 2024):**
