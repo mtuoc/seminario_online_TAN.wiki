@@ -2,7 +2,7 @@ Este es el Wiki del seminario online sobre entrenaminento de motores de traducci
 
 **Inscripción en el seminario (edición 2024):**
 
-
+Para inscribirte en el seminario accede al [Grupo de Google](https://groups.google.com/u/1/g/seminario-tan-uoc-2024/settings) y solicita unirte al grupo.
 
 **Calendario del seminario (edición 2024):**
 
