@@ -2,7 +2,9 @@ Este es el Wiki del seminario online sobre entrenaminento de motores de traducci
 
 El seminario se organiza en una tarea semanal, que puede suponer entre 2 y 3 horas de trabajo para completarla. Al final del seminario los participantes habrán tenido la oportunidad de entrenar un sistema real y evaluarlo. Los participantes podrán escoger el par de lenguas y temática que deseen, o bien trabajar con las que se propongan como ejemplo.
 
-El seminario se impartirá en castallano, pero algunos de los materiales escritos pueden estar escritos en inglés, por lo que se requiere un cierto nivel de comprensión edl ingles.
+El seminario se impartirá en castallano, pero algunos de los materiales escritos pueden estar escritos en inglés, por lo que se requiere un cierto nivel de comprensión del ingles.
+
+Este seminario se organiza en el marco del proyecto TAN-IBE: Neural Machine Translation for the romance languages of the Iberian Peninsula (Research project founded by the Spanish Ministry of Science and Innovation PROYECTOS DE GENERACIÓN DE CONOCIMIENTO 2021. MODALIDAD: INVESTIGACIÓN ORIENTADA TIPO B Referència: PID2021-124663OB-I00)
 
 **Inscripción en el seminario (edición 2024):**
 
