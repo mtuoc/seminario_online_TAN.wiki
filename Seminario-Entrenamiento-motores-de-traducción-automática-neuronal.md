@@ -6,6 +6,9 @@ El seminario se impartirá en castallano, pero algunos de los materiales escrito
 
 Este seminario se organiza en el marco del proyecto TAN-IBE: Neural Machine Translation for the romance languages of the Iberian Peninsula (Research project founded by the Spanish Ministry of Science and Innovation PROYECTOS DE GENERACIÓN DE CONOCIMIENTO 2021. MODALIDAD: INVESTIGACIÓN ORIENTADA TIPO B Referència: PID2021-124663OB-I00)
 
+[**Vídeo de presentación del seminario**](https://youtu.be/WiIu7i2FEu0)
+
+
 **Inscripción en el seminario (edición 2024):**
 
 Para inscribirte en el seminario escribe un correo electrónico a Antoni Oliver: aoliverg@uoc.edu
