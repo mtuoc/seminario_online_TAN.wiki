@@ -37,4 +37,9 @@ No confundáis editores de texto con procesadores de texto (como Microsoft Word,
 # 4. Utilizar Linux en tu ordenador
 ## 4.1. ¿Porqué necesitamos trabajar en un terminal Unix/Linux?
 
+El primer punto que va a generar algo de incomodidad en algunos participantes en este seminario es la necesidad de realizar la mayoría de las acciones (aunque no todas) en un Terminal bajo comandos de Unix (es decir, un Terminal de Linux o Mac). Voy a exponer algunos de los motivos principales:
+
+* El sistema operativo Unix hace un tratamiento muy eficiente de archivos grandes y el propio sistema operativo despone de comandos para el procesamiento básico de archivos de texto. Dado que los corpus paralelos con los que trabajemos estarán en formato texto, esta capacidad de tratar archivos grandes nos será de gran ayuda.
+* La mayoría de herramientas que utilizaremos se han desarrollado en entornos Linux y funcionan boen en este sistema operativo. Muchas de las herramientas (aunque no todas) funcionan también en Windows o Mac.
+* La mayoría de herramientas que utilizaremos no disponen de interfaz gráfica de usuario y funcionan únicamente en terminal. 
 
