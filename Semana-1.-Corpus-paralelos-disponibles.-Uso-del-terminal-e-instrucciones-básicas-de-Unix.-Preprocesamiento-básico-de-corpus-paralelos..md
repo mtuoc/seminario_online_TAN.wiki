@@ -16,3 +16,8 @@ Esta semana aconsejo leer unos materiales docentes de la UOC que he preparado pa
 
 Estos materiales tienen un repositorio de Github asociado: [https://github.com/aoliverg/materiales-TAN](https://github.com/aoliverg/materiales-TAN) donde hay una serie de programas que permiten hacer algunos experimentos con redes neuronales y embeddins que son interesantes. Durante esta semana los comentaré por si alguien quiere hacerlos.
 
+# Repositorio de corpus paralelos: Opus Corpora
+
+Para entrenar sistemas TAN necesitaremos disponer de un corpus paralelo de tamaño suficiente. Existen diversos repositorios en Internet de donde podemos obtener corpus paralelos para diversos pares de lenguas y especialidades. Hay un repositorio que destaca principalmente: [Opus Corpora](https://opus.nlpl.eu/). Acceded a este recurso e inspeccionadlo detenidamente. Como veréis, hay un buscador donde podéis poner la lengua de partida y la de llegada. Si ponés de partida Inglés y de llegada Español, y observad cuántos corpus salen. Os aparece una tabla con estadísticas básicas de número de segmentos y tokens. Es importante que cada nombre de corpus es un enlace y al clicar váis a una página donde se explican los detalles del corpus especificado.
+
+
