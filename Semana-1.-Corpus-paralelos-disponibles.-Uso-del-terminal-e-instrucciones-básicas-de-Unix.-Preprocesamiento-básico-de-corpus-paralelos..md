@@ -14,7 +14,7 @@ Esta primera semana del seminario vamos a hacer las siguientes actividades:
 
 Esta semana aconsejo leer unos materiales docentes de la UOC que he preparado para diversas asignaturas: [La traducción automática neuronal](https://github.com/mtuoc/seminario_online_TAN/blob/main/semana_1/Traducci%C3%B3%20autom%C3%A0tica%20neuronal-rev-spa.pdf). Creo que es una buena introducción a las redes neuronales y a los sistemas de traducción automática neuronal.
 
-Estos materiales tienen un repositorio de Github asociado: [https://github.com/aoliverg/materiales-TAN](https://github.com/aoliverg/materiales-TAN) donde hay una serie de programas que permiten hacer algunos experimentos con redes neuronales y embeddins que son interesantes. Durante esta semana los comentaré por si alguien quiere hacerlos.
+Estos materiales tienen un repositorio de Github asociado: [https://github.com/aoliverg/materiales-TAN](https://github.com/aoliverg/materiales-TAN) donde hay una serie de programas que permiten hacer algunos experimentos con redes neuronales y embeddins que son interesantes. Durante esta semana los comentaré por si alguien quiere hacerlos. Antes de hacerlos, mirad un poco más adelante donde hablo de Python.
 
 # Repositorio de corpus paralelos: Opus Corpora
 
@@ -25,5 +25,15 @@ Un aspecto muy importante a tener en cuenta sobre estos corpus es que la lengua 
 Otro aspecto es que algunos de los corpus son realmente enormes y la descarga necesita bastante tiempo y necesitas además bastante disco duro en el ordenador.
 
 Ahora bajad algun corpus pequeño, por ejemplo el EMEA con poco más de 1M de segmentos (no bajéis ahora el ELRC-EMEA, que es mucho más grande. Veréis que lo podéis bajar en formato Moses y en formato TMX. Bajad los dos formatos, descomprimid los archivos si es necesario y observad (abriéndolo en un buen editor de textos (un poco más adelante pongo algunos consejos sobre qué editores de texto son adecuados). NO hagáis esto con corpus de mucho más de 1M segmentos, ya que seguramente se os colgará el editor.
+
+## Sobre buenos editores de texto
+
+No confundáis editores de texto con procesadores de texto (como Microsoft Word, Open/Libre Office Documents, etc.) Para abrir los archivos de corpus, scripts, etc. que utilizaremos en este curso utilizad un buen editor de textos:
+
+* Para Windows una muy buena opción y de software libre es: [Notepad++](https://notepad-plus-plus.org/). NO utilicéis el bloc de notas que viene por defecto en Windows.
+* Para Linux una buena opción és Geany.
+* Para Mac, el editor que viene por defecto, Edit, es adecuado para lo que tenemos que hacer en el curso.
+
+
 
 
