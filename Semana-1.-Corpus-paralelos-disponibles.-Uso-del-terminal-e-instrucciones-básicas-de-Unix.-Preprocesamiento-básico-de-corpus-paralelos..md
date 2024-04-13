@@ -16,7 +16,7 @@ Esta semana aconsejo leer unos materiales docentes de la UOC que he preparado pa
 
 Estos materiales tienen un repositorio de Github asociado: [https://github.com/aoliverg/materiales-TAN](https://github.com/aoliverg/materiales-TAN) donde hay una serie de programas que permiten hacer algunos experimentos con redes neuronales y embeddins que son interesantes. Durante esta semana los comentaré por si alguien quiere hacerlos. Antes de hacerlos, mirad un poco más adelante donde hablo de Python.
 
-# Repositorio de corpus paralelos: Opus Corpora
+# 3. Repositorio de corpus paralelos: Opus Corpora
 
 Para entrenar sistemas TAN necesitaremos disponer de un corpus paralelo de tamaño suficiente. Existen diversos repositorios en Internet de donde podemos obtener corpus paralelos para diversos pares de lenguas y especialidades. Hay un repositorio que destaca principalmente: [Opus Corpora](https://opus.nlpl.eu/). Acceded a este recurso e inspeccionadlo detenidamente. Como veréis, hay un buscador donde podéis poner la lengua de partida y la de llegada. Si ponés de partida Inglés y de llegada Español, y observad cuántos corpus salen. Os aparece una tabla con estadísticas básicas de número de segmentos y tokens. Es importante que cada nombre de corpus es un enlace y al clicar váis a una página donde se explican los detalles del corpus especificado.
 
@@ -34,6 +34,7 @@ No confundáis editores de texto con procesadores de texto (como Microsoft Word,
 * Para Linux una buena opción és Geany.
 * Para Mac, el editor que viene por defecto, Edit, es adecuado para lo que tenemos que hacer en el curso.
 
-
+# 4. Utilizar Linux en tu ordenador
+## 4.1. ¿Porqué necesitamos trabajar en un terminal Unix/Linux?
 
 
