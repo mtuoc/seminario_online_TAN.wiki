@@ -41,5 +41,8 @@ El primer punto que va a generar algo de incomodidad en algunos participantes en
 
 * El sistema operativo Unix hace un tratamiento muy eficiente de archivos grandes y el propio sistema operativo despone de comandos para el procesamiento básico de archivos de texto. Dado que los corpus paralelos con los que trabajemos estarán en formato texto, esta capacidad de tratar archivos grandes nos será de gran ayuda.
 * La mayoría de herramientas que utilizaremos se han desarrollado en entornos Linux y funcionan boen en este sistema operativo. Muchas de las herramientas (aunque no todas) funcionan también en Windows o Mac.
-* La mayoría de herramientas que utilizaremos no disponen de interfaz gráfica de usuario y funcionan únicamente en terminal. 
+* La mayoría de herramientas que utilizaremos no disponen de interfaz gráfica de usuario y funcionan únicamente en terminal. Hay dos razones principales para esto: (1) el desarrollo de interfaces gráficas de usuario lleva mucho tiempo; (2) los programas en terminal se pueden ejecutar fácilmente desde otros scripts, lo que facilita enormemente la automatización de tareas.
+* En entornos reales se trabaja con servidores potentes a los que nos conectamos remotamente deste un terminal, con lo que nuestro terminal se convertirá en el propio terminal del servidor.
+
+Pero no os preocupéis, aprender el uso del terminal y las instrucciones básicas de Unix es fácil y es con lo que empezaremos en este seminario. Al final del seminario seréis unos expertors en el uso de un terminal Unix.
 
