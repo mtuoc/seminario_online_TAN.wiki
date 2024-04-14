@@ -63,7 +63,7 @@ Vamos a comentar brevemente cada una de estas opciones a continuaciónm
 Evidentemente, la mejor opción para disponer de un terminal Linux es disponer de un ordenador con Linux instalado. Es posible adquirir ordenadores con Linux instalado (con lo que te ahorras algo de dinero en la adquisición del sistema operativo propietario). Pero también es posible que tengáis acceso a algún ordenador algo obsoleto que ya no utilicéis y esté cogiendo polvo en algún rincón. Si es así, es el momento de darle una nueva vida a este ordenador e instalarle alguna distribución de Linux. Dos buenas opciones, dependiendo de si el ordenador es muy antiguo o no, son las que os pongo a continuación. Pero cualquier distribución va a servir sin problemas:
 
 * Si el ordenador no es demasiado antiguo y dispone al menos de 4 GB de Ram: [Ubuntu 22.04](https://releases.ubuntu.com/jammy/). [Tutorial de instalación](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview)
-* Si el ordenador es más obsoleto se puede optar por instalar una distribución más ligera, como por ejemplo [Xubuntu](https://xubuntu.org/) .[Tutorial de instalación](https://linuxsimply.com/linux-basics/os-installation/single-os/xubuntu/)
+* Si el ordenador es más obsoleto se puede optar por instalar una distribución más ligera, como por ejemplo [Xubuntu](https://xubuntu.org/). [Tutorial de instalación](https://linuxsimply.com/linux-basics/os-installation/single-os/xubuntu/)
 
 ### 4.2.b Tener un ordenador Mac
 
