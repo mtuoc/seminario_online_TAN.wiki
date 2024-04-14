@@ -73,6 +73,13 @@ Si trabajas con un ordenador con sistema operativo Mac puedes utilizar el termin
 
 A partir de la versión 10 de Windows existe la posibilidad de instalar un subsistema de Linux de forma nativa como si fuese una aplicación más del Microsoft Store. La instalación es muy sencilla, pero en algunos ordenadores pueden surgir problemas de configuración. Todos estos problemas están bien documentados y buscando en Internet por el código de error que aparece suele ser suficiente para solucionar todos estos problemas.
 
+Así pues, para instalarlo hay dos opciones:
+
+* Buscar en la Microsoft Store una distribución de Linux, por ejemplo Ubuntu 22.04. Si tienes disponible Microsoft Store, utiliza esta opción e instálala directamente desde aquí.
+* Si no tienes disponible Microsoft Store puedes optar por una instalación manual. Sigue las instrucciones de [Instalación de Linux en Windows con WSL](https://learn.microsoft.com/es-es/windows/wsl/install)
+
+
+Una vez instalado, pon en marcha WSL y, si todo funciona bien, os pedirá un usuario y contraseña de administrador. Recordad estos datos ya que serán necesarios. Cuando pones la contraseña no aparece nada en pantalla, pero sí que estás escribiendo. Después te hace repetir la contraseña.
 
 
 ### 4.2.d Utilizar máquinas virtuales
