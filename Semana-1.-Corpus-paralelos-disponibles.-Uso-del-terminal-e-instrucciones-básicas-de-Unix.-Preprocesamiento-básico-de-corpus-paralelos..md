@@ -46,3 +46,27 @@ El primer punto que va a generar algo de incomodidad en algunos participantes en
 
 Pero no os preocupéis, aprender el uso del terminal y las instrucciones básicas de Unix es fácil y es con lo que empezaremos en este seminario. Al final del seminario seréis unos expertors en el uso de un terminal Unix.
 
+## 4.2 Opciones para tener un terminal Unix
+
+Disponemos de diversas opciones para tener a nuestra disposición un terminal Unix:
+
+* Tener un ordenador con Linux instalado
+* Tener un ordenador Mac
+* En Windows (10 o superior) instalar WSL (Windows Subsystem for Linux)
+* Utilizar máquinas virtuales
+* Conectarte a un servidor Linux remoto
+
+Vamos a comentar brevemente cada una de estas opciones a continuaciónm
+
+### 4.2.a Tener un ordenador con Linux instalado
+
+### 4.2.b Tener un ordenador Mac
+
+### 4.2.c En Windows (10 o superior) instalar WSL (Windows Subsystem for Linux)
+
+### 4.2.d Utilizar máquinas virtuales
+
+### 4.2.d Conectarte a un servidor Linux remoto
+
+
+
