@@ -67,7 +67,13 @@ Evidentemente, la mejor opción para disponer de un terminal Linux es disponer d
 
 ### 4.2.b Tener un ordenador Mac
 
+Si trabajas con un ordenador con sistema operativo Mac puedes utilizar el terminal directamente, ya que es un terminal Unix. Algunos de los programas o librerías quizás no sean compatibles o se instale¡n de manera diferente que en un entorno Linux. 
+
 ### 4.2.c En Windows (10 o superior) instalar WSL (Windows Subsystem for Linux).
+
+A partir de la versión 10 de Windows existe la posibilidad de instalar un subsistema de Linux de forma nativa como si fuese una aplicación más del Microsoft Store. La instalación es muy sencilla, pero en algunos ordenadores pueden surgir problemas de configuración. Todos estos problemas están bien documentados y buscando en Internet por el código de error que aparece suele ser suficiente para solucionar todos estos problemas.
+
+
 
 ### 4.2.d Utilizar máquinas virtuales
 
