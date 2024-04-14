@@ -118,7 +118,7 @@ Si VirtualBox no te funciona es posible que la posibilidad de virtualizar esté 
 
 Si siguiendo estos pasos todavía no has podido solucionar los problema con la virtualización, puedes consultar el siguiente [hilo del fórum](https://forums.virtualbox.org/viewtopic.php?f=6&t=63029) o bien consultar a tu profesor.
 
-## Importar una máquina virtual
+**Importar una máquina virtual**
 
 Puedes descargar e instalar la siguente máquina virtual:
 
@@ -132,7 +132,7 @@ Para importar una máquina virtual seguid los siguientes pasos:
 * Abre Virtual Box y ves a **File > Import Appliance**
 * En unos minutos la máquina virtual estará disponible
 
-## Acceso de la máquina virtual a la red
+**Acceso de la máquina virtual a la red**
 
 Es importante que nuestra red de trabajo asigne una IP válida a la máquina que permita que podamos enviar y recuperar achivos de la máquina virtual y de acceso a Internet a la máquina cuando sea necesario.
 
@@ -154,7 +154,7 @@ Si el servidor para el protocolo ssh utiliza un puerto diferente del estándar (
 
 `ssh -p 55000 -l aoliverg 123.45.67.89`
 
-###4.2.e ## Carga y descarga de archivos a la máquina virtual (o cualquier servidor)
+### 4.2.e Carga y descarga de archivos a la máquina virtual (o cualquier servidor)
 
 Cuando trabajemos con una máquina virtual o con un servidor externo necesitaremos transferir archivos, tanto desde nuestro ordenador a la máquina virtual o servidor como de la máquina virtual o servidor a nuestro ordenador. Esto lo podemos hacer de dos maneras:
 
