@@ -158,7 +158,7 @@ Si el servidor para el protocolo ssh utiliza un puerto diferente del estándar (
 
 Cuando trabajemos con una máquina virtual o con un servidor externo necesitaremos transferir archivos, tanto desde nuestro ordenador a la máquina virtual o servidor como de la máquina virtual o servidor a nuestro ordenador. Esto lo podemos hacer de dos maneras:
 
-### Desde terminal con scp
+**Desde terminal con scp**
 
 Desde el propio terminal de Linux o Mac, y desde el Símbolo de sistema de Windows (en algunas updates de Windows 10), mediante la instrucción **scp**. Para transferir el archivo *texto.txt* de nuestro ordenador (si está en el directorio de trabajo del Terminal, si no, hay que indicar la ruta completa), al servidor (con IP 123.456.789 y con el usuario llamado "usuario") al directorio /home/usuario/directoriodellegada, podemos escribir:
 
@@ -186,7 +186,7 @@ Si el servidor utiliza para ssh un puerto diferente del estándar (el 22) tendre
 
 Atención, la **P** va en mayúsculas, a diferencia de cuando especificamos el puerto con ssh que va en minúscula.
 
-### Utilizando Filezilla
+**Utilizando Filezilla**
 
 Tanto en Linux como en Windows y Mac podemos utilizar la aplicación Filezila. 
 
