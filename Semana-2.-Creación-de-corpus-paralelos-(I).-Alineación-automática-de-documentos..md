@@ -8,3 +8,10 @@ Veremos que los sistemas de alineación automática de documentos serán capaces
 
 # 2. Lectura recomendada
 
+Os propongo la lectura de este artículo, que es mucho posterior a la aparición de Hunalign, para ver que la alineación automática de textos es todavía objeto de investigación:
+
+[Vecalign: Improved Sentence Alignment in Linear Time and Space](https://aclanthology.org/D19-1136) (Thompson & Koehn, EMNLP-IJCNLP 2019)
+
+# 3. 
+
+
