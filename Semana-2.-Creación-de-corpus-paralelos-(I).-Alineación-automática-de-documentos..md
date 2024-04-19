@@ -12,6 +12,7 @@ Os propongo la lectura de este artículo, que es mucho posterior a la aparición
 
 [Vecalign: Improved Sentence Alignment in Linear Time and Space](https://aclanthology.org/D19-1136) (Thompson & Koehn, EMNLP-IJCNLP 2019)
 
-# 3. 
+# 3. Conversión de memorias en TMX a archivo de texto tabulado
+
 
 
