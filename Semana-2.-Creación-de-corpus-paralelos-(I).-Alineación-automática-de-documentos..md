@@ -12,7 +12,7 @@ Os propongo la lectura de este artículo, que es mucho posterior a la aparición
 
 [Vecalign: Improved Sentence Alignment in Linear Time and Space](https://aclanthology.org/D19-1136) (Thompson & Koehn, EMNLP-IJCNLP 2019)
 
-# 3. [Conversión de memorias en TMX a archivo de texto tabulado](https://github.com/mtuoc/seminario_online_TAN/wiki/2.3.-Conversi%C3%B3n-de-memorias-en-TMX-a-archivo-de-texto-tabulado)
+# [3. Conversión de memorias en TMX a archivo de texto tabulado](https://github.com/mtuoc/seminario_online_TAN/wiki/2.3.-Conversi%C3%B3n-de-memorias-en-TMX-a-archivo-de-texto-tabulado)
 
 # [4. Alineación automática de dos documentos con LF-Aligner](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-2.-Creaci%C3%B3n-de-corpus-paralelos-(I).-Alineaci%C3%B3n-autom%C3%A1tica-de-documentos.#4-alineaci%C3%B3n-autom%C3%A1tica-de-dos-documentos-con-lf-aligner)
 
