@@ -14,7 +14,7 @@ Os propongo la lectura de este artículo, que es mucho posterior a la aparición
 
 # [3. Conversión de memorias en TMX a archivo de texto tabulado](https://github.com/mtuoc/seminario_online_TAN/wiki/2.3.-Conversi%C3%B3n-de-memorias-en-TMX-a-archivo-de-texto-tabulado)
 
-# [4. Alineación automática de dos documentos con LF-Aligner](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-2.-Creaci%C3%B3n-de-corpus-paralelos-(I).-Alineaci%C3%B3n-autom%C3%A1tica-de-documentos.#4-alineaci%C3%B3n-autom%C3%A1tica-de-dos-documentos-con-lf-aligner)
+# [4. Alineación automática de dos documentos con LF-Aligner](https://github.com/mtuoc/seminario_online_TAN/wiki/2.4.-Alineaci%C3%B3n-autom%C3%A1tica-de-dos-documentos-con-LF%E2%80%90Aligner)
 
 # [5. Alineación automática de documentos con hunalign](https://github.com/mtuoc/seminario_online_TAN/wiki/2.5.-Alineaci%C3%B3n-autom%C3%A1tica-de-documentos-con-hunalign)
 
