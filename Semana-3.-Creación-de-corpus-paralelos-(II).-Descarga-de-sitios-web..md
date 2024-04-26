@@ -25,5 +25,15 @@ Una vez hecho esto, ya se podrán alinear los archivos para obtener nuestro corp
 
 En esta sección descargaremos la web de [https://medlineplus.gov](https://medlineplus.gov), que contiene información médica en inglés y español. Esta página web tiene contenido en dominio público y también contenido protegido por derechos de autor: [https://medlineplus.gov/spanish/acercade/uso/usodecontenido/](https://medlineplus.gov/spanish/acercade/uso/usodecontenido/). Esto nos permite hacer una reflexión sobre el uso de contenido publicado en Internet. Este debate lo plantearé en el grupo de Google del seminario y me interesa vuestra opinión, así que participad en el debate.
 
+Recordad, no obstante, que podéis descargar cualquier otro sitio web que os pueda ser interesante para el motor de traducción que pretendéis entrenar.
+
 Descargad el programa de descarga e instalad los prerequisitios.
+
+## 3.2. Creación del sitemap
+
+El sitemap, como ya hemos comentado, es un archivo que contiene un conjunto de enlaces internos de un sitio web. Para crear el sitemap simplemente tenemos que hacer:
+
+```python3 MTUOC-sitemap.py -u https://medlineplus.gov```
+[
+Esto creará el archivo [sitemap-medlineplus_gov.txt](](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana3/sitemap-medlineplus_gov.txt)
 
