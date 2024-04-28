@@ -91,3 +91,34 @@ Prueba ahora con esta estrategia si estás en Windows con WSL y con selenium (qu
 ```python3 MTUOC-download-from-sitemap.py -f sitemap-medlineplus_gov.txt```
 
 Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip) (Si la descarga da error, copia el enlace y engánchalo en el navegador)
+
+Mientras el programa realiza la descarga genera un archivo de log. En nuestro ejemplo el archivo es [downloadlog-medlineplus_gov.txt](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_3/downloadlog-medlineplus_gov.txt). Podemos utilizar las instrucciones grep y wc para saber cuántos errores se han producido. Por ejemplo:
+
+`grep "ERROR" downloadlog-medlineplus_gov.txt`
+
+nos mostrará las líneas que contienen la información sobre los errores que se han producido. Para contar las líneas podemos hacer:
+
+`grep "ERROR" downloadlog-medlineplus_gov.txt | wc -l`
+
+Si queremos obtener los enlaces que no se han descargado podemos hacer:
+
+`grep "ERROR" downloadlog-medlineplus_gov.txt | cut -f 2`
+
+Y vemos que muchos son archivos que no son html. Si queremos sólo los html podemos hacer:
+
+`grep "ERROR" downloadlog-medlineplus_gov.txt | cut -f 2 | grep ".html"`
+
+Y para volcarlos en un archivo para poder utilizarlo para descargar estos con el programa de descarga:
+
+`grep "ERROR" downloadlog-medlineplus_gov.txt | cut -f 2 | grep ".html" > descargarerrores.txt`
+
+Y ahora descargarlos con:
+
+`python3 MTUOC-download-from-sitemap.py -f descargarerrores.txt -d downloaderrores`
+
+o bien
+
+`python3 MTUOC-download-from-sitemap.py -f descargarerrores.txt -s requests -d downloaderrores`
+
+Y en el directorio downloaderrores tendremos los nuevos archivos descargados. También podemos descargar los nuevos archivos sobre el mismo directorio de descarga anterior, de manera que se guarden los nuevos archivos sobre los descargados anteriormente.
+
