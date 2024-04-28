@@ -90,4 +90,4 @@ Prueba ahora con esta estrategia si estás en Windows con WSL y con selenium (qu
 
 ```python3 MTUOC-download-from-sitemap.py -f sitemap-medlineplus_gov.txt```
 
-Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: ENLACE
+Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip) (Si la descarga da error, copia el enlace y engánchalo en el navegador)
