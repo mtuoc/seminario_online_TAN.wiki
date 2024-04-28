@@ -88,4 +88,6 @@ Afortunadamente, el sitio web que deseamos descargar se puede descargar con la e
 
 Prueba ahora con esta estrategia si estás en Windows con WSL y con selenium (que es la estrategia por defecto, por lo que no es necesario que indiquies ninguna estrategia). 
 
+```python3 MTUOC-download-from-sitemap.py -f sitemap-medlineplus_gov.txt```
+
 Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: ENLACE
