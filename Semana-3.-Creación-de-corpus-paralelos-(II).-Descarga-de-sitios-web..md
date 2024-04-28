@@ -34,6 +34,44 @@ Descargad el programa de descarga e instalad los prerequisitios.
 El sitemap, como ya hemos comentado, es un archivo que contiene un conjunto de enlaces internos de un sitio web. Para crear el sitemap simplemente tenemos que hacer:
 
 ```python3 MTUOC-sitemap.py -u https://medlineplus.gov```
-[
-Esto creará el archivo [sitemap-medlineplus_gov.txt](](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana3/sitemap-medlineplus_gov.txt)
 
+Esto creará el archivo [sitemap-medlineplus_gov.txt](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana3/sitemap-medlineplus_gov.txt)
+
+Sobre el archivo sitemap hay que tener en cuenta lo siguiente:
+
+* No siempre es posible crear este archivos y en estos casos el archivo continene la URL que le hemos dado y en algunos casos, el resultado de la búsqueda en Google de enlaces internos a este sitio web. Cuando descarguemos el sitio web con este archivo, recordad que se buscan también enlaces internos, por lo que es posible que la descarga finalmente se realice con éxito.
+* El archivo de sitemap que hemos generado es un archivo de texto que podemos abrir en cualquier editor de textos y modificarlo si lo deseamos. Es posible que observemos enlaces que no queramos descargar, por lo que los podemos borrar dentro del editor.
+
+Probad la creación de sitemaps de otros sitios web que os interesen y observad los resultados.
+
+## Descarga del sitio web
+
+Una vez ya disponemos del archivo sitemap podemos descargar el sitio web. Esta descarga consistirá en descarga los enlaces línea a línea y, a la vez que se descargan analirzarlos para ver si se encuentran nuevos enlaces internos del sitio web. Se comprueba que estos enlaces no se hayan descargado ya ni que estén presentes en el sitemap y si no es así, se añaden a la lista de enlaces a descargar.
+
+La descarga de un sitio web puede ser muy lenta y llevar horas e incluso días. El programa deja tiempos aleatorios sin hacer descargas para evitar que el servidor del sitio web lo detecte como algún tipo de ataque y bloquee su IP.
+
+Para hacer la descarga del sitio web utilizaremos el programa MTUOC-download-from-sitemap.py. Este programa dispone de la opción -h que muestra la ayuda:
+
+```
+python3 MTUOC-download-from-sitemap.py -h
+usage: MTUOC-download-from-sitemap.py [-h] -f SITEMAPFILE [-d OUTDIR] [-s STRATEGY] [--nofollow] [--minwait MINWAIT]
+                                      [--maxwait MAXWAIT] [--maxdownload MAXDOWLOAD] [--timeout TIMEOUT]
+
+MTUOC program to get the links from a website.
+
+options:
+  -h, --help            show this help message and exit
+  -f SITEMAPFILE, --file SITEMAPFILE
+                        The file containing the links to download (the sitemap).
+  -d OUTDIR, --directory OUTDIR
+                        The directory where the downladed files will be stored. If not provided, "download"
+                        subdirectory will be used.
+  -s STRATEGY, --strategy STRATEGY
+                        selenium (default) / requests.
+  --nofollow            Do not follow new links.
+  --minwait MINWAIT     The minimum time to wait between downloads. Default 0.
+  --maxwait MAXWAIT     The maximum time to wait between downloads. Defautt 2 seconds.
+  --maxdownload MAXDOWLOAD
+                        The maximum number of webpages to download. Defautt 1,000,000.
+  --timeout TIMEOUT     The timeout for Selenium. Defautt 10
+```
