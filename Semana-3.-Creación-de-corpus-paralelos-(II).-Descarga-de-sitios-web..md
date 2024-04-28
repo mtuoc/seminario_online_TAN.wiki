@@ -35,7 +35,7 @@ El sitemap, como ya hemos comentado, es un archivo que contiene un conjunto de e
 
 ```python3 MTUOC-sitemap.py -u https://medlineplus.gov```
 
-Esto creará el archivo [sitemap-medlineplus_gov.txt](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana3/sitemap-medlineplus_gov.txt)
+Esto creará el archivo [sitemap-medlineplus_gov.txt](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_3/sitemap-medlineplus_gov.txt)
 
 Sobre el archivo sitemap hay que tener en cuenta lo siguiente:
 
@@ -75,3 +75,7 @@ options:
                         The maximum number of webpages to download. Defautt 1,000,000.
   --timeout TIMEOUT     The timeout for Selenium. Defautt 10
 ```
+
+Con la opción -f indicamos el archivo que contiene el sitemap y con -d el directorio de salida donde se descargará el sitio web. Si no indicamos ningún directorio se descargará en el directorio download.
+
+La opción **-s** o **--strategy** merece una atención especial y una explicación adicional. Hace años los sitios web consistían en una serie de archivos html estáticos que estaban en un directorio. Sabiendo la dirección del archivo se podía descargar el archivo html y éste contenía toda la información. Por lo tanto con la estrategia **requests** podíamo ir bajando html a html y obtener así todo el contenido. Aún quedan sitios web así pero ahora en la mayoría de los casos el contenido de las páginas web se genera mediante scripts que consultan bases de datos con el contenido, sistemas de gestión de contenidos, etc. Por lo tanto, cuando se baja el html con una estrategia como **requests** obentenemos un html que contiene el script que consulta el contenido, pero no el contenido en sí. Para poder obtener el contenido se tiene que abrir con un navegador web y esperar a que el script consulte el contenido y lo muestre. Una vez obtenido el contenido en el navegador se puede guardar esta página web, ya con el contenido, en nuestro ordenador. Esto es precisamente lo que hace la estrategia **selenium**.
