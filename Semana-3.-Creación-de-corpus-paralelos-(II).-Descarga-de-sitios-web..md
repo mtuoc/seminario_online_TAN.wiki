@@ -54,8 +54,9 @@ Para hacer la descarga del sitio web utilizaremos el programa MTUOC-download-fro
 
 ```
 python3 MTUOC-download-from-sitemap.py -h
-usage: MTUOC-download-from-sitemap.py [-h] -f SITEMAPFILE [-d OUTDIR] [-s STRATEGY] [--nofollow] [--minwait MINWAIT]
-                                      [--maxwait MAXWAIT] [--maxdownload MAXDOWLOAD] [--timeout TIMEOUT]
+usage: MTUOC-download-from-sitemap.py [-h] -f SITEMAPFILE [-d OUTDIR] [-s STRATEGY] [-l LOGFILE]
+                                      [-e EXCLUDE [EXCLUDE ...]] [--nofollow] [--minwait MINWAIT] [--maxwait MAXWAIT]
+                                      [--maxdownload MAXDOWLOAD] [--timeout TIMEOUT]
 
 MTUOC program to get the links from a website.
 
@@ -68,6 +69,10 @@ options:
                         subdirectory will be used.
   -s STRATEGY, --strategy STRATEGY
                         selenium (default) / requests.
+  -l LOGFILE, --log LOGFILE
+                        The log file to write and load.
+  -e EXCLUDE [EXCLUDE ...], --exclude EXCLUDE [EXCLUDE ...]
+                        List of file extensions to ignore
   --nofollow            Do not follow new links.
   --minwait MINWAIT     The minimum time to wait between downloads. Default 0.
   --maxwait MAXWAIT     The maximum time to wait between downloads. Defautt 2 seconds.
@@ -76,7 +81,9 @@ options:
   --timeout TIMEOUT     The timeout for Selenium. Defautt 10
 ```
 
-Con la opción -f indicamos el archivo que contiene el sitemap y con -d el directorio de salida donde se descargará el sitio web. Si no indicamos ningún directorio se descargará en el directorio download.
+Con la opción **-f** o **--file** indicamos el archivo que contiene el sitemap y con **-d** o **--directory** el directorio de salida donde se descargará el sitio web. Si no indicamos ningún directorio se descargará en el directorio download.
+
+La opción **-l** o **-log** podemos indicar un nombre del archivo de log de la descarga. Si no indicamos nada el archivo tendrá un nombre por defecto que será downloadlo- seguido del nombre del sitio web a descargar. Este archivo de log nos resultará de utilidad, como veremos más adelante.
 
 La opción **-s** o **--strategy** merece una atención especial y una explicación adicional. Hace años los sitios web consistían en una serie de archivos html estáticos que estaban en un directorio. Sabiendo la dirección del archivo se podía descargar el archivo html y éste contenía toda la información. Por lo tanto con la estrategia **requests** podíamo ir bajando html a html y obtener así todo el contenido. Aún quedan sitios web así pero ahora en la mayoría de los casos el contenido de las páginas web se genera mediante scripts que consultan bases de datos con el contenido, sistemas de gestión de contenidos, etc. Por lo tanto, cuando se baja el html con una estrategia como **requests** obentenemos un html que contiene el script que consulta el contenido, pero no el contenido en sí. Para poder obtener el contenido se tiene que abrir con un navegador web y esperar a que el script consulte el contenido y lo muestre. Una vez obtenido el contenido en el navegador se puede guardar esta página web, ya con el contenido, en nuestro ordenador. Esto es precisamente lo que hace la estrategia **selenium**: abre un navegador Firefox (sin que se vea, es decir, no abre la interfaz gráfica), carga la web y espera a que se "visualice" el contenido y después guarda la página web ya con el contenido como archivo html.
 
@@ -92,33 +99,11 @@ Prueba ahora con esta estrategia si estás en Windows con WSL y con selenium (qu
 
 Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip) (Si la descarga da error, copia el enlace y engánchalo en el navegador)
 
-Mientras el programa realiza la descarga genera un archivo de log. En nuestro ejemplo el archivo es [downloadlog-medlineplus_gov.txt](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_3/downloadlog-medlineplus_gov.txt). Podemos utilizar las instrucciones grep y wc para saber cuántos errores se han producido. Por ejemplo:
+Mientras el programa realiza la descarga genera un archivo de log. Este archivo es muy interesante para analizar los errores que se han producido, reanudar una descarga que se ha detenido, etc. El archivo log de la descarga de medline lo podéis obtener de ENLACE. El archivo tiene la siguiente estructura.
 
-`grep "ERROR" downloadlog-medlineplus_gov.txt`
 
-nos mostrará las líneas que contienen la información sobre los errores que se han producido. Para contar las líneas podemos hacer:
+Si cuando ponemos a descargar un sitio web indicamos un archivo log existente la información contenida en el log se aprovechará de la siguiente manera:
 
-`grep "ERROR" downloadlog-medlineplus_gov.txt | wc -l`
-
-Si queremos obtener los enlaces que no se han descargado podemos hacer:
-
-`grep "ERROR" downloadlog-medlineplus_gov.txt | cut -f 2`
-
-Y vemos que muchos son archivos que no son html. Si queremos sólo los html podemos hacer:
-
-`grep "ERROR" downloadlog-medlineplus_gov.txt | cut -f 2 | grep ".html"`
-
-Y para volcarlos en un archivo para poder utilizarlo para descargar estos con el programa de descarga:
-
-`grep "ERROR" downloadlog-medlineplus_gov.txt | cut -f 2 | grep ".html" > descargarerrores.txt`
-
-Y ahora descargarlos con:
-
-`python3 MTUOC-download-from-sitemap.py -f descargarerrores.txt -d downloaderrores`
-
-o bien
-
-`python3 MTUOC-download-from-sitemap.py -f descargarerrores.txt -s requests -d downloaderrores`
-
-Y en el directorio downloaderrores tendremos los nuevos archivos descargados. También podemos descargar los nuevos archivos sobre el mismo directorio de descarga anterior, de manera que se guarden los nuevos archivos sobre los descargados anteriormente.
+* No se volverán a descargar los enlaces cuya línea de log empieza por SUCCESS.
+* Se volverá a intentar descargar los enlaces cuya línea de log empieza por ERROR.
 
