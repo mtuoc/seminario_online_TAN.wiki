@@ -44,7 +44,7 @@ Sobre el archivo sitemap hay que tener en cuenta lo siguiente:
 
 Probad la creación de sitemaps de otros sitios web que os interesen y observad los resultados.
 
-## Descarga del sitio web
+## 3.3. Descarga del sitio web
 
 Una vez ya disponemos del archivo sitemap podemos descargar el sitio web. Esta descarga consistirá en descarga los enlaces línea a línea y, a la vez que se descargan analirzarlos para ver si se encuentran nuevos enlaces internos del sitio web. Se comprueba que estos enlaces no se hayan descargado ya ni que estén presentes en el sitemap y si no es así, se añaden a la lista de enlaces a descargar.
 
@@ -97,13 +97,24 @@ Prueba ahora con esta estrategia si estás en Windows con WSL y con selenium (qu
 
 ```python3 MTUOC-download-from-sitemap.py -f sitemap-medlineplus_gov.txt```
 
-Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: ENLACE (Si la descarga da error, copia el enlace y engánchalo en el navegador)
+Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip)(Si la descarga da error, copia el enlace y engánchalo en el navegador)
 
-Mientras el programa realiza la descarga genera un archivo de log. Este archivo es muy interesante para analizar los errores que se han producido, reanudar una descarga que se ha detenido, etc. El archivo log de la descarga de medline lo podéis obtener de ENLACE. El archivo tiene la siguiente estructura.
+Mientras el programa realiza la descarga genera un archivo de log. Este archivo es muy interesante para analizar los errores que se han producido, reanudar una descarga que se ha detenido, etc. El archivo log de la descarga de medline lo podéis obtener de [aquí](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_3/logdescargamedline.txt). El archivo tiene la siguiente estructura.
 
+SUCCESS	https://medlineplus.gov/organizations/all_organizations.html	download/medlineplus.gov/organizations/all_organizations.html	selenium
+
+ERROR	https://medlineplus.gov/ency/anatomyvideos/000050.htm	download/medlineplus.gov/ency/anatomyvideos/000050.htm	selenium	<class 'selenium.common.exceptions.TimeoutException'>
+
+Podemos contar cuántos errores se han producido haciendo:
+
+```
+grep "^ERROR" logdescargamedline.txt | wc -l
+26
+```
 
 Si cuando ponemos a descargar un sitio web indicamos un archivo log existente la información contenida en el log se aprovechará de la siguiente manera:
 
 * No se volverán a descargar los enlaces cuya línea de log empieza por SUCCESS.
 * Se volverá a intentar descargar los enlaces cuya línea de log empieza por ERROR.
 
+## 3.4. Conversión a texto
