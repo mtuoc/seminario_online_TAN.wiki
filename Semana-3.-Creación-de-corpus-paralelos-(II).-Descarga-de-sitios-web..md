@@ -97,7 +97,7 @@ Prueba ahora con esta estrategia si estás en Windows con WSL y con selenium (qu
 
 ```python3 MTUOC-download-from-sitemap.py -f sitemap-medlineplus_gov.txt```
 
-Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/download.zip) (Si la descarga da error, copia el enlace y engánchalo en el navegador)
+Después de muchas horas habréis descargado el sitio "entero". Como puede tardar mucho podéis dejarlo descargando durante un rato y después obtener el resultado de la descarga de este enlace: ENLACE (Si la descarga da error, copia el enlace y engánchalo en el navegador)
 
 Mientras el programa realiza la descarga genera un archivo de log. Este archivo es muy interesante para analizar los errores que se han producido, reanudar una descarga que se ha detenido, etc. El archivo log de la descarga de medline lo podéis obtener de ENLACE. El archivo tiene la siguiente estructura.
 
