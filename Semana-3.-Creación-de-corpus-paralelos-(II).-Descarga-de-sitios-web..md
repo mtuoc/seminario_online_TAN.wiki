@@ -149,3 +149,12 @@ options:
                         The SRX file containing the segmentation rules. By default segment.srx.
 ```
 
+Recuerda que, además de los prerequisitios, es imprescindible obtener un archivo de modelo de detección de lengua de fasttext. Por defecto se utiliza el lid.176.bin, que se puede descargar de [https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin](https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin)
+
+Si queréis mantener las opciones por defecto, para convertir la web que está descarregada en el directorio download simplemente tienes que escribir:
+
+`python3 MTUOC-downloadedweb2text.py -d download/`
+
+Y obtendréis un archivo de texto por cada lengua: [text-en.txt](http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.txt), [text-es.txt](http://lpg.uoc.edu/seminarioTAN/semana_3/text-es.txt) y quizás alguna más. Es posible que se generen archivos espúroes por errores en el proceso de detección de lengua.
+
+### Conversión con scripts personalizados
