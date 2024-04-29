@@ -101,9 +101,9 @@ Después de muchas horas habréis descargado el sitio "entero". Como puede tarda
 
 Mientras el programa realiza la descarga genera un archivo de log. Este archivo es muy interesante para analizar los errores que se han producido, reanudar una descarga que se ha detenido, etc. El archivo log de la descarga de medline lo podéis obtener de [aquí](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_3/logdescargamedline.txt). El archivo tiene la siguiente estructura.
 
-SUCCESS	https://medlineplus.gov/organizations/all_organizations.html	download/medlineplus.gov/organizations/all_organizations.html	selenium
+SUCCESS	https://medlineplus.gov/organizations/all_organizations.html download/medlineplus.gov/organizations/all_organizations.html	selenium
 
-ERROR	https://medlineplus.gov/ency/anatomyvideos/000050.htm	download/medlineplus.gov/ency/anatomyvideos/000050.htm	selenium	<class 'selenium.common.exceptions.TimeoutException'>
+ERROR	https://medlineplus.gov/ency/anatomyvideos/000050.htm download/medlineplus.gov/ency/anatomyvideos/000050.htm	selenium	<class 'selenium.common.exceptions.TimeoutException'>
 
 Podemos contar cuántos errores se han producido haciendo:
 
@@ -118,3 +118,34 @@ Si cuando ponemos a descargar un sitio web indicamos un archivo log existente la
 * Se volverá a intentar descargar los enlaces cuya línea de log empieza por ERROR.
 
 ## 3.4. Conversión a texto
+
+### Conversión genérica
+
+En el repositorio [MTUOC-web-downloader](https://github.com/mtuoc/MTUOC-web-downloader) disponemos del programa [MTUOC-downloadedweb2text.py](https://github.com/mtuoc/MTUOC-web-downloader/blob/main/MTUOC-downloadedweb2text.py) que nos permite convertir una web descargada a texto. Es un algoritmo genérico que como salida ofrece un archivo de texto segmentado para cada una de las lenguas presentes en la web. No convierte los archivos individualmente, si no que crea un archivo por lengua. Es decir, realiza las siguientes acciones:
+
+* Recorre la estructura de directorios de la web descargada.
+* Convierte cada uno de los archivos a texto.
+* Detecta automáticamente la lengua del archivo convertido.
+* Segmenta el archivo y guarda los segmentos en el archivo de salida correspondiente a esa lengua
+
+Los archivos que obtengamos de esta manera no se podrán alinear de manera clásica, si no de una manera que veremos la semana próxima.
+
+El programa MTUOC-downloadedweb2text.py dispone de la opción -h que muestra la ayuda:
+
+```
+python3 MTUOC-downloadedweb2text.py -h
+usage: MTUOC-downloadedweb2text.py [-h] -d DIRENTRADA [-p PREFFIX] [--ldm LANGDETMODEL] [-s SRXFILE]
+
+MTUOC program to convert a downloaded web into text.
+
+options:
+  -h, --help            show this help message and exit
+  -d DIRENTRADA, --directory DIRENTRADA
+                        The directory where the downladed files are stored.
+  -p PREFFIX, --preffix PREFFIX
+                        The preffix for the text files.
+  --ldm LANGDETMODEL    The fastText language detection model. By default lid.176.bin.
+  -s SRXFILE, --srx SRXFILE
+                        The SRX file containing the segmentation rules. By default segment.srx.
+```
+
