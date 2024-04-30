@@ -158,3 +158,46 @@ Si queréis mantener las opciones por defecto, para convertir la web que está d
 Y obtendréis un archivo de texto por cada lengua: [text-en.txt](http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.txt), [text-es.txt](http://lpg.uoc.edu/seminarioTAN/semana_3/text-es.txt) y quizás alguna más. Es posible que se generen archivos espúroes por errores en el proceso de detección de lengua.
 
 ### Conversión con scripts personalizados
+
+La conversión genérica que hemos explicado en el punto anterior pierde la relación entre páginas originales y traducidas. En algunos sitios web esta relación no existo, o es difícil de deducir. En otros sitios web, en cambio, la relación es fácil de obtener. Hay diversas opciones, entre ellas las siguientes (en medline plus se dan varias de ellas simultáneamente):
+
+* Las páginas web tienen URLs muy similares, donde sólo cambia algún elemento: ingles: [https://medlineplus.gov/insectbitesandstings.html](https://medlineplus.gov/insectbitesandstings.html) y español [https://medlineplus.gov/spanish/insectbitesandstings.html](https://medlineplus.gov/spanish/insectbitesandstings.html). Fíjate que las URLs sólo difieren en que las española está bajo /spanish/ pero los nombres de los archivos html son iguales.
+* Dentro del propio archivo html se explicita esta relación. Si observáis el código de [https://medlineplus.gov/insectbitesandstings.html](https://medlineplus.gov/insectbitesandstings.html) vemos que se indica el idioma del archivo:
+
+```
+<!DOCTYPE html>
+<html lang="es" id="health_topic" class="nojs esm" data-root="https://medlineplus.gov/">
+```
+
+Y además se indica la URL de la página equivalente en español
+
+```
+<link rel="alternate" hreflang="es" href="https://medlineplus.gov/spanish/insectbitesandstings.html" />
+<link rel="alternate" hreflang="en" href="https://medlineplus.gov/insectbitesandstings.html" />
+```  
+
+Si ahora observamos vemos:
+
+```
+<!DOCTYPE html>
+<html lang="es" id="health_topic" class="nojs esm" data-root="https://medlineplus.gov/">
+```
+
+y también:
+
+```
+<link rel="alternate" hreflang="es" href="https://medlineplus.gov/spanish/insectbitesandstings.html" />
+<link rel="alternate" hreflang="en" href="https://medlineplus.gov/insectbitesandstings.html" />
+```
+
+Esto nos permite crear un script que transforme los archivos html a texto, manteniendo el nombre (o añadiendo algún código de lengua) y situar estos archivos de texto en directorios separados por lenguas. Para realizar estos scripts se necesitan unos conocimientos mínimos de Pyhton. Yo os proporciono el siguiente [medline2text.py](https://github.com/mtuoc/seminario_online_TAN/blob/main/semana_3/medline2text.py)
+
+Para ejecutarlo símplemente indicar el directorio de descarga:
+
+`python3 medline2text.py download`
+
+Podéis descargar directamente el resultado de este proceso:
+
+* Archivos en inglés: [lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip](lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip)
+* Archivos en española: [lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip](lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip)
+
