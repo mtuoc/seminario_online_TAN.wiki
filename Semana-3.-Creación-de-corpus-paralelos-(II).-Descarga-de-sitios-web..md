@@ -198,6 +198,6 @@ Para ejecutarlo símplemente indicar el directorio de descarga:
 
 Podéis descargar directamente el resultado de este proceso:
 
-* Archivos en inglés: [lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip](lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip)
-* Archivos en española: [lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip](lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip)
+* Archivos en inglés: [lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip)
+* Archivos en española: [lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip](http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.zip)
 
