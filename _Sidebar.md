@@ -6,3 +6,5 @@
 
 [Semana 3. Creación de corpus paralelos (II). Descarga de sitios web](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-3.-Creaci%C3%B3n-de-corpus-paralelos-(II).-Descarga-de-sitios-web.)
 
+[Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
+
