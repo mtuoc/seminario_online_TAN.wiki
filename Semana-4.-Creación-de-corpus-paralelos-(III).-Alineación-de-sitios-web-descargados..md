@@ -81,11 +81,34 @@ Ahora podemos hacer la alineación escribiendo:
 
 `./hunalign -batch hunapertium-en-es.dic -text -utf -realign bathEnEs.txt`
 
-Como que hay muchos documentos a alinear, es posible que el proceso dure un buen rato.
-
-
-
+Como que hay muchos documentos a alinear, es posible que el proceso dure un buen rato. Cuando acabe en el directorio ali-en-es tendremos todas las alineaciones.
 
 
 ## 3.3. Selección de los segmentos
+
+Ahora seleccionaremos las alineaciones con un índice de confianza superior a 0 mediante el script selectAlignmentsDir.py escribiendo:
+
+`python3 selectAlignmentsDir.py -i ali-en-es -o medline-eng-spa.txt -c 0`
+
+En el archivo medline-eng-spa.txt tendremos el resultado de la alineación. Podemos contar los segmentos haciendo:
+
+```
+wc -l medline-eng-spa.txt
+215768 medline-eng-spa.txt
+```
+
+Recordad que podemos eliminar los segmentos repetidos escribiendo:
+
+`cat medline-eng-spa.txt | sort | uniq | shuf > medline-uniq-eng-spa.txt`
+
+Y ahora podemos contar los resultados:
+
+```
+wc -l medline-uniq-eng-spa.txt                             
+59835 medline-uniq-eng-spa.txt
+```
+
+Si os fijáis, el número de segmentos se ha reducido muchísimo. Inspeccionad el archivo para ver si los resultados de la alineación son satisfactorios.
+
+Si los resultados son malos, se puede repetir la selección de los segmentos con un índice de confianza mayor.
 
