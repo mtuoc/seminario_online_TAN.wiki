@@ -30,8 +30,62 @@ Pondré todos los pasos necesarios, incluso la instalación de los prerequisitos
 
 ## 3.1. Segmentación
 
+Para hacer la segmentación podemos utilizar [MTUOC-segmenter](https://github.com/mtuoc/MTUOC-segmenter). Para obtenerlo podéis escribir:
 
+`git clone https://github.com/mtuoc/MTUOC-segmenter.git`
+
+Con los archivos hay un requirements.txt. Podéis instalar todos los prerequisitos escribiendo:
+
+`sudo pip3 install -r requirements.txt`
+
+Como queremos segmentar todos los archivos de un directorio, utilizaremos el programa MTUOC-segmenterDIR.py
+
+`python3 MTUOC-segmenterDIR.py -i text-en -o seg-en -s segment.srx -l English -p`
+
+y
+
+`python3 MTUOC-segmenterDIR.py -i text-es -o seg-es -s segment.srx -l Spanish -p`
+
+Ahora en los directorios seg-en y seg-es tendremos los textos segmentgados en inglés y español respectivamente. Son muchos archivos a segmentar, así que paciencia, que puede tardar un ratito (no demasiado)
 
 ## 3.2. Alineación
+
+Para alinear los archivos utilizaremos hunalign. Dispones de este programa y otros programas que facilitan la tarea en [MTUOC-segmenter](https://github.com/mtuoc/MTUOC-segmenter). Obtened los programas haciendo:
+
+`git clone https://github.com/mtuoc/MTUOC-aligner.git`
+
+Para alinear los archivos es recomendable disponer de un diccionario de alineación. El diccionario inglés-español lo podéis obtener haciendo:
+
+`wget https://raw.githubusercontent.com/aoliverg/hunapertium/main/hunapertium-en-es.dic`
+
+Ahora para hacer la alineación crearemos un archivo batch mediante el programa MTUOC-create-batchfile.py:
+
+`python3 MTUOC-create-batchfile.py --dirSL seg-en --dirTL seg-es --dirALI ali-en-es --batchfile bathEnEs.txt --r1 en.txt --r2 es.txt`
+
+En pantalla probablemente veréis algo así (puede diferir si utilizáis vuestra propia descarga)
+
+```
+*** a624013-en.txt
+*** a624014-en.txt
+*** a624015-en.txt
+*** appendixa-en.txt
+*** appendixb-en.txt
+*** lowvision -en.txt
+*** webevaldownload-en.txt
+*** webeval_transcript-en.txt
+```
+
+Estos son los archivos en inglés de los cuales no ha encontrado el equivalente en español y que por lo tanto no se alinearán.
+
+Ahora podemos hacer la alineación escribiendo:
+
+`./hunalign -batch hunapertium-en-es.dic -text -utf -realign bathEnEs.txt`
+
+Como que hay muchos documentos a alinear, es posible que el proceso dure un buen rato.
+
+
+
+
+
 ## 3.3. Selección de los segmentos
 
