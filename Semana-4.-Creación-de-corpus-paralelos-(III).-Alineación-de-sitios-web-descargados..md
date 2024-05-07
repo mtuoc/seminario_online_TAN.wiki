@@ -129,4 +129,34 @@ Este proceso lo podemos hacer con los programas MTUOC-bitext_mining.py y MTUOC-b
 
 Para probar estos alorimos utilizaremos el resultad de la conversión a texto de la descarga de medline con el programa genérico, que si recordáis creaba dos archivos de texto, uno con todos los segmentos en inglés y otro con todos los segmentos en español. Podéis descargar estos archivos de los siguientes enlaces:
 
-*
+* [http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.txt](http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.txt)
+* [http://lpg.uoc.edu/seminarioTAN/semana_3/text-es.txt](http://lpg.uoc.edu/seminarioTAN/semana_3/text-es.txt)
+
+
+`wget http://lpg.uoc.edu/seminarioTAN/semana_3/text-en.txt`
+
+`wget http://lpg.uoc.edu/seminarioTAN/semana_3/text-es.txt`
+
+Eliminaremos los segmentos repetidos de estos archivos:
+
+''' 
+cat text-en.txt | sort | uniq | shuf > text-uniq-en.txt
+cat text-es.txt | sort | uniq | shuf > text-uniq-es.txt
+```
+
+Y ahora podremos ejecutar el programa de la siguiente manera:
+
+`python3 MTUOC-bitext_mining.py text-uniq-en.txt text-uniq-es.txt aliSBERT-uniq-brut-en-es.txt`
+
+(quizás os falte algún prerequisito, así que si os da error instaladlo: sentence_transformes y faiss-cpu, si no disponéis de GPU)
+
+EL proceso sin GPU es bastante lento, así que paciencia.
+
+Podéis descargar el resultado directamente de: [http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt)
+
+La alineación consiste en el segmento en la L1, tabulador, el segmento en la L2, tabulador y un índice de confianza. Los resultados están ordenados por este índice de confianza.
+
+Aquí es importante hacer una inspección visual. Abrid el archivo de alineación con un editor de textos e id bajando hasta que los resultados sean malos para determinar el índice más bajo a partir del que rechazaremos los resultados. Después podréis utilizar el programa selectAlignmentsFile.py para seleccionar los segmentos con un índice superior al encontrado.
+
+Fijaos también que hay alineaciones de segmentos L1 - L2, en el ejemplo, inglés - inglés. Esto es así porque han aparecido estos segmentos en los textos españoles. Por ahora consideradlos una buena alineación. En la semana 6 aprenderemos a limpiar corpus y a comprobar automáticamente la lengua de los segmentos.
+
