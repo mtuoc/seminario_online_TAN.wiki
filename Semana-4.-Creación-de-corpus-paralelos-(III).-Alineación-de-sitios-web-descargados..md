@@ -139,7 +139,7 @@ Para probar estos alorimos utilizaremos el resultad de la conversión a texto de
 
 Eliminaremos los segmentos repetidos de estos archivos:
 
-''' 
+```
 cat text-en.txt | sort | uniq | shuf > text-uniq-en.txt
 cat text-es.txt | sort | uniq | shuf > text-uniq-es.txt
 ```
