@@ -34,3 +34,67 @@ Para esta parte de la actividad vamos a utilizar [https://github.com/aoliverg/CC
 Recordad que antes de empezar se tiene que obtener la base de datos [CPfromWiki.sqlite](http://lpg.uoc.edu/smarterp/CPfromWiki.sqlite). ¡No la creéis vosotros todavía, aunque se pueda hacer). Para descargadla haced:
 
 `wget http://lpg.uoc.edu/smarterp/CPfromWiki.sqlite`
+
+Ahora podemos obtener CCWikipedia haciendo:
+
+`git clone https://github.com/aoliverg/CCWikipedia.git`
+
+Utilizaremos el programa createCCWCorpus.py que ofrece la opción -h para obtener la ayuda:
+
+```
+python3 createCCWCorpus.py -h
+usage: createCCWCorpus.py [-h] -d FILENAME -c CATEGORIA --level LEVEL --lang LANG -o OUTDIR [-a ARTICLELIST]
+
+Script for the creation of parallel corpora from Wikipedia
+
+options:
+  -h, --help            show this help message and exit
+  -d FILENAME, --database FILENAME
+                        The CCW sqlite database to use.
+  -c CATEGORIA, --categories CATEGORIA
+                        The categories to search for (a category or a list of categories separated by ,
+  --level LEVEL         The category level depth.
+  --lang LANG           The language (two letter ISO code used in Wikipedia.
+  -o OUTDIR, --output OUTDIR
+                        The name of the sqlite database to be created.
+  -a ARTICLELIST, --articlelist ARTICLELIST
+                        The name of the text file containing the list of files.
+```
+
+Si queremos descargar los artículos de medicina en inglés y hasta dos niveles por debajo podemos escribir:
+
+`python3 createCCWCorpus.py -d CPfromWiki.sqlite -c Medicine --level 2 --lang en -o medicine-eng -a medicine-eng.txt`
+
+Importante, el directorio de salida debe existir, así que tenemos que crearlos con:
+
+```
+mkdir medicine-eng
+mkdir medicine-spa
+```
+
+Por pantalla aparecerá la lista de artículos (que también se guardará en el archivo medicine-eng.txt) y el total de artículos. Para confirmar que queremos descargarlos se tiene que hacer clic en Y.
+
+```
+...
+Desmethylchlorotrianisene
+Alpha-Hydroxyetizolam
+Cannabielsoin
+Deuterated drug
+TOTAL PAGES 13554
+Download? (Y/N)
+```
+
+Y ahora para el español (fijaros que la categoría o categorías se tienen que dar en inglés):
+
+```
+python3 createCCWCorpus.py -d CPfromWiki.sqlite -c Medicine --level 2 --lang es -o medicine-spa -a medicine-spa.txt
+TOTAL CATEGORIES 350
+TOTAL PAGES 3707
+Download? (Y/N)
+```
+
+Poned a descargar estos artículos o los correspondientes a las lenguas y temas que máss os interesen.
+
+
+
+
