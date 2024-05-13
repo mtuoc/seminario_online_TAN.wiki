@@ -8,5 +8,7 @@
 
 [Semana 4. Creación de corpus paralelos (III). Alineación de sitios web descargados.](https://github.com/mtuoc/seminario_online_TAN/wiki/Seminario-Entrenamiento-motores-de-traducci%C3%B3n-autom%C3%A1tica-neuronal)
 
+[Semana 5 Creación de corpus comparables.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-5-Creaci%C3%B3n-de-corpus-comparables.)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
