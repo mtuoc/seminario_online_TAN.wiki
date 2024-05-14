@@ -101,6 +101,34 @@ Una vez descargados segmentaremos todos los archivos de los directorios correspo
 
 `python3 MTUOC-segmenterDIR.py -i medicine-spa -o medicine-seg-spa -s segment.srx -l Spanish`
 
+Ahora concatenamos todos los segmentos de cada lengua y eliminamos repetidos:
+
+```
+cat ./medicine-seg-eng/* | sort | uniq | shuf > medicine-uniq-eng.txt
+cat ./medicine-seg-spa/* | sort | uniq | shuf > medicine-uniq-spa.txt
+```
+
+Podemos contar los segmentos obtenidos:
+
+```
+wc -l medicine-uniq-*
+   742062 medicine-uniq-eng.txt
+   185324 medicine-uniq-spa.txt
+```
+
+Y ahora podemos "alinearlos", o más bien buscar posibles segmentos que sean equivalentes de traducción. Podemos hacerlo:
+
+Si tenemos GPU en nuestro ordenador:
+
+`python3 MTUOC-bitext_mining-GPU.py medicine-uniq-eng.txt medicine-uniq-spa.txt medicine-aligned-brut-eng-spa.txt`
+
+Si no disponemos de GPU haremos (pero recordad que el proceso puede ser realmente muy lento):
+
+`python3 MTUOC-bitext_mining.py medicine-uniq-eng.txt medicine-uniq-spa.txt medicine-aligned-brut-eng-spa.txt`
+
+
+
+
 
 
 
