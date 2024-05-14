@@ -93,7 +93,14 @@ TOTAL PAGES 3707
 Download? (Y/N)
 ```
 
-Poned a descargar estos artículos o los correspondientes a las lenguas y temas que máss os interesen.
+Poned a descargar estos artículos o los correspondientes a las lenguas y temas que más os interesen.
+
+Una vez descargados segmentaremos todos los archivos de los directorios correspondientes a la lengua de partida y a la de llegada:
+
+`python3 MTUOC-segmenterDIR.py -i medicine-eng -o medicine-seg-eng -s segment.srx -l English`
+
+`python3 MTUOC-segmenterDIR.py -i medicine-spa -o medicine-seg-spa -s segment.srx -l Spanish`
+
 
 
 
