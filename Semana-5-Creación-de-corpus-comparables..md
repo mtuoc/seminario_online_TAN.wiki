@@ -129,7 +129,12 @@ Si no disponemos de GPU haremos (pero recordad que el proceso puede ser realment
 
 
 
+http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-eng.zip
+http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-spa.zip
+http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-seg-eng.zip
+http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-seg-spa.zip
 
+http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-aligned-brut-eng-spa.txt
 
 
 
