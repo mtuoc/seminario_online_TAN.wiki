@@ -145,3 +145,16 @@ Los dumps de la Wikipedia, y de todo el resto de proyectos de Wikimedia, se pued
 
 Por ejemplo, si queremos bajar la wikipedia Inglesa buscamos en esta página "enwiki" y seguimos el enlace. Podemos hacer lo mismo con la wikipedia española buscando "eswiki". El problema es que estos archivos son ENORMES y por lo tanto la descarga dura un buen rato y además vamos a utilizar mucho espacio de disco.
 
+Para hacer esta parte más ágil, vamos a practicar con dos lenguas que tienen Wikipedias de menor tamaño. Concretamente os propongo trabajar ahora mismo con las Wikipedia en asturiano y en occitano. Todo lo que hagamos será exactamente igual que para Wikipedias más grandes, como la inglesa y la española. Pero las pruebas serán mucho más ágiles con las Wikipedias pequeñas.
+
+Bajamos las Wikipedias:
+
+```
+wget https://dumps.wikimedia.org/astwiki/20240501/astwiki-20240501-pages-articles.xml.bz2
+wget https://dumps.wikimedia.org/ocwiki/20240501/ocwiki-20240501-pages-articles.xml.bz2
+```
+
+Los archivos que se descargan están comprimidos en bz2. ¡NO LOS DESCOMPRIMÁIS! Trabajaremos directamente con los archivos comprimidos. Esto es epecialmente importante cuando trabajemos con Wikipedias grandes. Por ejemplo, podemos visualizar el contenido con bzmore o bzcat, en lugar de more y cat.
+
+Observad el contenido de estos archivos. Como podéis ver estos archivos son archivos XML que contienen diversa información sobre los artículos y el texto de los archivos en sí, que está en formato wiki.
+
