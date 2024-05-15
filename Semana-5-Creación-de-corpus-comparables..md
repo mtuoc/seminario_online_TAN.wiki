@@ -1,4 +1,4 @@
-# Introducción
+# 1. Introducción
 
 La semana pasada ya vimos que es posible detectar segmentos traducidos en corpus que no son paralelos. Esto nos abre la puerta a crear corpus paralelos a partir de corpus comparables, es decir, buscar segmentos que son equivalentes de traducción en corpus no paralelos.
 
@@ -6,13 +6,13 @@ Más adelante veremos también que los corpus monolingües se pueden utilizar en
 
 Esta semana la dedicaremos a aprender a crear corpus comparables a partir de la [Wikipedia](https://www.wikipedia.org/). Este puede ser un recurso muy interesante, ya que esta enciclopedia está en muchos idiomas y habla de muchísimos temas. 
 
-# Lectura recomendada
+# 2. Lectura recomendada
 
 Esta semana os recomiendo la lectura de un artículo que habla de cómo se ha creado el corpus Wikimatrix, ya que tiene cierta relación con lo que vamos a hacer esta semana nosotros.
 
 [Schwenk, H., Chaudhary, V., Sun, S., Gong, H., & Guzmán, F. (2021, April). WikiMatrix: Mining 135M Parallel Sentences in 1620 Language Pairs from Wikipedia. In Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume (pp. 1351-1361).](https://aclanthology.org/2021.eacl-main.115/)
 
-# Wikipedia
+# 3. Wikipedia
 
 La [Wikipedia](https://www.wikipedia.org/) es una enciclopedia colaborativa que está disponible en unas 300 lenguas diferentes. Sobre la Wikipedia hay que tener en cuenta lo siguiente:
 
@@ -27,7 +27,7 @@ La [Wikipedia](https://www.wikipedia.org/) es una enciclopedia colaborativa que 
 * Todo el contenido de la Wikipedia es descargable mediate los [dumps](https://dumps.wikimedia.org/). Son archivos muy voluminosos, en la segunda parte de esta semana aprenderemos a trabajar con estos archivos.
 
 
-# Creación de corpus comparables con CCWikipedia
+# 4. Creación de corpus comparables con CCWikipedia
 
 Para esta parte de la actividad vamos a utilizar [https://github.com/aoliverg/CCWikipedia](https://github.com/aoliverg/CCWikipedia). En el [wiki](https://github.com/aoliverg/CCWikipedia/wiki/CCWikipedia) se explica con detalle esta aplicación. Como veréis, hay una versión con interfaz visuals. Podéis utilizar esta, pero os aconsejo utilizar la versión en Terminal, ya que la podréis utilizar incluso en servidores sin interfaz gráfica.
 
@@ -137,5 +137,11 @@ Podéis descargar los resultados de los procesos de los siguientes enlaces:
 
 Si observáis el resultado de la alineación, veréis que en las primera posiciones (recordad que el archivo de alineación está ordenado con las alineaciones con índices de confianza mayores en las primeras posicions) ha alineaciones inglés - inglés. Esto se debe a que en los artículos en español hay también segmentos en inglés y por esto se alinean. Pero esto lo podremos filtrar automàticamente mediante técnicas de limpieza de corpus, que veremos la semana que viene.
 
+# 5. Uso directo de los dumps de la Wikipedia
 
+En el apartado anterior hemos explicado la manera de crear corpus comparables a partir de la Wikipedia mediante un programa específico. El programa utiliza una gran base de datos para sabér qué artículos descargar, pero los artículos se descargan directamente de la Wikipedia. Esto hace que se hagan consultas masivas a la web de la Wikipedia con lo que en el extremos puedes crear un problema para la misma Wikipedia. Para evitar estas consultas masivas se puede trabar directamente con los *dumps* de la Wikipedia, que son archivos muy grandes que contienen todos los artículos de la wikipedia en una determinada lengua.
+
+Los dumps de la Wikipedia, y de todo el resto de proyectos de Wikimedia, se pueden descargar de https://dumps.wikimedia.org/backup-index.html
+
+Por ejemplo, si queremos bajar la wikipedia Inglesa buscamos en esta página "enwiki" y seguimos el enlace. Podemos hacer lo mismo con la wikipedia española buscando "eswiki". El problema es que estos archivos son ENORMES y por lo tanto la descarga dura un buen rato y además vamos a utilizar mucho espacio de disco.
 
