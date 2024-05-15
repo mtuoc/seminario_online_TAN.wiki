@@ -126,15 +126,16 @@ Si no disponemos de GPU haremos (pero recordad que el proceso puede ser realment
 
 `python3 MTUOC-bitext_mining.py medicine-uniq-eng.txt medicine-uniq-spa.txt medicine-aligned-brut-eng-spa.txt`
 
+Podéis descargar los resultados de los procesos de los siguientes enlaces:
 
 
+* Artículos en inglés: http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-eng.zip
+* Artículos en español: http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-spa.zip
+* Artículos en inglés segmentados: http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-seg-eng.zip
+* Artículos en español segmentados: http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-seg-spa.zip
+* Resultado de la alineació: http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-aligned-brut-eng-spa.txt
 
-http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-eng.zip
-http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-spa.zip
-http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-seg-eng.zip
-http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-seg-spa.zip
-
-http://lpg.uoc.edu/seminarioTAN/semana_5/medicine-aligned-brut-eng-spa.txt
+Si observáis el resultado de la alineación, veréis que en las primera posiciones (recordad que el archivo de alineación está ordenado con las alineaciones con índices de confianza mayores en las primeras posicions) ha alineaciones inglés - inglés. Esto se debe a que en los artículos en español hay también segmentos en inglés y por esto se alinean. Pero esto lo podremos filtrar automàticamente mediante técnicas de limpieza de corpus, que veremos la semana que viene.
 
 
 
