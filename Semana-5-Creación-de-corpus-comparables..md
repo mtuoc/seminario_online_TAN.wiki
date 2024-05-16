@@ -202,3 +202,79 @@ Para saber qué categorías poner en el archivo de categorías y así limitar lo
 
 * Opción manual I. La Wikipedia inglesa ofrece una página con categorías organizadas por disciplinas académicas: [https://en.wikipedia.org/wiki/Outline_of_academic_disciplines](https://en.wikipedia.org/wiki/Outline_of_academic_disciplines). Si os fijáis en la parte superior, esta misma página está disponible en otras lenguas. Si la lengua que os interesa está entre estas lenguas, podéis obtener información interesante sobre las categorías que os interesan allí.
 * Opción manual II. Podéis buscar artículos relacionados con las temática que os interesa, i fijaros en la parte inferior, a qué categorías están relacionadas estas página. Si hacéis clic sobre esa categoría, se abrirá una página de categoría que muchas veces contiene información sobre subcategorías. Explorando todo esto podréis ir generando el archivo de categorías.
+* Opción automática: En el mismo repositorio tenemos el programa exploreCategories.py que nos permite explorar las categorías que tienen los artículos que tienen una serie de categorías que queremos explorar. Este programa también dispone de la opción -h que nos muestra la ayuda:
+
+```
+python3 exploreCategories.py -h
+usage: exploreCategories.py [-h] -d DUMP_PATH -l LANGUAGE -c CATEGORY -o OUTFILE [--limit LIMIT]
+
+Script to explore categories from a Wikipedia dump
+
+options:
+  -h, --help            show this help message and exit
+  -d DUMP_PATH, --dump DUMP_PATH
+                        The wikipedia dump.
+  -l LANGUAGE, --language LANGUAGE
+                        The language code (en, es, fr ...).
+  -c CATEGORY, --categories CATEGORY
+                        A category or a list of categories separated by :.
+  -o OUTFILE, --outfile OUTFILE
+                        The output directory.
+  --limit LIMIT         The limit in number of articles found.
+```
+
+Por ejemplo, si queremos ver las categorías asociadas a Medicina, podemos escribir:
+
+```python3 exploreCategories.py -d astwiki-20240501-pages-articles.xml.bz2 -l ast -c Medicina --limit 100 -o categorias-medicina-ast.txt```
+
+El proceso es bastante lento, por lo que se puede utilizar la ocpión --limit que detiene el proceso cuando ha encontrado un número de páginas con la categoría dada (en el ejemplo 100). Si no se indica ningún límite el programa explora todo el dump. El programa creará el archivo categorias-medicina-ast.txt que contendrá la lista de categorías relacionadas por orden descendente de frecuencia de aparición, por ejemplo:
+
+```
+Medicina
+Especialidaes médiques
+Bioloxía
+Anatomía
+Biografíes por actividá
+Bioquímica
+Fármacos
+Ética
+Biofísica
+Química
+Wikipedia:Artículos ensin plantía llistaref
+Mitoloxía griega
+Llingüística
+Premios Nobel
+Fisioloxía
+Sicoloxía
+Antropoloxía
+Socioloxía
+```
+
+Por pantalla se ofrece además las categorías junto a su frecuencia:
+
+```
+Medicina 33
+Especialidaes médiques 5
+Bioloxía 3
+Anatomía 2
+Biografíes por actividá 1
+Bioquímica 1
+Fármacos 1
+Ética 1
+Biofísica 1
+Química 1
+Wikipedia:Artículos ensin plantía llistaref 1
+Mitoloxía griega 1
+Llingüística 1
+Premios Nobel 1
+Fisioloxía 1
+Sicoloxía 1
+Antropoloxía 1
+Socioloxía 1
+```
+
+Este archivo lo podemos editar para adaptarlo a nuestras necesidades y utilizarlo con el programa wikipedia2text.py explicado anteriormente.
+
+En lugar de una única categoría, es posible indicar una sere de categorías separadas por ":", por ejemplo:
+
+```python3 exploreCategories.py -d astwiki-20240501-pages-articles.xml.bz2 -l ast -c "Medicina:Anatomía:Especialidaes médiques" --limit 100 -o categorias-medicina-ast.txt```
