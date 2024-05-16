@@ -183,7 +183,17 @@ options:
   -c CATEGORIES, --categories CATEGORIES
                         A file with one category per line.
   -t TITLESFILE, --titlesfile TITLESFILE
-                        The output directory.
+                        A file where the converted article titles will be stored. By default titles-list.txt.
 ```
 
-Si queremos convertir todo el dump
+Si queremos convertir todo el dump de la wikipedia (adaptad el nombre del dump al que tengáis descargado:
+
+```python3 wikipedia2text.py -d astwiki-20240501-pages-articles.xml.bz2 -l ast -o wikipedia-ast/```
+
+El directorio de salida, wikipedia-ast en el ejemplo, se creará si no existe y contendrá un archivo de texto por cada artículo. En el archivo titles-list.txt se guardan el título de los archivos descargados. Podemos especificar otro nombre para este archivo con la opción -t.
+
+Ahora bien, en muchos casos nos interesará limitar los artículos convertidos a texto a una serie de categorias. Para ello podemos crear un archivo de texto, por ejemlo categorias.txt, que contenga una categoria por línea. El nombre de la categoría tiene que estar en la lengua correspondiente al dump que estamos tratando. Por ahora cread un archivo de texto categorias.txt que contenga por ejemplo Medicina (si tratáis el dump en asturiano). En el siguiente apartado veremos cómo podemos explorar las categorías en una lengua. Para limitar la conversión a los artículos de la categoria Medicina (o la que tengáis en el archivo categorias.txt podéis escribir:
+
+```python3 wikipedia2text.py -d astwiki-20240501-pages-articles.xml.bz2 -l ast -o wikipedia-medicina-ast/ -c categorias.txt```
+
+
