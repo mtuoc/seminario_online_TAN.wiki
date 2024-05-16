@@ -196,4 +196,9 @@ Ahora bien, en muchos casos nos interesará limitar los artículos convertidos a
 
 ```python3 wikipedia2text.py -d astwiki-20240501-pages-articles.xml.bz2 -l ast -o wikipedia-medicina-ast/ -c categorias.txt```
 
+## 5.2. Exploración de las categorías
 
+Para saber qué categorías poner en el archivo de categorías y así limitar los archivos generados tenemos diversas opciones:
+
+* Opción manual I. La Wikipedia inglesa ofrece una página con categorías organizadas por disciplinas académicas: [https://en.wikipedia.org/wiki/Outline_of_academic_disciplines](https://en.wikipedia.org/wiki/Outline_of_academic_disciplines). Si os fijáis en la parte superior, esta misma página está disponible en otras lenguas. Si la lengua que os interesa está entre estas lenguas, podéis obtener información interesante sobre las categorías que os interesan allí.
+* Opción manual II. Podéis buscar artículos relacionados con las temática que os interesa, i fijaros en la parte inferior, a qué categorías están relacionadas estas página. Si hacéis clic sobre esa categoría, se abrirá una página de categoría que muchas veces contiene información sobre subcategorías. Explorando todo esto podréis ir generando el archivo de categorías.
