@@ -158,3 +158,32 @@ Los archivos que se descargan están comprimidos en bz2. ¡NO LOS DESCOMPRIMÁIS
 
 Observad el contenido de estos archivos. Como podéis ver estos archivos son archivos XML que contienen diversa información sobre los artículos y el texto de los archivos en sí, que está en formato wiki.
 
+## 5.1. Conversión del dump en archivos de texto
+
+Una vez tenemos los dump nos interesa extraer un archivo de texto para cada uno de los artículos de interés. Quizás nos interese extraer los textos de todos los artículos, o bien nos interesará limitarnos a una serie de categorías.
+
+En el repositorio [https://github.com/aoliverg/dumpsWikipedia](https://github.com/aoliverg/dumpsWikipedia) tenéis disponibles una serie d'scripts que nos facilitarán esta tarea.
+
+El script wikipedia2text.py, que dispone de la opción -h que muestra la ayuda, nos permite convertir un dump de wikipedia en archivos de texto, uno para cada artículo:
+
+```
+python3 wikipedia2text.py -h
+usage: wikipedia2text.py [-h] -d DUMP_PATH -l LANGUAGE -o OUTDIR [-c CATEGORIES] [-t TITLESFILE]
+
+Script to convert Wikipedia dumps to text files according to a set of categories
+
+options:
+  -h, --help            show this help message and exit
+  -d DUMP_PATH, --dump DUMP_PATH
+                        The wikipedia dump.
+  -l LANGUAGE, --language LANGUAGE
+                        The language code (en, es, fr ...).
+  -o OUTDIR, --outdir OUTDIR
+                        The output directory.
+  -c CATEGORIES, --categories CATEGORIES
+                        A file with one category per line.
+  -t TITLESFILE, --titlesfile TITLESFILE
+                        The output directory.
+```
+
+Si queremos convertir todo el dump
