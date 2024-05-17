@@ -6,7 +6,7 @@
 
 [Semana 3. Creación de corpus paralelos (II). Descarga de sitios web](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-3.-Creaci%C3%B3n-de-corpus-paralelos-(II).-Descarga-de-sitios-web.)
 
-[Semana 4. Creación de corpus paralelos (III). Alineación de sitios web descargados.](https://github.com/mtuoc/seminario_online_TAN/wiki/Seminario-Entrenamiento-motores-de-traducci%C3%B3n-autom%C3%A1tica-neuronal)
+[Semana 4. Creación de corpus paralelos (III). Alineación de sitios web descargados.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-4.-Creaci%C3%B3n-de-corpus-paralelos-(III).-Alineaci%C3%B3n-de-sitios-web-descargados.)
 
 [Semana 5 Creación de corpus comparables.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-5-Creaci%C3%B3n-de-corpus-comparables.)
 
