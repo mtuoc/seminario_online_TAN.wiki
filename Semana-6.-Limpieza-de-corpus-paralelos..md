@@ -95,4 +95,15 @@ Si nos fijamos, este programa tiene una gran cantidad de opciones diferentes. Pa
 * Remove segments with equal source and target segments
 * Remove segments with more than 10% of segments in URLs
 
+Ahora vamos a ver unos cuantos ejemplos de uso con los archivos que hemos ido creando durante las pasadas semanas,
+
+En primer lugar vamos a hacer una limpieza básica al corpus EMEA eng-spa una vez eliminados los archivos. Puedes descargar este archivo desde [http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-eng-spa.txt), o bien escribiendo en el terminal:
+
+`wget http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-eng-spa.txt`
+
+Para hacer la limpieza con las opciones más habituales mediante la opción -a. Así, podemos escribir:
+
+`python3 MTUOC-clean-parallel-corpus.py -i corpusEMEA-uniq-eng-spa.txt -o corpusEMEA-uniq-clean-eng-spa.txt -a`
+
+
 
