@@ -60,7 +60,7 @@ Para alinear los archivos es recomendable disponer de un diccionario de alineaci
 
 Ahora para hacer la alineación crearemos un archivo batch mediante el programa MTUOC-create-batchfile.py:
 
-`python3 MTUOC-create-batchfile.py --dirSL seg-en --dirTL seg-es --dirALI ali-en-es --batchfile bathEnEs.txt --r1 en.txt --r2 es.txt`
+`python3 MTUOC-create-batchfile.py --dirSL seg-en --dirTL seg-es --dirALI ali-en-es --batchfile batchEnEs.txt --r1 en.txt --r2 es.txt`
 
 En pantalla probablemente veréis algo así (puede diferir si utilizáis vuestra propia descarga)
 
