@@ -105,5 +105,31 @@ Para hacer la limpieza con las opciones más habituales mediante la opción -a. 
 
 `python3 MTUOC-clean-parallel-corpus.py -i corpusEMEA-uniq-eng-spa.txt -o corpusEMEA-uniq-clean-eng-spa.txt -a`
 
+Ahora podemos contar los segmentos para observar si se han eliminado algunos de los segmentos:
 
+```
+wc -l corpusEMEA-uniq-*                                      
+1111327 corpusEMEA-uniq-clean-eng-spa.txt                                                                               
+1144260 corpusEMEA-uniq-eng-spa.txt                                                                                     
+2255587 total
+```
 
+Puedes descargar el archivo resultante de la limpieza de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-clean-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-clean-eng-spa.txt)
+
+El programa de limpieza permite también verificar las lenguas de los segmentos y eliminarlos si los segmentos no están en la lengua correcta. Ahora podemos limpiar el archivo resultante de la alineación mediante SBERT aliSBERT-uniq-brut-eng-spa.txt que podéis recuperar del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt). Podemos escribir:
+
+`python3 MTUOC-clean-parallel-corpus.py -i aliSBERT-uniq-brut-eng-spa.txt -o aliSBERT-uniq-clean-eng-spa.txt -a --vSL en --vTL es --vSetLanguages en,es --verbose`
+
+Con la opción --vSL indicamos la lengua de partida y con --vTL la de llegada. --vSetLanguages nos permite limitar el número de lenguas a detectar. Esto puede ser muy útil cuando estamos muy seguros que no pueden haber otras lenguas en juego. La opción --verbose nos permite ver en pantalla las acciones que realiza el programa de limpieza. Si las observamos veremos algo como esto:
+
+```
+TARGET NOT MATCHING: es en 'ALERTA DE MEDWATCH'
+TARGET NOT MATCHING: es en 'Acute Supplementation of Yerba Mate Extract Did Not Change Muscle Strength in Physically Active Men Following the Strength Muscle Test:'
+TARGET NOT MATCHING: es en 'Senokot Package Labeling, Purdue Products, L.'
+```
+
+Si os fijáis, en el primer caso detecta el segmento como inglés cuando en realidad está en español. De hecho ALERTA y DE son español, pero MEDWATCH es un nombre de un producto o servicio que está en inglés. Es muy habitual que para segmentos cortos, la detección de lengua no funcione correctamente. En el segundo caso la oración se detecta correctamente en inglés, cuando debería estar en castellano. Parece que este segmento es una referencia a un título de un artículo en inglés. Y en el tercer caso se trata del nombre de un compañía, que está en inglés pero se mantiene en español.
+
+Es decir, la detección de lengua no es fiable para segmentos cortos, y podemos eliminar segmentos correctos. Pero normalmente, si el corpus es de tamaño suficiente, es mejor eliminar cosas correctas que que queden cosas incorrectas.
+
+Puedes descargar el archivo resultante de la limpieza de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_6/aliSBERT-uniq-clean-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/aliSBERT-uniq-clean-eng-spa.txt)
