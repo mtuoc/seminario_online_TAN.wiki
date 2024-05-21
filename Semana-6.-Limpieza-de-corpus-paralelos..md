@@ -133,3 +133,10 @@ Si os fijáis, en el primer caso detecta el segmento como inglés cuando en real
 Es decir, la detección de lengua no es fiable para segmentos cortos, y podemos eliminar segmentos correctos. Pero normalmente, si el corpus es de tamaño suficiente, es mejor eliminar cosas correctas que que queden cosas incorrectas.
 
 Puedes descargar el archivo resultante de la limpieza de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_6/aliSBERT-uniq-clean-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/aliSBERT-uniq-clean-eng-spa.txt)
+
+Por último limpiaremos de la misma manera el corpus resultante de alinear la descarga de Medline utilizando hunalign: medline-uniq-eng-spa.txt, que podéis recuperar del siguiente enlace:  [http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-eng-spa.txt)
+
+`python3 MTUOC-clean-parallel-corpus.py -i medline-uniq-eng-spa.txt -o medline-uniq-clean-eng-spa.txt -a --vSL en --vTL es --vSetLanguages en,es`
+
+Podéis descargar el resultado de la limpieza de [http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-clean-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-clean-eng-spa.txt)
+
