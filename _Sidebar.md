@@ -10,5 +10,7 @@
 
 [Semana 5 Creación de corpus comparables.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-5-Creaci%C3%B3n-de-corpus-comparables.)
 
+[Semana 6. Limpieza de corpus paralelos.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-6.-Limpieza-de-corpus-paralelos.)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
