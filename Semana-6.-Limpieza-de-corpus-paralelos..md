@@ -149,3 +149,21 @@ En este apartado explicamos un algoritmo que reverifica las lenguas de partida y
 En el siguiente artículos se dan más detalles sobre el funcionamiento de este algoritmo (es una lectura recomendada para aquellos que quieran saber más detalles, pero no es obligatoria para seguir la actividad:
 
 [Oliver, A., & Álvarez, S. (2023). Filtering and rescoring the CCMatrix corpus for Neural Machine Translation training. In Proceedings of the 24th Annual Conference of the European Association for Machine Translation (pp. 39-45)](https://aclanthology.org/2023.eamt-1.5/)
+
+
+
+El proceso de rescoring puede ser lento y conviene tener paciencia para corpus muy grandes. Para probar el algoritmo hemos creado un archivo de 100 segmentos que contiene más o menos la mitad de los pares de segmentos que son equivalentes de traducción y la mitad que no lo son: [medline-part-toscore.txt](https://github.com/mtuoc/seminario_online_TAN/blob/main/semana_6/medline-part-toscore.txt)
+
+Entonces, para ejecutar el programa MTUOC-PCorpus-rescorer.py escribiremos:
+
+(no olvides descargar el modelo de detección de lengua)
+
+`wget https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin`
+
+Y entonces:
+
+`python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore.txt -d medline-part-rescore-database.sqlite`
+
+Es posible que aparezcan algunos warnings que podrás ignorar.
+
+Una vez acabado el proceso se habrá creado la base de datos SQLite medline-part-rescore-database.sqlite que contendrá toda la información.
