@@ -246,6 +246,10 @@ Si se dese modificar los parámetros de entrenamiento se puede editar la siguien
 
 `model = fasttext.train_supervised(input=training_data, epoch=25, lr=1.0, wordNgrams=2, verbose=2, minCount=1)`
 
+# 4. La nova normativa ortogràfica de l'IEC per al català
+
+En este apartado explico un proceso específico para el catalán, pero que es posible que tengan que aplicarse procesos similares para otras lenguas. El catalán recientemente (año 2017) ha modificado algunos aspectos de su ortografía. Esto hace que los textos anteriores a 2017 estén con una normativa determinada y que a partir de esta fecha y paulatinamente han ido cambiando a la nueva. Los cambios son pocos pero algunos muy frecuentes, como la eliminación de muchos acentos diacríticos (como dona (*mujer*) dóna (3a persona singular present idicativo del verbo donar, *dar*, es decir *da*; que en la nueva normativa se convierte en dona (sin acento diacrítico) para las dos acepciones). Por lo tanto, en los corpus en catalán es importante asegurarnos que los textos están en la normativa actual. Por suerte, prácticamente todos los cambios se pueden hacer de manera automática. En el repositorio [https://github.com/aoliverg/MTUOC-novaIEC](https://github.com/aoliverg/MTUOC-novaIEC) se encuentran una serie de scripts que permiten llevar a cabo esta acción.
+
 
 
 
