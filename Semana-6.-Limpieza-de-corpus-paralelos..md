@@ -167,3 +167,39 @@ Y entonces:
 Es posible que aparezcan algunos warnings que podrás ignorar.
 
 Una vez acabado el proceso se habrá creado la base de datos SQLite medline-part-rescore-database.sqlite que contendrá toda la información.
+
+Al tratarse de una base de datos SQLite se puede explorar directamente con sqlite3, pero para facilitar el uso de este programa se proporciona el script MTUOC-PCorpus-selector.py, que también dispopne de la opción -h para obtener la ayuda:
+
+```
+python3 MTUOC-PCorpus-selector.py -h
+usage: MTUOC-PCorpus-selector.py [-h] -d DATABASE --sl SL --sldc SLDC --tl TL --tldc TLDC [-m MINSBERT] [-l LIMIT] -o
+                                 OUTFILE
+
+MTUOC-PCorpus-selector: a script to select parallel segments from a rescorer database created with MTUOC_PCorpus-
+rescorer.
+
+options:
+  -h, --help            show this help message and exit
+  -d DATABASE, --database DATABASE
+                        The SQLITE database file.
+  --sl SL               The source language code.
+  --sldc SLDC           The minimum source language detection confidence.
+  --tl TL               The target language code.
+  --tldc TLDC           The minimum target language detection confidence.
+  -m MINSBERT, --minSBERT MINSBERT
+                        The minimum value for SBERT score.
+  -l LIMIT, --limit LIMIT
+                        The number of segments to be selected.
+  -o OUTFILE, --outfile OUTFILE
+                        The output file containing the parallel corpus.
+```
+
+Si queremos obtener únicamente los segmentos que tengan inglés como lengua de partida y español como lengua de llegada, con una confianza del 0.75 para la detección de lenguas y que sean equivalentes de traducción con una confianza también del 0.75, escribiremos:
+
+`python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl es --tldc 0.75 -m 0.75 -o medline-part-rescored.txt
+38`
+
+El programa muestra en la salida el número de segmentos resultantes, en este caso 38 y crea el archivo de salida medline-part-rescored.txt
+
+
+
