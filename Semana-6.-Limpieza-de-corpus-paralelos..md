@@ -140,3 +140,12 @@ Por último limpiaremos de la misma manera el corpus resultante de alinear la de
 
 Podéis descargar el resultado de la limpieza de [http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-clean-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-clean-eng-spa.txt)
 
+# 3. *Rescoring* de corpus
+
+En el apartado anterior hemos visto una serie de operaciones de limpieza para corpus paralelos. Entre estas operaciones, existe la posibilidad de verificar las lenguas de los segmentos para asegurarnos que estas lenguas sean las correctas. Pero entre todas esas operaciones ninguna verifica que el segmento original y el traducido sean realmente equivalentes de traducción. Es posible que las lenguas de los segmentos de partida y de llegada sean correctas, pero que los dos segmentos no sean equivalentes de traducción.
+
+En este apartado explicamos un algoritmo que reverifica las lenguas de partida y de llegada y que, además, comprueba si los segmentos originales y traducidos son equivalentes de traducción. Para hacer esta verificación representa el segmento original y traducido mediante un mismo modelo de sentence embeddings multilingüe. Una vez tenemos estos dos segmentos representados por sus sentence embeddings, dado que se han representado con el mismo modelo multilingüe, estarán dentro del mismo espacio vectoria y podremos calcular alguna medida de similitud, como por ejemplo una basada en la coseno entre los vectores. Si esta medida de similitud es suficientemente alta, podremos deducir que los segmentos son equivalentes de traducción. En cambio, si esta similitud es baja, podremos deducir que no son equivalentes de traducción. No hay un valor concreto que discrimine lo que es traducción o no, y tendremos que tomar algun valor de compromiso entre estar seguros que son equivalentes y no eliminar demasiados segmentos paralelos.
+
+En el siguiente artículos se dan más detalles sobre el funcionamiento de este algoritmo (es una lectura recomendada para aquellos que quieran saber más detalles, pero no es obligatoria para seguir la actividad:
+
+[Oliver, A., & Álvarez, S. (2023). Filtering and rescoring the CCMatrix corpus for Neural Machine Translation training. In Proceedings of the 24th Annual Conference of the European Association for Machine Translation (pp. 39-45)](https://aclanthology.org/2023.eamt-1.5/)
