@@ -202,4 +202,50 @@ Si queremos obtener únicamente los segmentos que tengan inglés como lengua de 
 El programa muestra en la salida el número de segmentos resultantes, en este caso 38 y crea el archivo de salida medline-part-rescored.txt
 
 
+# 4. Entrenamiento de un modelo de detección de lengua
+
+En los ejemplos anteriores hemos utilizado un modelo de detección de lengua que se distribuye con la herramienta fasttext. Este modelo es capaz de detectar entre muchas lenguas diferentes. En estos modelos multilingüe habitualmente las lengas "menores" están menos representadas y ante una oración en dos lenguas parecidas, por ejemplo español y asturiano, el algoritmo tiende a clasificarla como española. Puede resultar de utilidad entrenar un modelo propio que incluya únicamente un conjunto de lenguas de trabajo, especialmente si entre estas lenguas se encuentran lenguas con menos recursos. En estos casos puede ser interesante compenar el tamaño de los corpus utilizados a la lengua menor.
+
+Aquí vamos a explicar cómo entrenar un modelo de fasttext para dos lenguas, pero el procedimiento es el mismo para tratar un número mayor de lenguas. Aquí utilizaremos un corpus pequeño, por ejemplo el [Wikimedia](https://opus.nlpl.eu/wikimedia/es&ast/v20230407/wikimedia) para el asturiano y el español, que contiene unos 45.000 segmentos.
+
+Podemos descargar el corpus directamente haciendo:
+
+`wget https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/ast-es.txt.zip`
+
+y una vez descomprimido haremos los siguientes pasos:
+
+1. Añadir un prefijo determinado a las oraciones en cada lengua. Este prefijo tiene que ser, en nuestro ejemplo __label__ast para el asturiano y __label_es para el español. Para más lenguas haríamos lo mismo. En Linux podemos añadir un prefijo a cada línea escribiendo:
+
+```
+sed 's/^/__label__ast /' wikimedia.ast-es.ast > wikimedia-prefix-ast.txt
+sed 's/^/__label__es /' wikimedia.ast-es.es > wikimedia-prefix-es.txt
+```
+
+Alternativamente podemos utilizar el script addPrefix.py que se distribuye con MTUOC-PCorpus-rescorer, escribiendo:
+
+```
+python3 addPrefix.py wikimedia.ast-es.ast wikimedia-prefix-ast.txt ast
+python3 addPrefix.py wikimedia.ast-es.es wikimedia-prefix-es.txt es
+```
+
+Ahora concatenamos y mezclamos los archivos:
+
+`cat wikimedia-prefix-ast.txt wikimedia-prefix-es.txt | shuf > corpus-entrenamiento.txt`
+
+Y en el corpus-entrenamiento.txt tendremos nuestro corpus de entrenamiento.
+
+2. Entrenar el modelo:
+
+Para entrenar el modelo se tiene que escribir:
+
+`python3 trainFasttextModel.py corpus-entrenamiento.txt modelo-ast-es.bin`
+
+El modelo estará en el archivo modelo-ast-es.bin.
+
+Si se dese modificar los parámetros de entrenamiento se puede editar la siguiente linea del script trainFasttextModel.py:
+
+`model = fasttext.train_supervised(input=training_data, epoch=25, lr=1.0, wordNgrams=2, verbose=2, minCount=1)`
+
+
+
 
