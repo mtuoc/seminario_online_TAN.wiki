@@ -263,13 +263,9 @@ También es importante recordar que cuando utilizamos subword-nmt los corpus tie
 
 AQUI AQUI AQUI
 
-#### C1.5.c. sentencepiece
+### 3.5.c. sentencepiece
 
 Todos los detalles sobre sentencepiece se pueden encontrar en Github: [https://github.com/google/sentencepiece](https://github.com/google/sentencepiece)
-
-También es recomendable leer el artículo:
-
-[Kudo, T., & Richardson, J. (2018). Sentencepiece: A simple and language independent subword tokenizer and detokenizer for neural text processing. arXiv preprint arXiv:1808.06226.](https://www.google.com/url?q=https%3A%2F%2Farxiv.org%2Fabs%2F1808.06226&sa=D&sntz=1&usg=AOvVaw2x2BHRVCmoC-VTabmArA8_)
 
 Para instalar sentencepiece en nuestro ordenador es necesario seguir los siguientes pasos:
 
@@ -300,19 +296,19 @@ Aunque no haya una regla única para decidir entre una opción u otra, aquí dej
 * Si los textos a traducir son muy libres en el uso de oraciones en mayúsculas (por ejemplo en literatura donde los títulos de los capítulos pueden ir en mayúculas), es mejor optar por tokenización, truecasing y sentencepiece.
 * En los casos en que el uso de palabras u oraciones en mayúsculas están limitados a pocos casos repetitivos (por ejemplo textos de diarios oficiales de gobiernos) es mejor utilizar solo sentencepiece.
 
-En los archivos de ejemplo, podemos aplicar sentencepiece sobre el corpus tokenizado y truecased haciendo:
+Podemos aplicar sentencepiece sobre el corpus tokenizado y truecased haciendo (no es necesario que repliques estas instrucciones):
 
-spm_train --input=corpus100K.true.en --model_prefix=spmodel-en --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
-spm_encode --model=spmodel-en.model --output_format=piece < corpus100K.true.en> corpus100K.SP.en
+spm_train --input=corpus.true.en --model_prefix=spmodel-en --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
+spm_encode --model=spmodel-en.model --output_format=piece < corpus100K.true.en> corpus.sp.en
 
 Y observamos los resultados:
 
 `▁the ▁us ▁loves ▁ly n ch ings ▁, ▁especially ▁from ▁the ▁air ▁, ▁knowing ▁that ▁they ▁are ▁more ▁powerful ▁than ▁principles ▁.`
 
-Hacemos lo mismo para el catalán:
+Hacemos lo mismo para el catalán, por ejemplo:
 
 ```
-spm_train --input=corpus100K.true.ca --model_prefix=spmodel-ca --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
+spm_train --input=corpus.true.ca --model_prefix=spmodel-ca --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
 spm_encode --model=spmodel-ca.model --output_format=piece < corpus100K.true.ca> corpus100K.SP.ca
 ```
 
@@ -344,7 +340,7 @@ En sentencepiece se suele aplicar el mismo criterio sobre la concatenación de l
 a de partida y de llegada.
 * para lenguas que no utilizan el mismo alfabeto: por separado para cada lengua.
 
-### C1.6. División del corpus en train, val y eval
+## 3.6. División del corpus en train, val y eval
 
 El corpus paralelo de entrenamiento lo dividiremos en tres fragmentos:
 
@@ -352,26 +348,4 @@ El corpus paralelo de entrenamiento lo dividiremos en tres fragmentos:
 * **val**: será el fragmento que se utilizará en cada iteración de entren
 * **eval**: será el fragmento que se utilice para evaluar el sistema una vez entrenado.
 
-Para hacer esta separación podemos utilizar el programa [MTUOC_split_corpus.py](https://drive.google.com/file/d/1idEdv1Wl6bDF0Q06kezb9u197ndalQFq/view?usp=sharing)
-
-Puedes utilizar el siguiente archivo de corpus: [EMEA-limpio-eng-spa.txt](https://drive.google.com/file/d/1W-2cd74EPO8xzzMuQMSnTbto0VSU0PZy/view?usp=sharing)
-
-Es necesario saber el número de líneas del corpues que queremos dividir, para ello recuerda el uso de wc -l
-
-```
-wc -l EMEA-limpio-eng-spa.txt
-269053
-```
-
-En total tiene 269.053 segmentos, como reservamos 10.000 para val y eval (5.000 para cada uno), el corpus train tendrá 268.053 segmentos. Entonces escribimos:
-
-```
-python3 MTUOC_split_corpus.py EMEA-limpio-eng-spa.txt train-eng-spa.txt 268053 val-eng-spa.txt 5000 eval-eng-spa.txt 5000
-['train-eng-spa.txt', '268053', 'val-eng-spa.txt', '5000', 'eval-eng-spa.txt', '5000']
-```
-
-Y se generan los siguientes archivos con los siguientes números de segmentos:
-
-* train-eng-spa.txt 268053
-* val-eng-spa.txt 5000
-* eval-eng-spa.txt 5000
+Como veremos más adelante, esta separación la podremos hacer con el script de preprocesamiento. Es muy importante que no hayan segmentos comunes en estos tres subcorpus, por lo que es muy aconsejable eliminar los segmentos repetidos de nuestro corpus (tal y como hemos aprendido a hacerlo en semanas anteriores) antes de realizar los pasos de preprocesamiento.
