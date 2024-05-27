@@ -12,5 +12,7 @@
 
 [Semana 6. Limpieza de corpus paralelos.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-6.-Limpieza-de-corpus-paralelos.)
 
+[Semana 7. Preprocesamiento de corpus paralelos para el entrenamiento de motores de traducción automática neuronal.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-7.-Preprocesamiento-de-corpus-paralelos-para-el-entrenamiento-de-motores-de-traducci%C3%B3n-autom%C3%A1tica-neuronal.)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
