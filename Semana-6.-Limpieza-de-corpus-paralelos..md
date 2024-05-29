@@ -197,7 +197,7 @@ options:
 Si queremos obtener únicamente los segmentos que tengan inglés como lengua de partida y español como lengua de llegada, con una confianza del 0.75 para la detección de lenguas y que sean equivalentes de traducción con una confianza también del 0.75, escribiremos:
 
 `python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl es --tldc 0.75 -m 0.75 -o medline-part-rescored.txt
-38`
+`
 
 El programa muestra en la salida el número de segmentos resultantes, en este caso 38 y crea el archivo de salida medline-part-rescored.txt
 
