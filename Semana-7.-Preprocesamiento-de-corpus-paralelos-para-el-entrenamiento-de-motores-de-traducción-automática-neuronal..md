@@ -261,8 +261,6 @@ Es interesante leer el apartado "BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN 
 
 También es importante recordar que cuando utilizamos subword-nmt los corpus tienen que estar tokenizados y truecased.
 
-AQUI AQUI AQUI
-
 ### 3.5.c. sentencepiece
 
 Todos los detalles sobre sentencepiece se pueden encontrar en Github: [https://github.com/google/sentencepiece](https://github.com/google/sentencepiece)
@@ -534,4 +532,9 @@ BPE_DROPOUT_P: 0.1
 
 -----------------
 
-Hay muchos parámetros que no hemos cambiado porque el valor por defecto ya nos iba bien. Pero para otros pares de lenguas se tendrá que tener cuidado en seleccionar los parámetros adecuados
+Hay muchos parámetros que no hemos cambiado porque el valor por defecto ya nos iba bien. Pero para otros pares de lenguas se tendrá que tener cuidado en seleccionar los parámetros adecuados.
+
+Una vez editado nuestro archivo de configuración, para poner el marcha el preprocesamiento símplemente escribiremos:
+
+`python3 MTUOC-corpus-preprocessing.py`
+
