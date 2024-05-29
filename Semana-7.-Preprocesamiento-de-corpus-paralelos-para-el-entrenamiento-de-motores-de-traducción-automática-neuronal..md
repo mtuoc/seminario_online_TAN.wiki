@@ -349,3 +349,24 @@ El corpus paralelo de entrenamiento lo dividiremos en tres fragmentos:
 * **eval**: será el fragmento que se utilice para evaluar el sistema una vez entrenado.
 
 Como veremos más adelante, esta separación la podremos hacer con el script de preprocesamiento. Es muy importante que no hayan segmentos comunes en estos tres subcorpus, por lo que es muy aconsejable eliminar los segmentos repetidos de nuestro corpus (tal y como hemos aprendido a hacerlo en semanas anteriores) antes de realizar los pasos de preprocesamiento.
+
+# 4. MTUOC-corpus-preprocessing
+
+El preprocesamiento del corpus lo vamos a realizar con MTUOC-corpus-preprocessing: [https://github.com/mtuoc/MTUOC-corpus-preprocessing](https://github.com/mtuoc/MTUOC-corpus-preprocessing). El funcionamiento será muy sencillo ya que, como veremos, es un programa que se configura mediante un archivo YAML. Pero antes de utilizar el programa es muy importante instalar los prerequisitios, a los que le dedicamos un subapartado entoro.
+
+## 4.1. Prerequisitos
+
+Además de los propios prerequisitos del MTUOC-corpus-preprocessing.py, que veremos un poco más adelante, el programa precisa de toda una serie de programas auxiliars que deben estar ubicados en un directorio de vuestro ordenador. Pueden estar en cualquier directorio, pero si trabajas en Linux aconsejo ponerlos directamente en la raíz del sistema, bajo un directorio que se llame MTUOC (es decir, que esté en /MTUOC).
+
+Todos estos programas auxiliares se pueden encontarar en el repositorio [https://github.com/mtuoc/MTUOC](https://github.com/mtuoc/MTUOC). Los programas incluídos en este repositorio tienen unos requirements que están en el archivo requierements.txt
+
+Para mover este directorio a la raíz (/) si estás en Linux puedes hacer:
+
+```
+git clone https://github.com/mtuoc/MTUOC.git
+sudo mv /MTUOC /
+```
+
+Si trabajas en Mac, antes de hacer lo anterior copia todos los archivos del directorio MacOs al directorio superior, para reemplazar los binarios de Linux por los de Mac.
+
+
