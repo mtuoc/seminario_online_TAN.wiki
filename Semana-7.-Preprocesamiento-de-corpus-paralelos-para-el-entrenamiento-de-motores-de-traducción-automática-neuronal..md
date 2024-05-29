@@ -372,3 +372,166 @@ Si trabajas en Mac, antes de hacer lo anterior copia todos los archivos del dire
 ## 4.2. Preprocesamiento de corpus
 
 El preprocesamiento de corpus se hace con el programa MTUOC-corpus-preprocessing.py. Este programa se configura mediante el archivo config-corpus-preprocessing.yaml. Los archivos yaml son archivos de textos, ábrelo con un buen editor de textos y edita los campos necesarios. En este primer preprocesamiento vamos a utilizar el corpus corpus-medicina-eng-spa.txt que podéis descargar de este enlace [ENLACE]. Este corpus es la concatenación del corpus EMEA con el Medline alineado y después de hacer el resccoring. A continuación copio el archivo de congiguración y en negrita pongo lo que tenéis que editar y en cursiva una explicación de cada campos
+
+-----
+MTUOC: **/MTUOC**
+
+*Aquí no es necesario tocar nada SI habéis puesto los componentes auxiliares en este directorio, si no es así indicad el directorio.*
+
+preprocess_type: sentencepiece
+
+#one of smt sentencepiece subwordnmt
+
+*Mantendremos sentencepiece*
+
+
+VERBOSE: True
+
+LOG_FILE: process.log
+
+DELETE_TEMP: *True*
+
+
+corpus: **corpus-medicina-eng-spa.txt**
+
+from_train_val: False
+
+train_corpus: train-eng-spa.txt
+
+val_corpus: val-eng-spa.txt
+
+valsize: 5000
+
+evalsize: 5000
+
+SLcode3: eng
+
+SLcode2: en
+
+TLcode3: spa
+
+TLcode2: es
+
+SL_DICT: /MTUOC/eng.dict
+
+TL_DICT: /MTUOC/spa.dict
+
+#state None or null.dict if not word form dictionary available for that languages
+
+SL_TOKENIZER: MTUOC_tokenizer_eng.py
+
+TOKENIZE_SL: False
+
+TL_TOKENIZER: MTUOC_tokenizer_spa.py
+
+TOKENIZE_TL: False
+
+###PREPARATION
+
+REPLACE_EMAILS: True
+
+EMAIL_CODE: "@EMAIL@"
+
+REPLACE_URLS: True
+
+URL_CODE: "@URL@"
+
+TRAIN_SL_TRUECASER: True
+
+TRAIN_SL_TRUECASER_MAXLINES: 10000000
+
+#-1 no limit
+
+TRUECASE_SL: False
+
+SL_TC_MODEL: auto
+
+#if auto the name will be tc.+SLcode2
+
+TRAIN_TL_TRUECASER: True
+
+TRAIN_TL_TRUECASER_MAXLINES: 10000000
+
+#-1 no limit
+
+TRUECASE_TL: False
+
+TL_TC_MODEL: auto
+
+#if auto the name will be tc.+TLcode2
+
+CLEAN: False
+
+MIN_TOK: 1
+
+MAX_TOK: 80
+
+MIN_CHAR: 1
+
+MAX_CHAR: 1000
+
+#SENTENCE PIECE and SUBWORD NMT
+
+bos: <s>
+
+#<s> or None
+
+eos: </s>
+
+#</s> or None
+
+JOIN_LANGUAGES: True
+
+*IMPORTANTE: mantenemos join_languages en True porque en este ejemplo se trata de dos lenguas que utilizan el mismo alfabeto.*
+
+SPLIT_DIGITS: True
+
+VOCABULARY_THRESHOLD: 50
+
+#SMT
+
+REPLACE_NUM: False
+
+NUM_CODE: "@NUM@"
+
+
+#SENTENCE PIECE
+
+CONTROL_SYMBOLS: ""
+
+USER_DEFINED_SYMBOLS: "@EMAIL@,@URL@,<tag0>,<tag1>,<tag2>,<tag3>,<tag4>,<tag5>,<tag6>,<tag7>,<tag8>,<tag9>,<tag10>,<tag11>,<tag12>,<tag13>,<tag14>,<tag15>,<tag16>,<tag17>,<tag18>,<tag19>,<tag20>,<tag21>,<tag22>,<tag23>,<tag24>,<tag25>,<tag26>,<tag27>,<tag28>,<tag29>,<tag30>,</tag0>,</tag1>,</tag2>,</tag3>,</tag4>,</tag5>,</tag6>,</tag7>,</tag8>,</tag9>,</tag10>,<tag11/>,<tag12/>,<tag13/>,<tag14/>,<tag15/>,<tag16/>,<tag17/>,<tag18/>,<tag19/>,<tag20/>,</tag21>,</tag22>,</tag23>,</tag24>,</tag25>,</tag26>,</tag27>,</tag28>,</tag29>,</tag30>"
+SP_MODEL_PREFIX: spmodel
+
+MODEL_TYPE: bpe
+
+#one of unigram, bpe, char, word
+
+VOCAB_SIZE: 32000
+
+CHARACTER_COVERAGE: 1.0
+
+CHARACTER_COVERAGE_SL: 1.0
+
+CHARACTER_COVERAGE_TL: 1.0
+
+INPUT_SENTENCE_SIZE: 5000000
+
+#SUBWORD NMT
+
+LEARN_BPE: True
+
+JOINER: "@@"
+
+#use one of ￭ or @@
+
+NUM_OPERATIONS: 85000
+
+APPLY_BPE: True
+
+BPE_DROPOUT: True
+
+BPE_DROPOUT_P: 0.1
+
+-----------------
+
+Hay muchos parámetros que no hemos cambiado porque el valor por defecto ya nos iba bien. Pero para otros pares de lenguas se tendrá que tener cuidado en seleccionar los parámetros adecuados
