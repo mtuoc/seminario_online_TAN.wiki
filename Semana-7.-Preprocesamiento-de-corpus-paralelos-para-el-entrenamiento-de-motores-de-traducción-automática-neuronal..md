@@ -567,3 +567,22 @@ Una vez editado nuestro archivo de configuración, para poner el marcha el prepr
 
 `python3 MTUOC-corpus-preprocessing.py`
 
+
+python3 -m pip install cython
+
+git clone https://github.com/robertostling/eflomal.git
+cd eflomal
+python3 -m pip install .
+
+o si dona errors
+python3 -m pip install eflomal
+
+If you want to compile and install only the C binary, run:
+
+make -C src
+sudo make -C src install
+
+
+git clone https://github.com/mtuoc/MTUOC_eflomal_aligner.git
+
+python3 MTUOC_eflomal_aligner.py --cL1 train.sp.en --cL2 train.sp.es --fwd train.sp.en.es.align --rev train.sp.es.en.align --outpriors eng-spa.priors
