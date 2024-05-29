@@ -367,6 +367,35 @@ sudo mv /MTUOC /
 
 Si trabajas en Mac, antes de hacer lo anterior copia todos los archivos del directorio MacOs al directorio superior, para reemplazar los binarios de Linux por los de Mac.
 
+Es importante también realizar la instalación completa de sentencepiece como se indica en [https://github.com/google/sentencepiece](https://github.com/google/sentencepiece):
+
+Python module
+SentencePiece provides Python wrapper that supports both SentencePiece training and segmentation. You can install Python binary package of SentencePiece with.
+
+pip install sentencepiece
+For more detail, see [Python module](https://github.com/google/sentencepiece/blob/master/python/README.md)
+
+Build and install SentencePiece command line tools from C++ source
+The following tools and libraries are required to build SentencePiece:
+
+[cmake](https://cmake.org/)
+C++11 compiler
+[gperftools](https://github.com/gperftools/gperftools) library (optional, 10-40% performance improvement can be obtained.)
+On Ubuntu, the build tools can be installed with apt-get:
+
+% sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev
+Then, you can build and install command line tools as follows.
+
+% git clone https://github.com/google/sentencepiece.git 
+% cd sentencepiece
+% mkdir build
+% cd build
+% cmake ..
+% make -j $(nproc)
+% sudo make install
+% sudo ldconfig -v
+On OSX/macOS, replace the last command with sudo update_dyld_shared_cache
+
 ## 4.2. Preprocesamiento de corpus
 
 El preprocesamiento de corpus se hace con el programa MTUOC-corpus-preprocessing.py. Este programa se configura mediante el archivo config-corpus-preprocessing.yaml. Los archivos yaml son archivos de textos, ábrelo con un buen editor de textos y edita los campos necesarios. En este primer preprocesamiento vamos a utilizar el corpus corpus-medicina-eng-spa.txt que podéis descargar de este enlace [ENLACE]. Este corpus es la concatenación del corpus EMEA con el Medline alineado y después de hacer el resccoring. A continuación copio el archivo de congiguración y en negrita pongo lo que tenéis que editar y en cursiva una explicación de cada campos
