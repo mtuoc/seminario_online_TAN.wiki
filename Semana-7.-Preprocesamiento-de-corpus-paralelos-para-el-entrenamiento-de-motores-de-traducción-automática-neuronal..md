@@ -398,7 +398,7 @@ On OSX/macOS, replace the last command with sudo update_dyld_shared_cache
 
 ## 4.2. Preprocesamiento de corpus
 
-El preprocesamiento de corpus se hace con el programa MTUOC-corpus-preprocessing.py. Este programa se configura mediante el archivo config-corpus-preprocessing.yaml. Los archivos yaml son archivos de textos, ábrelo con un buen editor de textos y edita los campos necesarios. En este primer preprocesamiento vamos a utilizar el corpus corpus-medicina-eng-spa.txt que podéis descargar de este enlace [ENLACE]. Este corpus es la concatenación del corpus EMEA con el Medline alineado y después de hacer el resccoring. A continuación copio el archivo de congiguración y en negrita pongo lo que tenéis que editar y en cursiva una explicación de cada campos
+El preprocesamiento de corpus se hace con el programa MTUOC-corpus-preprocessing.py. Este programa se configura mediante el archivo config-corpus-preprocessing.yaml. Los archivos yaml son archivos de textos, ábrelo con un buen editor de textos y edita los campos necesarios. En este primer preprocesamiento vamos a utilizar el corpus corpus-medicina-eng-spa.txt que podéis descargar de este [enlace](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt). Este corpus es la concatenación del [corpus EMEA](http://lpg.uoc.edu/semana_7/corpusEMEA-uniq-clean-eng-spa.txt] con el [Medline alineado y después de hacer el resccoring](http://lpg.uoc.edu/semana_7/medline-rescored075-eng-spa.txt). A continuación copio el archivo de congiguración y en negrita pongo lo que tenéis que editar y en cursiva una explicación de cada campos
 
 -----
 MTUOC: **/MTUOC**
@@ -567,22 +567,3 @@ Una vez editado nuestro archivo de configuración, para poner el marcha el prepr
 
 `python3 MTUOC-corpus-preprocessing.py`
 
-
-python3 -m pip install cython
-
-git clone https://github.com/robertostling/eflomal.git
-cd eflomal
-python3 -m pip install .
-
-o si dona errors
-python3 -m pip install eflomal
-
-If you want to compile and install only the C binary, run:
-
-make -C src
-sudo make -C src install
-
-
-git clone https://github.com/mtuoc/MTUOC_eflomal_aligner.git
-
-python3 MTUOC_eflomal_aligner.py --cL1 train.sp.en --cL2 train.sp.es --fwd train.sp.en.es.align --rev train.sp.es.en.align --outpriors eng-spa.priors
