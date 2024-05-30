@@ -567,3 +567,38 @@ Una vez editado nuestro archivo de configuración, para poner el marcha el prepr
 
 `python3 MTUOC-corpus-preprocessing.py`
 
+# 5. Guided alignment
+
+## 5.1. Introducción
+
+Un motor de traducción automática neuronal (y estadístico también) tiene que ser capaz, además de darnos una traducción de calidad, proporcionarnos cierta información adicional. En este apartado hablaremos de la importancia que el sistema de TA sea capaz de proporcionarnos información sobre la alineación a nivel de palabra (o subpalabra). Es decir, la relación entre las palabras de la oración original y la traducida. Por ejemplo, si nuesto original es:
+
+This is a simple example .
+
+Y la traducción automática es:
+
+Este es un ejemplo simple .
+
+(fijaros que está tokenizada ya que el punto final está separado)
+
+Querremos que el sistema también nos proporcione la alineación a nival de palabra que será:
+
+0-0 0-1 2-2 3-4 4-3 5-5
+
+Esto tiene diversas utilidades, por ejemplo, la capacidad de poder recuperar etiquetas XML que pueda tener el texto. Por ejemplo, si el texto de partida continene etiquetas:
+
+
+This is a <b>simple</b> example .
+
+Al sistema habitualmente se le manda a traducir el segmento sin la etiquetas y después con la información de alineación colocará las etiquetas a la traducción automática. El algoritmo ve que en la palabra 3 del original hay una etiqueta de obertura antes y de cierre después. Observando la alineació a nivel de palabra verá que la palabra equivalente a la 3 inglesa es la 4 española y colocará las etiquetas entre estas palabras, resultando:
+
+Este es un ejemplo <b>simple</b> .
+
+Hay que tener en cuenta que los sistemas estadísticos, como Moses, por ejemplo, son capaces de devolver la información de alineación con precisión. De los motores neuronales, los s2s también son capaces de devolver esta información con precisión, pero los de tipo transformer no. Para los neuronales tipo transforme lo que se hace es entrenar una capa del modelo para que sea capaz de devolver la alineación con precisión. A esta técnica se le denomina *guided alignment*. Pero para poder entrenar esta capa necesitamos disponer de la alineación a nivel de palabra del corpus de entrenamiento (y opcionalmente también del de validación). 
+
+En este apartado aprenderemos a generar la alineación a nivel de palabra (en realidad subpalabra porque utilizamos sentencepiece) del corpus de entrenamiento.
+
+## 5.2. eflomal
+
+
+## 5.3. MTUOC_guided_alignment_eflomal
