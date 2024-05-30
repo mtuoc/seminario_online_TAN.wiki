@@ -598,7 +598,36 @@ Hay que tener en cuenta que los sistemas estadísticos, como Moses, por ejemplo,
 
 En este apartado aprenderemos a generar la alineación a nivel de palabra (en realidad subpalabra porque utilizamos sentencepiece) del corpus de entrenamiento.
 
-## 5.2. eflomal
+## 5.2. fast_align
 
+Existen diversas opciones de algoritmos para alinear corpus a nivel de palabra. No confundir aquí la alineación de corpus paralelos que hemos visto en semanas anteriores, donde queremos obtener pares de segmentos en dos lenguas que sean equivalentes de traducción. Ahora queremos alinear estos segmentos a nivel de palabra (o subpalabra), es decir, relacionar cada palabra de la lengua 1 con su correspondiente palabra de la lengua 2. Entre los algoritmos más utilizados en TA podemos destacar:
 
-## 5.3. MTUOC_guided_alignment_eflomal
+* eflomal: [https://github.com/robertostling/eflomal](https://github.com/robertostling/eflomal)
+* fast_align: [https://github.com/clab/fast_align](https://github.com/clab/fast_align)
+
+En esta actividad vamos a aprender a utilizar fast_align. Podéis compilarlo vosotros mismos como se explica en su repositorio o bien utilizar directamente la versión que se distribuye con los scripts auxiliares de MTUOC y que probablemente ya hayáis descargado en semanas anteriores. También os pongo el programa en los archivos de esta semana: [https://github.com/mtuoc/seminario_online_TAN/tree/main/semana_7](https://github.com/mtuoc/seminario_online_TAN/tree/main/semana_7).
+
+### 5.2.1. Paso 1. Convertir los corpus a alinear
+
+Los dos corpus a alinear (el correspondiente a la lengua 1 y el correspondiente a la lengua 2) se tiene que convertir en un único archivo en un formato:
+
+`segmento_L1 ||| segmento_L2`
+
+Esto lo podemos hacer de dos maneras.
+
+1. Directamente en el Terminal de Linux:
+
+`paste train.sp.en train.sp.es | sed 's/\t/ ||| /' > train.toalign`
+
+O bien mediante el script de Python mergefiles.py que se distribuye en los archivos de esta semana:
+
+`python3 mergefiles.py train.sp.en train.sp.es > train.toalign`
+
+Ahora ya podemos hacer la alineación, en las dos direcciones (*forward*, es decir L1-L2; y *reverse* es decir L2-L1):
+
+```
+/fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.es.align 2>fwd_err
+./fast_align -i train.toalign -r -d -v -o -p rev_params >train.sp.es.en.align 2>rev_err
+```
+
+Las alineaciones estarán en train.sp.en.es.align (la dirección eng-spa) y en train.sp.es.en.align (la dirección spa-eng).
