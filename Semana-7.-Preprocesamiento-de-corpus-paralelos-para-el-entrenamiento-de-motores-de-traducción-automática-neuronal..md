@@ -626,8 +626,24 @@ O bien mediante el script de Python mergefiles.py que se distribuye en los archi
 Ahora ya podemos hacer la alineación, en las dos direcciones (*forward*, es decir L1-L2; y *reverse* es decir L2-L1):
 
 ```
-/fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.es.align 2>fwd_err
+./fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.es.align 2>fwd_err
 ./fast_align -i train.toalign -r -d -v -o -p rev_params >train.sp.es.en.align 2>rev_err
 ```
 
-Las alineaciones estarán en train.sp.en.es.align (la dirección eng-spa) y en train.sp.es.en.align (la dirección spa-eng).
+Las alineaciones estarán en train.sp.en.es.align (la dirección eng-spa) y en train.sp.es.en.align (la dirección spa-eng). En fwd_params i rev_params se guardan los parámetros de la alineación. No los vamos a utilizar en este seminario, pero pueden servir para alinear corpus más pequeños (de los que no se pueden obtener tantas estadísticas) aprovechando los parámetros de una alineación anterior de un corpus más grande. De hecho, estrictamente para entrenar los motores podemos simplificar las instrucciones anteriores poniendo:
+
+```
+./fast_align -i train.toalign -d -v -o >train.sp.en.es.align
+./fast_align -i train.toalign -r -d -v -o >train.sp.es.en.align 
+```
+
+Es importante verificar que todos los archivos train.sp tienen las mismas líneas:
+
+```
+ wc -l *.sp.*
+  1145905 train.sp.en
+  1145905 train.sp.en.es.align
+  1145905 train.sp.es
+  1145905 train.sp.es.en.align
+  4583620 total
+```
