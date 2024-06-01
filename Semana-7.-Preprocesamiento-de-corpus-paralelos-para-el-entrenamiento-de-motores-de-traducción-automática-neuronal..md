@@ -648,5 +648,5 @@ Es importante verificar que todos los archivos train.sp tienen las mismas línea
   4583620 total
 ```
 
-Podéis descargar el resultado de la alineación del archivo [alineacion.zip](lpg.uoc.edu/seminarioTAN/semana_7/alineacion.zip)
+Podéis descargar el resultado de la alineación del archivo [alineacion.zip](http://lpg.uoc.edu/seminarioTAN/semana_7/alineacion.zip)
 
