@@ -21,7 +21,7 @@ Una unidad GPU (*Graphic Processing Unit*) es un componente que se utiliza para 
 
 Esta semana os recomiendo una lectura sobre Marian, el toolkit de traducción automática neuronal que utilizaremos:
 
-Marcin Junczys-Dowmunt, Roman Grundkiewicz, Tomasz Dwojak, Hieu Hoang, Kenneth Heafield, Tom Neckermann, Frank Seide, Ulrich Germann, Alham Fikri Aji, Nikolay Bogoychev, André F. T. Martins, Alexandra Birch (2018) [Marian: Fast Neural Machine Translation in C++](https://aclanthology.org/P18-4020.pdf) Proceedings of ACL 2018, System Demonstrations-
+Marcin Junczys-Dowmunt, Roman Grundkiewicz, Tomasz Dwojak, Hieu Hoang, Kenneth Heafield, Tom Neckermann, Frank Seide, Ulrich Germann, Alham Fikri Aji, Nikolay Bogoychev, André F. T. Martins, Alexandra Birch (2018) [Marian: Fast Neural Machine Translation in C++](https://aclanthology.org/P18-4020/) Proceedings of ACL 2018, System Demonstrations-
 
 
 
