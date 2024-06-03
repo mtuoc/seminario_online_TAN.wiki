@@ -74,7 +74,132 @@ Verás que hay decenas y decenas de parámetros, por lo que va a resultar poco p
 
 ## 3.3. Entrenamiento mediante archivos de configuración
 
+En lugar de indicar todas las opciones en el comando de entrenamiento podemos utilizar un archivo de configuración de tipo yaml, que especifique las opciones. Por ejemplo, en lugar del entrenamiento básico que realizamos con el comando:
 
+`./marian --train-sets train.sp.en train.sp.es --vocabs vocab-en.yml vocab-es.yml --model model.npz`
 
+Podemos tener un archivo que se llame por ejemplo conf-train-basic.yml y que contenga:
 
+train-sets:
+  - train.sp.en
+  - train.sp.es
+vocabs:
+  - vocab-en.yml
+  - vocab-es.yml
+model: model.npz
 
+Y entrenar el sistema escriiendo:
+
+`./marian -c conf-train-basic.yml`
+
+En un caso tan simple, quizás no se aprecie la verdadera utilidad, pero es importante considerar que en situaciones reales se especifican docenas de parámetros. Algunos de estos parámetros rara vez se modifican, pero otros, como los nombres de los archivos que contienen los corpus, los códigos de idioma, etc., se cambian con frecuencia. Por esta razón, en los archivos de configuración, se suelen colocar primero las opciones que se modifican con mayor frecuencia. A continuación, mostraremos un ejemplo de las primeras líneas de un archivo de configuración real ([config-transformer-big.yml](https://github.com/mtuoc/seminario_online_TAN/blob/main/semana_8/config-transformer-big.yml)].
+
+```
+workspace: 8192
+valid-log: valid.log
+
+devices:
+  - 0
+  - 1
+num-devices: 2
+
+# Model options
+model: model.npz
+pretrained-model: ""
+ignore-model-config: false
+no-reload: false
+type: transformer
+seed: 0
+
+train-sets:
+  - train.sp.en
+  - train.sp.es
+
+guided-alignment: train.sp.en.es.align
+
+valid-sets:
+  - val.sp.en
+  - val.sp.es
+  
+valid-freq: 10000u
+valid-metrics:
+  - cross-entropy
+  - bleu-detok
+
+data-weighting: ""
+data-weighting-type: sentence
+max-length: 100
+mini-batch-fit: false
+
+vocabs:
+  - vocab-en.yml
+  - vocab-es.yml
+
+dim-vocabs:
+  - 32000
+  - 32000
+
+keep-best: true
+overwrite: true
+early-stopping: 10
+early-stopping-on: all
+...
+```
+
+En este archivo indicamos que queremos hacer guided alignment, las métricas de evaluación, que hacemos un early stopping de 10 con ambas métricas (es decir las dos métricas tienen que cumplir esta condición), que nos quedaremos con el mejor modelo y que se borrarán todos los modelos intermedios. También indicamos que nos genere un archivo de log de la validación, que contendrá información sobre los valores obtenidos por cada métrica en cada paso de validación. Podemos observar a continuación fragmentos del contenido de un archivo de validación de ejemplo.
+
+```
+[2022-09-23 00:35:28] [valid] Ep. 1 : Up. 10000 : cross-entropy : 84.7741 : new best
+…
+[2022-09-23 00:38:01] [valid] Ep. 1 : Up. 10000 : bleu-detok : 36.6797 : new best
+[2022-09-23 01:32:09] [valid] Ep. 1 : Up. 20000 : cross-entropy : 65.9883 : new best
+[2022-09-23 01:34:38] [valid] Ep. 1 : Up. 20000 : bleu-detok : 43.9389 : new best
+[2022-09-23 02:28:59] [valid] Ep. 1 : Up. 30000 : cross-entropy : 60.8309 : new best
+[2022-09-23 02:31:06] [valid] Ep. 1 : Up. 30000 : bleu-detok : 44.8641 : new best
+…
+[2022-09-23 21:09:31] [valid] Ep. 2 : Up. 230000 : cross-entropy : 37.1511 : new best
+[2022-09-23 21:11:30] [valid] Ep. 2 : Up. 230000 : bleu-detok : 52.6491 : stalled 4 times (last best: 52.7422)
+[2022-09-23 22:03:43] [valid] Ep. 2 : Up. 240000 : cross-entropy : 37.5659 : stalled 1 times (last best: 37.1511)
+[2022-09-23 22:05:42] [valid] Ep. 2 : Up. 240000 : bleu-detok : 52.1931 : stalled 5 times (last best: 52.7422)
+```
+
+Esta información nos permite generar gráficos que nos muestran la evolución de las medidas de validación, como por ejemplo el de la figura 1, que muestra la evolución del BLEU-DETOK en este entrenamiento:
+
+![](https://github.com/mtuoc/seminario_online_TAN/blob/main/images/validacion.PNG)
+
+Figura 1. Evolución de la métrica BLEU-DETOK en los diferentes pasos de validación.
+
+Como se puede observar, el valor de BLEU-DETOK aumenta rápidamente durante las primeras validaciones, pero se va estabilizando en el tiempo. El proceso de entrenamiento se ha detenido al llegar a las 5 validaciones sin obtener mejora, y el modelo final es el correspondiente a la validación con el valor más alto. En el gráfico de la figura 1 sería el modelo correspondiente al paso de validación 19, que consigue un valor de BLEU-DETOK de 52.74.
+
+Ahora poned a entrenar el sistema de medicina con el archivo de configuración: [config-transformer-big.yml](https://github.com/mtuoc/seminario_online_TAN/blob/main/semana_8/config-transformer-big.yml) 
+
+Detened el entrenamiento pasado algunos minutos. 
+
+Podéis descargar el resultado del entrenamiento desde [https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip](https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip)-
+
+## 4. Traducción con los motores entrenados
+
+Ahora ya disponemos de un motor entrenado y podremos realizar traducciones con este motor. Marian, una vez compilado, ofrece el marian-decoder, programa capaz de traducir segmentos. Ahora bien, los segmentos traducidos se tendrán que proporcionar en el mismo formato en el que estaba el corpus de entrenamiento, en nuestro caso, aplicando el modelo de sentencepiece. La traducción que nos devolverá también estará en "pieces", por lo que será necesario deshacer estas pieces. Podemos probarlo de la siguiente manera (tenéis todos los archivos necesarios en [ENLACE](ENLACE):
+
+`echo "Liver disease may have complex effects on drug clearance, biotransformation, and pharmacokinetics. ." | spm_encode --model spmodel.model --extra_options=bos:eos | ./marian-decoder -m model.npz -v vocab-en.yml vocab-es.yml | spm_decode --model spmodel.model --extra_options=bos:eos`
+
+Que nos devolverá:
+
+```
+...
+[2024-06-03 13:01:48] Best translation 0 : <s> ▁La ▁enfermedad ▁hepática ▁puede ▁tener ▁efectos ▁complejos ▁sobre ▁el ▁aclaramiento , ▁la ▁biotrans formación ▁y ▁la ▁farmacocinética .
+[2024-06-03 13:01:48] Total time: 0.36610s wall
+La enfermedad hepática puede tener efectos complejos sobre el aclaramiento, la biotransformación y la farmacocinética.
+''' 
+
+(fijaos que primero tenemos la traducción en "pieces" y después una vez desmontados los "pieces".
+
+Evidentemente esta manera de traducir no va a ser práctica. Para hacerlo un poco más prácticos, algunos *toolkits* proporcionan un servidor que podemos poner en marcha y que esperará que le enviemos peticiones de traducción. Podemos hacer lo siguiente:
+
+`./marian-server -m model.npz -v vocab-en.yml vocab-es.yml -p 8025`
+
+Que pone en marcha un servidor de traducción en la IP del ordenador donde se ejecuta y mediante el puerto indicado, en este caso el 8025:
+
+`[2024-06-03 13:07:15] Server is listening on port 8025  `
+
+Ahora bien, al servidor le podemos enviar peticiones de traducciónm pero que tendrán que estar en "pieces" y nos devolverá las traducciones en "pieces" por lo que aún no resulta demasiado práctico. En la Semana 11 - Integración de motores de traducción automática: el MTUOC-server, aprenderemos a configurar un servidor que podrá recibir segmentos tal y como son y devolver traducciones que serán tal y como tienen que ser.
