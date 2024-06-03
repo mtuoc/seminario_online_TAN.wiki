@@ -14,5 +14,7 @@
 
 [Semana 7. Preprocesamiento de corpus paralelos para el entrenamiento de motores de traducción automática neuronal.](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-7.-Preprocesamiento-de-corpus-paralelos-para-el-entrenamiento-de-motores-de-traducci%C3%B3n-autom%C3%A1tica-neuronal.)
 
+[Semana 8. Entrenamiento básico de motores TAN](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-8.-Entrenamiento-b%C3%A1sico-de-motores-TAN)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
