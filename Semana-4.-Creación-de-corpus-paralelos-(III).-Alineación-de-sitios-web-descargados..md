@@ -79,7 +79,7 @@ Estos son los archivos en inglés de los cuales no ha encontrado el equivalente 
 
 Ahora podemos hacer la alineación escribiendo:
 
-`./hunalign -batch hunapertium-en-es.dic -text -utf -realign bathEnEs.txt`
+`./hunalign -batch hunapertium-en-es.dic -text -utf -realign batchEnEs.txt`
 
 Como que hay muchos documentos a alinear, es posible que el proceso dure un buen rato. Cuando acabe en el directorio ali-en-es tendremos todas las alineaciones.
 
