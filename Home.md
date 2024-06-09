@@ -32,10 +32,10 @@ Semana 7 (27 mayo a 2 junio). Preprocesamiento de corpus paralelos para el entre
 
 Semana 8 (3 junio a 9 junio). Entrenamiento básico de motores TAN
 
-Semana 9 (10 junio a 16 junio). Entrenamiento avanzado de motores TAN
+Semana 9 (10 junio a 16 junio). Integración de motores de traducción automática: el MTUOC-server
 
-Semana 10 (17 junio a 23 junio). Entrenamiento de sistemas TAN multilingües
+Semana 10 (17 junio a 23 junio). Evaluación de sistemas TAN mediante métricas automáticas
 
-Semana 11 (24 junio a 30 junio). Integración de motores de traducción automática: el MTUOC-server
+Semana 11 (24 junio a 30 junio). Entrenamiento avanzado de motores TAN
 
-Semana 12 (1 julio a 7 julio). Evaluación de sistemas TAN mediante métricas automáticas
+Semana 12 (1 julio a 7 julio). Entrenamiento de sistemas TAN multilingües
