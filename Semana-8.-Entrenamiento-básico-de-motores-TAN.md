@@ -175,11 +175,11 @@ Ahora poned a entrenar el sistema de medicina con el archivo de configuración: 
 
 Detened el entrenamiento pasado algunos minutos. 
 
-Podéis descargar el resultado del entrenamiento desde [https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip](https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip)
+Podéis descargar el resultado del entrenamiento desde [http://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip)
 
 ## 4. Traducción con los motores entrenados
 
-Ahora ya disponemos de un motor entrenado y podremos realizar traducciones con este motor. Marian, una vez compilado, ofrece el marian-decoder, programa capaz de traducir segmentos. Ahora bien, los segmentos traducidos se tendrán que proporcionar en el mismo formato en el que estaba el corpus de entrenamiento, en nuestro caso, aplicando el modelo de sentencepiece. La traducción que nos devolverá también estará en "pieces", por lo que será necesario deshacer estas pieces. Podemos probarlo de la siguiente manera (tenéis todos los archivos necesarios en [ENLACE](ENLACE):
+Ahora ya disponemos de un motor entrenado y podremos realizar traducciones con este motor. Marian, una vez compilado, ofrece el marian-decoder, programa capaz de traducir segmentos. Ahora bien, los segmentos traducidos se tendrán que proporcionar en el mismo formato en el que estaba el corpus de entrenamiento, en nuestro caso, aplicando el modelo de sentencepiece. La traducción que nos devolverá también estará en "pieces", por lo que será necesario deshacer estas pieces. Podemos probarlo de la siguiente manera (tenéis todos los archivos necesarios en [http://lpg.uoc.edu/seminarioTAN/semana_8/marian-CPU.zip](http://lpg.uoc.edu/seminarioTAN/semana_8/marian-CPU.zip):
 
 `echo "Liver disease may have complex effects on drug clearance, biotransformation, and pharmacokinetics. ." | spm_encode --model spmodel.model --extra_options=bos:eos | ./marian-decoder -m model.npz -v vocab-en.yml vocab-es.yml | spm_decode --model spmodel.model --extra_options=bos:eos`
 
