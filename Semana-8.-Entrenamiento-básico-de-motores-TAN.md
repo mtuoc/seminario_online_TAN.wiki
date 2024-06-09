@@ -175,7 +175,7 @@ Ahora poned a entrenar el sistema de medicina con el archivo de configuración: 
 
 Detened el entrenamiento pasado algunos minutos. 
 
-Podéis descargar el resultado del entrenamiento desde [https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip](https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip)-
+Podéis descargar el resultado del entrenamiento desde [https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip](https://lpg.uoc.edu/seminarioTAN/semana_8/training-medicina1-eng-spa.zip)
 
 ## 4. Traducción con los motores entrenados
 
