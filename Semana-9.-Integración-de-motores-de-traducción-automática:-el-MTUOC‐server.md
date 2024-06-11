@@ -26,5 +26,8 @@ En el siguiente esquema se puede observa la idea básica de funcionamiento de un
 
 ![](https://github.com/mtuoc/seminario_online_TAN/blob/main/images/ejemploMTUOCServer.png)
 
+En el esquema hemos puesto *Servidor Marian*, porque es uno de los que utilizaremos para poner en marcha los motores que estamos entrenando. Pero el motor de traducción real puede ser un Marian, OpenNMT, Moses, Apertium, OpusMT, Softacatalà, Motores del proyecto Aina, NLLB, Google Translate y DeepL. Además, frecuentemente estamos añadiendo nuevos motores disponibles.
+
+El MTUOC-server se puede obtener del siguiente repositorio: [https://github.com/mtuoc/MTUOC-server](https://github.com/mtuoc/MTUOC-server)
 
 
