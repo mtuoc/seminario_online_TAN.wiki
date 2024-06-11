@@ -14,3 +14,17 @@ La sección que podéis leer esta semana es *6. Integración de motores de tradu
 
 Esta es una obra que podréis encontrar en diversas librerías y bibliotecas. La versió *preprint* del capítulo se encuentra disponible libremente en el repositorio institucional O2 de la UOC, en el siguiente enlace: [https://openaccess.uoc.edu/handle/10609/150111](https://openaccess.uoc.edu/handle/10609/150111).
 
+# 2. El MTUOC-server
+
+El MTUOC-server es una aplicación que permite poner en marcha un servidor de traducción automática que puede, a su vez, poner en marcha y comunicarse con diversos motores de traducción automática. Las principales características son:
+
+* El servidor puede ponerse en marcha utilizando diversos protocolos de comunicación, lo que hace que este servidor sera compatible con muchísimos programas cliente. También dispone de un protocolo de comunicación propio.
+* Puede poner en marcha diversos motores de traducción automática, tanto modelos entrenados por nosotros, como otros motores tanto libres como comerciales. Para los comerciales (GoogleT y DeepL) es necesario disponer de una cuenta con las credenciales de acceso.
+* A MTUOC server le podemos enviar segmentos a traducir y éste realizará el preprocesamiento necesario para enviar el segmento al motor real. Cuando recibe la traducción, si es necesario, también la desprocesa para devolver un segmento traducido tal como tiene que ser.
+
+En el siguiente esquema se puede observa la idea básica de funcionamiento de un servidor MTUOC:
+
+![](https://github.com/mtuoc/seminario_online_TAN/blob/main/images/ejemploMTUOCServer.png)
+
+
+
