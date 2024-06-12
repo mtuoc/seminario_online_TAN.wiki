@@ -215,3 +215,38 @@ eos_annotate: True
 eos_symbol: </s>
 
 
+### Puesta en marcha del servidor
+
+NOTA IMPORTANTE: ahora mismo sólo es posible poner en marcha este servidor en Linux (o WSL), pero no en Mac o Windows.
+
+Para poner en marcha el servidor tendremos que escribir:
+
+`python3 MTUOC-server.py`
+
+PERO antes tendremos que instalar los siguientes prerequisitios (con pip o pip3 install, en un entorno virtual de Python o no): bs4, pyyaml, lxml, regex, websocket, websocket-client, sentencepiece, flask, ftfy, waitress.
+
+Ahora sí que podremos poner en marcha el servidor y aparecerá la siguiente información:
+
+```
+python3 MTUOC-server.py
+
+2024-06-12 12:30:55.352661      START MT ENGINE:        ./marian-server-CPU -m model.npz -v vocab-en.yml vocab-es.yml -p 8250 --n-best --alignment hard --normalize 1 -b 20 --word-penalty 10 --max-length-factor 1.24 --quiet &
+
+2024-06-12 12:30:55.353925      Start command:  ./marian-server-CPU -m model.npz -v vocab-en.yml vocab-es.yml -p 8250 --n-best --alignment hard --normalize 1 -b 20 --word-penalty 10 --max-length-factor 1.24 --quiet &
+
+2024-06-12 12:30:55.478447      CONNECT TO MARIAN.
+
+2024-06-12 12:30:55.482953      Connection with Marian Server created
+
+2024-06-12 12:30:55.702050      3       MTUOC server started using MTUOC protocol
+
+MTUOC server IP:    10.32.57.84
+
+MTUOC server port:  8000
+
+MTUOC server type:  MTUOC
+```
+
+Y ya podremos traducir con este motor (lo que veremos en el siguiente apartado).
+
+Puedes obtener el motor montado y configurado del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_9/MTUOC-medicina1-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_9/MTUOC-medicina1-eng-spa.zip)
