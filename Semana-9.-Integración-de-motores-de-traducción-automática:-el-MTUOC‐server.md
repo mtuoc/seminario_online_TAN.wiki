@@ -39,5 +39,5 @@ La semana pasada entrenamos un motor neuronal con Marian. En este apartado vamos
 * De los archivos resultantes del preprocesamiento del corpus necesitaremos: spmodel.model (el modelo de sentencepiece) y tc.en (el modelo de truecaser de la lengua de partida, en este caso el inglés, pero únicamente si pensamos hacer truecasing durante la traducción)
 * De los archivos resultantes del entrenamiento necesitamos: model.npz (el modelo de traducción) y vocab-en.yml y vocab-es.yml (los vocabularios)
 
-Si no tenéis estos archivos a mano los podéis descargar de este enlace: [lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip](lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip)
+Si no tenéis estos archivos a mano los podéis descargar de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip](http://lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip)
 
