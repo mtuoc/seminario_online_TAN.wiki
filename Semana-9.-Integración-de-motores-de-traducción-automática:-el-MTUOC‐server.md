@@ -42,5 +42,64 @@ La semana pasada entrenamos un motor neuronal con Marian. En este apartado vamos
 
 Si no tenéis estos archivos a mano los podéis descargar de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip](http://lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip)
 
-Todos estos archivos conviene ponerlos en un único directorio
+Todos estos archivos conviene ponerlos en un único directorio.
+
+Una vez tenemos todos estos archivos en un directorio tendremos que editar dos archivos de configuración: config-server.yaml y config-Marian.yaml. 
+
+Es importante recordar que los archivos yaml son simples archivos de texto y que los podemos editar con cualquier editor de textos. Si no disponemos de interfaz gráfica (porque trabajamos en un servidor, por ejemplo) podemos utilizar nano.
+
+### config-server.yaml
+
+Marcamos en negrita lo que necesitamos editar de este archivo y en cursiva y entre [ ] inserto una explicación que no está en el archivo real:
+
+MTEngine:
+  **MTengine: Marian**
+  [*aquí ponemos el tipo de motor que utilizamos*]
+  #one of Marian, OpenNMT, Moses, GoogleTranslate, DeepL, Lucy, OpusMT, NLLB, Softcatalà, Apertium
+    
+Segment:
+  **SRX_file: segment.srx**
+  [*se puede utilizar cualquier archivo srx*]
+  **SRXlang: English**
+
+checkistranslatable: True
+
+alternate_translations: False
+
+multilingual: None
+
+change_input_files: None
+change_output_files: None
+change_translation_files: None
+
+#changes over input
+remove_control_characters: True
+remove_non_printable: True
+norm_apos: True
+unescape_html: True
+fixencoding: True
+escapeforMoses: False
+
+remove_tags: True
+restore_tags: True
+
+#only for Marian
+missing_tags: ignore
+#one of ignore, add_beginning, add_end, delete_all
+
+
+detect_language: False
+fasttext_model: lid.176.bin
+#fasttext_min_confidence: 0.75
+
+**sl_lang: en**
+
+MTUOCServer:
+  **port: 8000**
+  [*podemos utilizar cualquier puerto, pero sólo puede haber un motor en marcha en el ordenador que utilice ese puerto*]
+  **type: MTUOC**
+  [*es el protocol que utilizará el servidor*]
+  #one of MTUOC, Moses, ModernMT, OpenNMT, NMTWizard
+  verbosity_level: 3
+  log_file: log.log
 
