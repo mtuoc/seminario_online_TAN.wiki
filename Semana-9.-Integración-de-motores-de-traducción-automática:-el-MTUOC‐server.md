@@ -42,6 +42,8 @@ La semana pasada entrenamos un motor neuronal con Marian. En este apartado vamos
 
 Si no tenéis estos archivos a mano los podéis descargar de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip](http://lpg.uoc.edu/seminarioTAN/semana_9/medicina1-files.zip)
 
+También, si se pretende tokenizar o bien hacer truecasing, es necesario tener los tokenizadores de la lengua de partida y de llegada, en este caso MTUOC_tokenizer_eng.py y MTUOC_tokenizer_spa.py. Puedes obtener estos tokenizadores de [https://github.com/mtuoc/MTUOC-tokenizers](https://github.com/mtuoc/MTUOC-tokenizers).
+
 Todos estos archivos conviene ponerlos en un único directorio.
 
 Una vez tenemos todos estos archivos en un directorio tendremos que editar dos archivos de configuración: config-server.yaml y config-Marian.yaml. 
@@ -127,4 +129,89 @@ MTUOCServer:
   verbosity_level: 3
 
   log_file: log.log
+
+### config-Marian.yaml
+
+**startMTEngine: True**
+
+[*indicamos que queremos que MTUOC-server ponga en marcha el servidor Marian*]
+
+**startCommand: "./marian-server-CPU -m model.npz -v vocab-en.yml vocab-es.yml -p 8250 --n-best --alignment hard --normalize 1 -b 20 --word-penalty 10 --max-length-factor 1.24 --quiet &"**
+
+
+IP: localhost
+
+[*localhost indica que marian-server se está ejecutando en la misma máquina que MTUOC-server; si no es así, se tiene que indicar la IP del ordenador donde se está ejecutando el marian-server*]
+
+**port: 8250**
+
+[*se puede utilizar cualquier puerto que no esté ya en uso en el mismo ordenador. Es muy importante que coincida con el puerto puesto en startCommand con la opción -p*]
+
+min_len_factor: 0.5
+
+###Preprocessing
+
+replace_NUMs: False
+
+code_NUMs: "@NUM@"
+
+split_NUMs: False
+
+replace_URLs: True
+
+code_URLs: "@URL@"
+
+replace_EMAILs: True
+
+code_EMAILs: "@EMAIL@"
+
+#Tokenization
+
+tokenize_SL: False
+
+sl_tokenizer: MTUOC_tokenizer_eng.py
+
+[*aunque no se tokenize en el preprocesado, si se hace truecasing es necesario indicar el tokenizador tanto de la lengua de partida como el de la de llegada*]
+
+#one of the MTUOC-tokenizers or state Moses if you use Moses tokenizers
+
+tl_tokenizer: MTUOC_tokenizer_spa.py
+
+#one of the MTUOC-tokenizers or state Moses if you use Moses tokenizers
+
+ 
+#Truecasing
+
+tcmodel: tc.en
+
+#or None if not used
+
+[*si pretendemos hacer truecasing tenemos que poner el modelo de truecasing de la lengua de partida*]
+
+truecase: upper
+
+#one of None, all, upper
+
+[*podemos indicar si hacer truecasing y cómo. Ya que utilizamos sentencepiece, no es estrictamente necesario hacer truecasing, pero si no se hace, las oraciones escritas totalmente en mayúsculas se suelen traducir muy mal. Una buena opción es indicar "upper" que sólo hace truecasing sobre las oraciones escritas totalmente en mayúsculas*]
+
+###SentencePiece###
+
+sentencepiece: True
+
+sp_model_SL: spmodel.model
+
+sp_model_TL: spmodel.model
+
+sp_splitter: "▁"
+
+bos_annotate: True
+
+bos_symbol: <s>
+
+#None or <s> (or other)
+
+eos_annotate: True
+
+eos_symbol: </s>
+
 
