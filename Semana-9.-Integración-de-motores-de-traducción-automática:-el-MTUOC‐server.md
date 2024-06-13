@@ -319,3 +319,11 @@ Para verificar que funciona haz clic en el botón Test connection. Si todo es co
 Ahora ya tenemos disponible este motor en OmegaT y las sugerencias aparecerán en la pantalla de Machine Translation.
 
 Consulta el manual de OmegaT para ver todas las opciones de integración de motores de traducción automática en esta herramienta: [Machine translationsLinks to an external site.](https://omegat.sourceforge.io/manual-standard/en/chapter.panes.html#panes.machinetranslation)
+
+# 5. Uso de servidores MTUOC en RWS Trados Studio
+
+MTUOC dispone también de un plugin para Trados Studio. Haced esta parte únicamente si tenéis este programa y además sabéis utilizarlo, si no, no es necesario.
+
+El plugin se puede obtener de: [https://github.com/aoliverg/MTUOC-Trados-plugin](https://github.com/aoliverg/MTUOC-Trados-plugin)
+
+Y toda la explicación sobre la instalación y uso en: [https://github.com/aoliverg/MTUOC-Trados-plugin/wiki/Instalaci%C3%B3n-y-configuraci%C3%B3n](https://github.com/aoliverg/MTUOC-Trados-plugin/wiki/Instalaci%C3%B3n-y-configuraci%C3%B3n)
