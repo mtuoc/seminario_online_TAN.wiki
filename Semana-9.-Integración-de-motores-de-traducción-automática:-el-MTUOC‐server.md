@@ -250,3 +250,45 @@ MTUOC server type:  MTUOC
 Y ya podremos traducir con este motor (lo que veremos en el siguiente apartado).
 
 Puedes obtener el motor montado y configurado del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_9/MTUOC-medicina1-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_9/MTUOC-medicina1-eng-spa.zip)
+
+# 3. Traducción con MTUOC Translator
+
+## 3.1. Introducción
+
+MTUOC dispone de una versión completa, con interfaz gráfica y con versión en Python y ejecutable para Windows, de un programa que permite traducir utilizando servidores MTUOC remotos (que también pueden ser locales si el servidor corre en la propia máquina.) Tambien se proporciona una versión que funciona bajo línea de comandos (**MTUOC-lite**).
+
+MTUOC-Translator y MTUOC-Translator-lite se pueden obtener de Github: [https://github.com/aoliverg/MTUOC-translator](https://github.com/aoliverg/MTUOC-translator)
+
+## 3.2. MTUOC-Translator
+
+Para poner en marcha el programa, en Windows puedes hacer doble clic sobre el .exe. En cualquier sistema operativo con Python versión 3 instalado puedes hacer 
+
+```
+python3 MTUOC-Translator.py
+```
+
+(o python en lugar de pyhton3 dependiendo de la instalación)
+
+
+Se abrirá una interfaz gráfica, en la primera pantalla tendrás que poner la IP y el puerto adecuados. Selecciona MTUOC como tipo de servidor.
+
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-translator-1.png)
+
+
+Para conectarte al servidor haz clic en el botón **Connect**, para desconectarte, en el botón **Disconnect**.
+
+
+En la pestaña **Test** podemos traducir una oración de prueba:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-translator-2.png)
+
+
+Y en la pestaña *Text file* podemos traducir archivos de texto.
+
+
+## 3.3. MTUOC-Translator-lite
+
+MTUOC también dispone de una versión en línea de comandos para traducir archivos de textos. Esta versión la podemos utilizar desde el propio servidor o desde un ordenador remoto. Si has puesto el motor de traducción en un ordenador con 192.160.1.47, y el motor utiliza el puerto 8000 y se ha puesto en marcha como MTUOC, podemos escribir para traducir el archivo de texto (con un segmento por linea) eval.en y guardar el resultado en eval.en-Marian.es:
+
+```
+python3 MTUOC-translator-lite.py --ip 192.160.1.47--port 8000 --type MTUOC -i eval.en -o eval.en-Marian.es
