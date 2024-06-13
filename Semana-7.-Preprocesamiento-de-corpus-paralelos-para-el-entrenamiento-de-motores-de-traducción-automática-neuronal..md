@@ -567,6 +567,8 @@ Una vez editado nuestro archivo de configuración, para poner el marcha el prepr
 
 `python3 MTUOC-corpus-preprocessing.py`
 
+Podéis descargar todos los archivos resultantes del preprocesamiento de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip](http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip)
+
 # 5. Guided alignment
 
 ## 5.1. Introducción
