@@ -267,7 +267,7 @@ Para poner en marcha el programa, en Windows puedes hacer doble clic sobre el .e
 python3 MTUOC-Translator.py
 ```
 
-(o python en lugar de pyhton3 dependiendo de la instalación)
+(o python en lugar de python3 dependiendo de la instalación)
 
 
 Se abrirá una interfaz gráfica, en la primera pantalla tendrás que poner la IP y el puerto adecuados. Selecciona MTUOC como tipo de servidor.
@@ -275,7 +275,7 @@ Se abrirá una interfaz gráfica, en la primera pantalla tendrás que poner la I
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-translator-1.png)
 
 
-Para conectarte al servidor haz clic en el botón **Connect**, para desconectarte, en el botón **Disconnect**.
+Tendras que utilizar la IP y el puerto que muestra MTUOC-server al ponerse en marcha. Para conectarte al servidor haz clic en el botón **Connect**, para desconectarte, en el botón **Disconnect**.
 
 
 En la pestaña **Test** podemos traducir una oración de prueba:
