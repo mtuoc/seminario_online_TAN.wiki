@@ -298,7 +298,7 @@ python3 MTUOC-translator-lite.py --ip 192.160.1.47--port 8000 --type MTUOC -i ev
 
 Hemos desarrollado un plugin para OmegaT, una herramienta de traducción asistida libre. Realiza esta actividad únicamente si ya sabes utilizar OmegaT, si no, no es necesario.
 
-Para instalar el plugin tenéis que descargar el siguiente archivo jar [MtuocTranslatePlugin-0.1.0.jar](https://github.com/aoliverg/MTUOC-OmegaT-plugin/releases/download/v0.1.0/MtuocTranslatePlugin-0.1.0.jar)y ponerlo en el directorio:
+Para instalar el plugin tenéis que descargar el siguiente archivo jar [MtuocTranslatePlugin-0.1.0.jar](https://github.com/mtuoc/MTUOC-OmegaT-plugin/releases/download/v0.1.0/MtuocTranslatePlugin-0.1.0.jar) y ponerlo en el directorio:
 
 * En Windows: C:\Program Files\OmegaT\plugin
 * En Linux: $HOME/.omegat/plugin
