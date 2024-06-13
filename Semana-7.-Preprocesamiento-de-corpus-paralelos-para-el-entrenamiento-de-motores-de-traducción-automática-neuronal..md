@@ -585,7 +585,7 @@ Este es un ejemplo simple .
 
 Querremos que el sistema también nos proporcione la alineación a nival de palabra que será:
 
-0-0 0-1 2-2 3-4 4-3 5-5
+0-0 1-1 2-2 3-4 4-3 5-5
 
 Esto tiene diversas utilidades, por ejemplo, la capacidad de poder recuperar etiquetas XML que pueda tener el texto. Por ejemplo, si el texto de partida continene etiquetas:
 
