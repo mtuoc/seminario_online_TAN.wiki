@@ -368,6 +368,51 @@ echo "Esta es una traducción de prueba." | apertium spa-cat
 Aquesta és una traducció de prova.
 ```
 
+Podéis instalar tantos datos lingüísticos como pares de lenguas (de los disponibles) necesitéis.
+
+Ahora para poderlo utilizar desde MTUOC-server tenemos que hacer:
+
+Obtener el MTUOC server
+
+`git clone https://github.com/MTUOC/MTUOC-server.git`
+
+Instalar los prerequisitos necesarios:
+
+Editar el config-server.yaml, específicamente las líneas
+
+MTEngine:
+ 
+  **MTengine: Apertium**
+
+  #one of Marian, OpenNMT, Moses, GoogleTranslate, DeepL, Lucy, OpusMT, NLLB, Softcatalà, Apertium
+    
+Segment:
+
+  SRX_file: segment.srx
+
+  **SRXlang: Spanish**
+
+[Poniendo la lengua de partida que necesites]
+
+Y más adelante:
+
+Apertium:
+
+  **sl: spa**
+
+  **tl: cat***
+
+[Indicando las lenguas de partida y de llegada que necesites y tengas instaladas en el sistema]
+
+
+Con esto ya podemos poner en marcha el servidor:
+
+`python3 MTUOC-server.py`
+
+
+
+
+
 
 
 
