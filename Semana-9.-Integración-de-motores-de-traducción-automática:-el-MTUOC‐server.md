@@ -327,3 +327,29 @@ MTUOC dispone también de un plugin para Trados Studio. Haced esta parte únicam
 El plugin se puede obtener de: [https://github.com/aoliverg/MTUOC-Trados-plugin](https://github.com/aoliverg/MTUOC-Trados-plugin)
 
 Y toda la explicación sobre la instalación y uso en: [https://github.com/aoliverg/MTUOC-Trados-plugin/wiki/Instalaci%C3%B3n-y-configuraci%C3%B3n](https://github.com/aoliverg/MTUOC-Trados-plugin/wiki/Instalaci%C3%B3n-y-configuraci%C3%B3n)
+
+# 6. Uso de MTUOC server con sistemas libres
+
+# 6.1. Introducción
+
+Existen una serie de proyectos que distribuyen motores de traducción automática libres (la mayoría de ellos neuronales, pero veremos también uno basado en reglas). MTUOC-server es compatible con muchos de estos motores de traducción (y procuramos incluir nuevos motores que van saliendo). En este apartado os enseñaremos a configurar MTUOC para trabajar con estos motores. De esta manera, podéis tener acceso a miles de motores de traducción automática de forma gratuita y desde MTUOC-server, lo que los convierte en compatibles con un gran número de herramientas de traducció asistida.
+
+## 6.2. Apertium
+
+[Apertium](https://apertium.org) es un proyecto que distribuye todo el software necesario para crear motores de traducción automática basada en reglas (concretamente sistemas de transferencia sintáctica supuerficial). Además el proyecto distribuye una gran cantidad de sistemas ya creados y listos para funcionar. Una gran ventaja es que la instalación de Apertium en un sistema Linux (on en el WSL) es muy sencilla ya que está disponible en la mayoría de los sistemas de gestión de programas.
+
+Los sistemas de traducción automática de transferencia sintáctica superficial pueden funcionar muy bien para pares de lenguas no demasiado alejadas. Por ejemplo, Apertium funciona muy bien para español-catalán, francés, gallego, etc, y otras combinaciones entre lenguas similares.
+
+### 6.2.a Instalación de Apertium
+
+Explico la instalación mediante apt que funciona bien para cualquer distribución de Ubuntu, entre otras. Para ver todos los paquetes relacionados con Apertium puedes escribir:
+
+`apt-cache search Apertium`
+
+Si no te sale ninguno, haz:
+
+`apt-get update'
+
+
+
+
