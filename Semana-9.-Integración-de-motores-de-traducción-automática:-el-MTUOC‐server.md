@@ -350,6 +350,25 @@ Si no te sale ninguno, haz:
 
 `apt-get update'
 
+Ahora, para instalar Apertium tenemos que hacer:
+
+```
+curl -sS https://apertium.projectjj.com/apt/install-release.sh | sudo bash
+sudo apt-get -f install apertium-all-dev
+```
+
+Una vez instalado Apertium tendremos que instalar también los datos lingüísticos de los pares de lenguas que nos interesen. Por ejemplo, si queremos instalar el par español-catalán tendremos que hacer:
+
+`sudo apt-get install apertium-spa-cat`
+
+Y podemos probar la traducción haciendo:
+
+```
+echo "Esta es una traducciçon de prueba." | apertium spa-cat
+Aquesta és una *traducciçon de prova.
+```
+
+
 
 
 
