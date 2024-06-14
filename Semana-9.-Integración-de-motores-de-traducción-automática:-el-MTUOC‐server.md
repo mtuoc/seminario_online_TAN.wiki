@@ -364,8 +364,8 @@ Una vez instalado Apertium tendremos que instalar también los datos lingüísti
 Y podemos probar la traducción haciendo:
 
 ```
-echo "Esta es una traducciçon de prueba." | apertium spa-cat
-Aquesta és una *traducciçon de prova.
+echo "Esta es una traducción de prueba." | apertium spa-cat
+Aquesta és una traducció de prova.
 ```
 
 
