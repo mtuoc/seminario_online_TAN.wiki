@@ -376,7 +376,7 @@ Obtener el MTUOC server
 
 `git clone https://github.com/MTUOC/MTUOC-server.git`
 
-Instalar los prerequisitos necesarios:
+Instalar los prerequisitos necesarios: bs4, pyyaml, lxml, regex, websocket, websocket-client, apertium, flask, ftfy, waitress
 
 Editar el config-server.yaml, específicamente las líneas
 
@@ -408,6 +408,8 @@ Apertium:
 Con esto ya podemos poner en marcha el servidor:
 
 `python3 MTUOC-server.py`
+
+Y en la IP y puerto que aparecen en pantalla tendremos disponible un servidor MTUOC que en realidad traduce con Apertium
 
 
 
