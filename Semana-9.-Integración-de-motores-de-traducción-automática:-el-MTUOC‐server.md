@@ -370,13 +370,15 @@ Aquesta és una traducció de prova.
 
 Podéis instalar tantos datos lingüísticos como pares de lenguas (de los disponibles) necesitéis.
 
+### 6.2.b Configuración del MTUOC-server
+
 Ahora para poderlo utilizar desde MTUOC-server tenemos que hacer:
 
 Obtener el MTUOC server
 
 `git clone https://github.com/MTUOC/MTUOC-server.git`
 
-Instalar los prerequisitos necesarios: bs4, pyyaml, lxml, regex, websocket, websocket-client, apertium, flask, ftfy, waitress
+Instalar los prerequisitos necesarios: bs4 pyyaml lxml regex websocket websocket-client apertium flask ftfy waitress
 
 Editar el config-server.yaml, específicamente las líneas
 
@@ -411,9 +413,42 @@ Con esto ya podemos poner en marcha el servidor:
 
 Y en la IP y puerto que aparecen en pantalla tendremos disponible un servidor MTUOC que en realidad traduce con Apertium
 
+## 6.3. OpusMT
+
+[OpusMT](https://github.com/Helsinki-NLP/Opus-MT) es un proyecto relacionado con [Opus Corpora](https://opus.nlpl.eu/) que distribuye [miles de motores de traducción automática neuronal](https://github.com/Helsinki-NLP/Opus-MT-train/tree/master/models). Estos modelos de traducción también están disponibles en [Hugging Face](https://huggingface.co/Helsinki-NLP).
+
+MTUOC-server es compatible con estos sistemas. Ahora veremos cómo configurar motores de OpusMT en MTUOC-server. Una vez configurado el servidor, si el modelo no lo tenemos desponible en nuestro ordenador, éste se descargará automáticamente. Esto puede hacer que la puesta en marcha por primera vez pueda tardar un poco más, ya que se descargan los modelos.
+
+### 6.3.a Configuración de motores bilingües
+
+Muchos de los motores de OpusMT pueden traducir entre dos pares de lenguas. Para configurar un sistema, obtened MTUOC-serve como ya sabemos hacer y configurad el config-server.yaml según las siguientes indicaciones (en el ejemplo configuramos un motor inglés-español, pero podéis configurar un motor para cualquiera de los pares de lenguas disponibels.
+
+No olvidés instalar los prerequisitos: bs4 pyyaml lxml regex websocket websocket-client flask ftfy waitress transformers torch
+
+MTEngine:
+
+  **MTengine: OpusMT**
+
+...
+
+OpusMT:
+
+  model: **Helsinki-NLP/opus-mt-en-es**
+
+  multilingual: False
+
+  **target_language: spa**
+
+[esto no es estrictamente necesario cambiarlo, ya que esta información es únicamente necesaria para sistemas multilingües]
+
+  beam_size: 5
+
+  num_hypotheses: 5
 
 
+Una vez configurado el servidor, lo podemos poner en marcha de la manera habitual, haciendo:
 
+`python3 MTUOC-server.py`
 
 
 
