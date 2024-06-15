@@ -451,6 +451,39 @@ Una vez configurado el servidor, lo podemos poner en marcha de la manera habitua
 `python3 MTUOC-server.py`
 
 
+### 6.3.a Configuración de motores multilingües
+
+Algunos de los motores distribuido por OpusMT son multilingües, es decir, son sistemas que pueden traducir desde y hacia diversas lenguas. En la semana 12 aprenderemos a entrenar sistemas multilingÜes y veremos todos los aspectos teóricos relacionados con estos sistemas. Ahora es suficiente saber que al sistema tenemos que indicarle la lengua de llegada a la que queremos traducir, precisamente en el campo **target_language** del archivo de configuración.
+
+Ahora podemos configurar un sistema multilingüe, por ejemplo el Helsinki-NLP/opus-mt-tc-big-en-cat_oci_spa que puede traducir del inglés al catalán, occitano y español. Si queremos configurar el sistema para que traduzca del inglés al español podemos escribir en el config-server.yaml:
+
+MTEngine:
+
+  **MTengine: OpusMT**
+
+OpusMT:
+
+  model: Helsinki-NLP/opus-mt-tc-big-en-cat_oci_spa
+
+  **multilingual: True**
+
+  **target_language: spa**
+
+  beam_size: 5
+
+  num_hypotheses: 5
+
+Y ponerlo en marcha con:
+
+`python3 MTUOC-server.py`
+
+Y el sistema traducirá del inglés al español. Ahora si cambiambos en el config-server.yaml a
+
+target_language: cat
+
+Y paramos y volvemos a poner en marcha el servidor, éste traducirá al catalán.
+
+
 
 
 
