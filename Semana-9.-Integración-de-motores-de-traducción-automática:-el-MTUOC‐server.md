@@ -423,7 +423,7 @@ MTUOC-server es compatible con estos sistemas. Ahora veremos cómo configurar mo
 
 Muchos de los motores de OpusMT pueden traducir entre dos pares de lenguas. Para configurar un sistema, obtened MTUOC-serve como ya sabemos hacer y configurad el config-server.yaml según las siguientes indicaciones (en el ejemplo configuramos un motor inglés-español, pero podéis configurar un motor para cualquiera de los pares de lenguas disponibels.
 
-No olvidés instalar los prerequisitos: bs4 pyyaml lxml regex websocket websocket-client flask ftfy waitress transformers torch
+No olvidés instalar los prerequisitos: bs4 pyyaml lxml regex websocket websocket-client flask ftfy waitress transformers torch sentencepiece
 
 MTEngine:
 
