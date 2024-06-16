@@ -55,7 +55,15 @@ Para traducir con estos sistemas los podéis poner en marcha (para Google Transl
 Ajustad la IP y el puerto a vuestros datos reales. Dad al fichero de salida nombres que recuerden al sistema que estáis utilizando.
 
 
+# 4. Evaluación y comparación de sistemas con Mateo
 
+Este es un sistema online muy sencillo de utilizar que permite evaluar y comparar sistemas de traducción automática utilizando diversas métricas automáticas. El sistema está descrito en el siguiente artículo:
+
+[Vanroy, B., Tezcan, A., & Macken, L. (2023). MATEO: MAchine Translation Evaluation Online. In M. Nurminen, J. Brenner, M. Koponen, S. Latomaa, M. Mikhailov, F. Schierl, … H. Moniz (Eds.), Proceedings of the 24th Annual Conference of the European Association for Machine Translation (pp. 499–500). Tampere, Finland: European Association for Machine Translation (EAMT).](https://aclanthology.org/2023.eamt-1.52/)
+
+Se puede acceder a Mateo desde este enlace: [https://mateo.ivdnt.org/Evaluate](https://mateo.ivdnt.org/Evaluate)
+
+El sistema es muy fácil e intuitivo. Tenéis la explicación de cómo utilizar este sistema en este [vídeo](https://youtu.be/_0JQW-a6Dg4).
 
 
 
