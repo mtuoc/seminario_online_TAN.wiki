@@ -48,7 +48,7 @@ Ahora vamos a traducir estos archivos con diversos motores de traducción autom�
 * Google Translate
 * DeepL
 
-Para traducir con estos sistemas los podéis poner en marcha (para Google Translate y DeepL necesitaréis la API Key y si no la tenéis no hace falta que traduzcáis con estos sistemas) y utilizar MTUOC-Translator-lite.py. No obstante, más adelante podréis descargar el resultado de las traducciones.
+Para traducir con estos sistemas los podéis poner en marcha (para Google Translate y DeepL necesitaréis la API Key y si no la tenéis no hace falta que traduzcáis con estos sistemas) y utilizar MTUOC-Translator-lite.py (que se puede descargar de [https://github.com/aoliverg/MTUOC-translator](https://github.com/aoliverg/MTUOC-translator).No obstante, más adelante podréis descargar el resultado de las traducciones.
 
 `python3 MTUOC-Translator-lite.py --ip 192.168.1.45 --port 8000 --type MTUOC -i eval1K.en -o eval1K.en-medicina1.es`
 
