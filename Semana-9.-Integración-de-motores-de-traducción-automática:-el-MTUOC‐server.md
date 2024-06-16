@@ -492,21 +492,33 @@ Es posible utilizar MTUOC server con Google Translate. Para ello necesitamos sub
 Una vez dispones de una API Key de Google Translate, para configurar el MTUOC-server símplemente se tienen que editar los siguientes campos del archivo config-server.yaml:
 
 MTEngine:
+
   **MTengine: GoogleTranslate**
+
 ...
+
 GoogleTranslate:
+
   **sllang: en**
+
   **tllang: es**
+
   **glossary: None**
+
   #state None if no glossary is used, otherwise the name of the glossary
+
   **project_id: name_of_the_project**
+
   **location: us-central1**
+
   **jsonfile: XXX.json**
 
 También, si lo deseas, puedes especificar el puerto que utilizará MTUOC-server y el protocolo que utilizará en los campos:
 
 MTUOCServer:
+
  ** port: 8000**
+
   **type: MTUOC**
 
 Ahora ya puedes poner en marcha el servidor haciendo (no olvides instalar los prerequisitios necesarios):
@@ -522,24 +534,39 @@ DeepL también permite el acceso mediante API con un servicio por subscripción.
 Una vez dispones de una API Key de DeepL, para configurar el MTUOC-server símplemente se tienen que editar los siguientes campos del archivo config-server.yaml:
 
 MTEngine:
+
   **MTengine: OpusMT**
+
 ...
+
 DeepL:
+
   **API_key: XXXxxx-XXX-XXXX
+
   **sllang: EN**
+
   **tllang: ES**
+
   #tag_handling: html
+
   #one of html, xml
+
   **formality: default**
+
   #one of default, less, more
+
   **split_sentences: "off"**
+
   #one of "off", "on", "nonewlines"
+
   **glossary: None**
 
 También, si lo deseas, puedes especificar el puerto que utilizará MTUOC-server y el protocolo que utilizará en los campos:
 
 MTUOCServer:
+
  ** port: 8000**
+
   **type: MTUOC**
 
 Ahora ya puedes poner en marcha el servidor haciendo (no olvides instalar los prerequisitios necesarios):
