@@ -16,4 +16,44 @@ Además, para las diferentes herramientas de evaluación que trabajaremos, os pr
 
 En el momento de entrenar un sistema de traducción automática acostrumbramos a dividir el corpus en train, val y eval. Este último conjunto, el eval, es el que utilizaremos para llevar a cabo la evaluación automática del sistema. Es muy importante que no hayan segmentos comunes entre estos tres conjuntos de evaluación, y por eso cuando procesamos el corpus eliminamos los segmentos repetidos.
 
+Entonces si tenemos un conjunto de evaluación, por ejemplo, eval.en y eval.es (donde cada segmento de los archivos están relacionados línea a línea) y queremos evaluar un sistema de traducción automática inglés - español, lo que haremos será traducir el archivo eval.es al español con el sistema que queremos evaluar (por ejemplo, un sistema Marian que hemos entrenado). Si llamamos al archivo resultante eval.en-Marian.es (o cualquier otro nombre que queráis), tenemos ahora los siguientes archivos:
+
+* eval.en: es el archivo que contiene los segmentos originales (*source*)
+* eval.es: es el archivo que contiene las traducciones de referencia (*references*)
+* eval.es-Marian.es: el archivo que contiene las traducciones con un sistema de TA que queremos evaluar (*hypotheses*)
+
+Las métrica automáticas comparan las referencias con las hipótesis para obtener una cifra indicativa de la calidad del sistema.
+
+En el momento de preprocesar el corpus de medicina obtuvimos el siguiente conjunto de evaluación:
+
+* [eval.en](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_10/eval.en)
+* [eval.es](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_10/eval.es)
+
+Al reservar los segmentos para la evaluación escogimos 5.000 segmentos. Quizás este número sea excesivo y nos interese hacer la evaluación con un número menor de segmentos, por ejemplo 1.000. Esto puede ser interesante sobretodo si pretendemos comparar los resultados con los de sistemas comerciales de pago (como Google Translate o DeepL), para no incurrir en gastos excesivos. Vamos a crear unos conjuntos de evaluación de 1.000 segmentos haciendo:
+
+```
+head -n 1000 eval.en > eval1K.en
+head -n 1000 eval.es > eval1K.es
+```
+
+Y obtenemos los archivos:
+
+* [eval1K.en](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_10/eval1K.en)
+* [eval1K.es](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_10/eval1K.es)
+
+Ahora vamos a traducir estos archivos con diversos motores de traducción automática, concretamente:
+
+* Un sistema inglés-español de OpusMT
+* El sistema que entrenamos de medicina y con el que configuramos un servidor MTUOC
+* Google Translate
+* DeepL
+
+Para traducir con estos sistemas los podéis poner en marcha (para Google Translate y DeepL necesitaréis la API Key y si no la tenéis no hace falta que traduzcáis con estos sistemas) y utilizar MTUOC-Translator-lite.py. No obstante, más adelante podréis descargar el resultado de las traducciones.
+
+`python3 MTUOC-Translator-lite.py --ip 192.168.1.45 --port 8000 --type MTUOC -i eval1K.en -o eval1K.en-medicina1.es`
+
+Ajustad la IP y el puerto a vuestros datos reales. Dad al fichero de salida nombres que recuerden al sistema que estáis utilizando.
+
+
+
 
