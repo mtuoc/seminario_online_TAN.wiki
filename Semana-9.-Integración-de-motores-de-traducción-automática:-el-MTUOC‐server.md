@@ -483,7 +483,65 @@ target_language: cat
 
 Y paramos y volvemos a poner en marcha el servidor, éste traducirá al catalán.
 
+# 7. Uso de MTUOC server con sistemas comerciales
+
+## 7.1. Google Translate
+
+Es posible utilizar MTUOC server con Google Translate. Para ello necesitamos subscribirnos al servicio de traducción mediante API con Google Translate. Para ello puedes consultar diversas páginas web, como por ejemplo [https://neliosoftware.com/es/blog/como-obtener-una-api-key-de-google-translate/](https://neliosoftware.com/es/blog/como-obtener-una-api-key-de-google-translate/). Es posible traducir un número relativamente elevado de caracteres sin incurrir en ningún coste, y si se sobrepasa este límite el coste es bastante reducido. Sea como sea, el alta en este servicio queda fuera de los contenidos de este seminario, por lo que no podremos responder dudas al respecto.
+
+Una vez dispones de una API Key de Google Translate, para configurar el MTUOC-server símplemente se tienen que editar los siguientes campos del archivo config-server.yaml:
+
+MTEngine:
+  **MTengine: GoogleTranslate**
+...
+GoogleTranslate:
+  **sllang: en**
+  **tllang: es**
+  **glossary: None**
+  #state None if no glossary is used, otherwise the name of the glossary
+  **project_id: name_of_the_project**
+  **location: us-central1**
+  **jsonfile: XXX.json**
+
+También, si lo deseas, puedes especificar el puerto que utilizará MTUOC-server y el protocolo que utilizará en los campos:
+
+MTUOCServer:
+ ** port: 8000**
+  **type: MTUOC**
+
+Ahora ya puedes poner en marcha el servidor haciendo (no olvides instalar los prerequisitios necesarios):
+
+`python3 MTUOC-server`
 
 
 
+## 7.2. DeepL
 
+DeepL también permite el acceso mediante API con un servicio por subscripción. Al igual que pasa con Google Translata, se dispone de un número de caracteres gratuitos de traducción sin coste, y una vez superado este límite, los costes no son demasiado elevados. Puedes consultar cómo crear una API key en el siguiente enlace: [https://support.deepl.com/hc/es/articles/360020695820-Clave-de-API-para-la-API-de-DeepL](https://support.deepl.com/hc/es/articles/360020695820-Clave-de-API-para-la-API-de-DeepL). Sea como sea, el alta en este servicio queda fuera de los contenidos de este seminario, por lo que no podremos responder dudas al respecto.
+
+Una vez dispones de una API Key de DeepL, para configurar el MTUOC-server símplemente se tienen que editar los siguientes campos del archivo config-server.yaml:
+
+MTEngine:
+  **MTengine: OpusMT**
+...
+DeepL:
+  **API_key: XXXxxx-XXX-XXXX
+  **sllang: EN**
+  **tllang: ES**
+  #tag_handling: html
+  #one of html, xml
+  **formality: default**
+  #one of default, less, more
+  **split_sentences: "off"**
+  #one of "off", "on", "nonewlines"
+  **glossary: None**
+
+También, si lo deseas, puedes especificar el puerto que utilizará MTUOC-server y el protocolo que utilizará en los campos:
+
+MTUOCServer:
+ ** port: 8000**
+  **type: MTUOC**
+
+Ahora ya puedes poner en marcha el servidor haciendo (no olvides instalar los prerequisitios necesarios):
+
+`python3 MTUOC-server`
