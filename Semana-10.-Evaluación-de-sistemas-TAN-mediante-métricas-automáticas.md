@@ -164,6 +164,59 @@ Con lo que obtenemos:
 TER|nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.4.2 = 35.8
 ```
 
+**Comparación de sistemas**
+
+Podemos comparar dos sistemas escribiendo:
+
+`sacrebleu eval1K.es -i eval1K.en-OpusMT.es eval1K.en-medicina1.es -m bleu chrf ter --format text`
+
+Que nos devuelve:
+
+```
+╒════════════════════════╤════════╤═════════╤═══════╕
+│                 System │  BLEU  │  chrF2  │  TER  │
+╞════════════════════════╪════════╪═════════╪═══════╡
+│    eval1K.en-OpusMT.es │  56.5  │  75.3   │ 35.8  │
+├────────────────────────┼────────┼─────────┼───────┤
+│ eval1K.en-medicina1.es │  59.7  │  76.1   │ 36.1  │
+╘════════════════════════╧════════╧═════════╧═══════╛
+
+-----------------
+Metric signatures
+-----------------
+ - BLEU       nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.2
+ - chrF2      nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.4.2
+ - TER        nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.4.2
+```
+
+Podemos comparar todos los sistemas que consideremos necesarios:
+
+`sacrebleu eval1K.es -i eval1K.en-OpusMT.es eval1K.en-medicina1.es eval1K.en-GoogleT.es eval1K.en-DeepL.es -m bleu chrf ter --format text`
+
+Obteniendo:
+
+```
+
+╒════════════════════════╤════════╤═════════╤═══════╕
+│                 System │  BLEU  │  chrF2  │  TER  │
+╞════════════════════════╪════════╪═════════╪═══════╡
+│    eval1K.en-OpusMT.es │  56.5  │  75.3   │ 35.8  │
+├────────────────────────┼────────┼─────────┼───────┤
+│ eval1K.en-medicina1.es │  59.7  │  76.1   │ 36.1  │
+├────────────────────────┼────────┼─────────┼───────┤
+│   eval1K.en-GoogleT.es │  54.5  │  73.9   │ 37.6  │
+├────────────────────────┼────────┼─────────┼───────┤
+│     eval1K.en-DeepL.es │  54.6  │  73.9   │ 37.7  │
+╘════════════════════════╧════════╧═════════╧═══════╛
+
+-----------------
+Metric signatures
+-----------------
+ - BLEU       nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.2
+ - chrF2      nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.4.2
+ - TER        nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.4.2
+```
+
 
 
 
