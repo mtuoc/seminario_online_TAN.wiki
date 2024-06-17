@@ -65,5 +65,105 @@ Se puede acceder a Mateo desde este enlace: [https://mateo.ivdnt.org/Evaluate](h
 
 El sistema es muy fácil e intuitivo. Tenéis la explicación de cómo utilizar este sistema en este [vídeo](https://youtu.be/_0JQW-a6Dg4).
 
+# 5. Sacrebleu
+
+Sacrebleu ([https://github.com/mjpost/sacrebleu](https://github.com/mjpost/sacrebleu)) es un programa que nos permite realizar la evaluación y comparación de sistemas de traducción automática desde el terminal. De hecho, para tres métricas concretas (BLEU, chrF y TER) Mateo utiliza internatmente a Sacrebleu.
+
+Opcionalmente podéis leer el artículo sobre esta herramienta:
+
+[Matt Post. 2018. [A Call for Clarity in Reporting BLEU Scores](https://aclanthology.org/W18-6319). In Proceedings of the Third Conference on Machine Translation: Research Papers, pages 186–191, Brussels, Belgium. Association for Computational Linguistics.](https://aclanthology.org/W18-6319/)
+
+La instalación de sacrebleu es muy sencilla, ya que se hace con pip:
+
+`pip3 install sacrebleu`
+
+El programa ofrece la ayuda mediante la opción -h.
+
+Vamos a ver algunos casos típicos de evaluación de sistemas.
+
+**Evaluación de un único sistema**
+
+Si escribimos:
+
+`sacrebleu eval1K.es -i eval1K.en-OpusMT.es`
+
+Evaluamos con la métrica por defecto (BLEU) un único sistema, y nos ofrece la siguiente salida:
+
+```
+{
+ "name": "BLEU",
+ "score": 56.5,
+ "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.2",
+ "verbose_score": "79.0/62.7/51.9/43.5 (BP = 0.977 ratio = 0.977 hyp_len = 21513 ref_len = 22018)",
+ "nrefs": "1",
+ "case": "mixed",
+ "eff": "no",
+ "tok": "13a",
+ "smooth": "exp",
+ "version": "2.4.2"
+}
+```
+
+Donde vemos que el sistema obtiene un 56.5 de BLEU. La *signature* es una información interesante, ya que proporciona la configuración exacta de la métrica.
+
+Si queremos obtener también los valores de TER y chrF, escribiremos:
+
+`sacrebleu eval1K.es -i eval1K.en-OpusMT.es -m bleu chrf ter`
+
+Y obtenemos:
+
+```
+[
+{
+ "name": "BLEU",
+ "score": 56.5,
+ "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.2",
+ "verbose_score": "79.0/62.7/51.9/43.5 (BP = 0.977 ratio = 0.977 hyp_len = 21513 ref_len = 22018)",
+ "nrefs": "1",
+ "case": "mixed",
+ "eff": "no",
+ "tok": "13a",
+ "smooth": "exp",
+ "version": "2.4.2"
+},
+{
+ "name": "chrF2",
+ "score": 75.3,
+ "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.4.2",
+ "nrefs": "1",
+ "case": "mixed",
+ "eff": "yes",
+ "nc": "6",
+ "nw": "0",
+ "space": "no",
+ "version": "2.4.2"
+},
+{
+ "name": "TER",
+ "score": 35.8,
+ "signature": "nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.4.2",
+ "nrefs": "1",
+ "case": "lc",
+ "tok": "tercom",
+ "norm": "no",
+ "punct": "yes",
+ "asian": "no",
+ "version": "2.4.2"
+}
+]
+```
+Podemos cambiar el formato de salida haciendo:
+
+`sacrebleu eval1K.es -i eval1K.en-OpusMT.es -m bleu chrf ter --format text`
+
+Con lo que obtenemos:
+
+```
+        BLEU|nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.2 = 56.5 79.0/62.7/51.9/43.5 (BP = 0.977 ratio = 0.977 hyp_len = 21513 ref_len = 22018)
+      chrF2|nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.4.2 = 75.3
+TER|nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.4.2 = 35.8
+```
+
+
 
 
