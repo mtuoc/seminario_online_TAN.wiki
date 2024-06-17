@@ -18,5 +18,7 @@
 
 [Semana 9. Integración de motores de traducción automática: el MTUOC‐server](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-9.-Integraci%C3%B3n-de-motores-de-traducci%C3%B3n-autom%C3%A1tica:-el-MTUOC%E2%80%90server)
 
+[Semana 10. Evaluación de sistemas TAN mediante métricas automáticas](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-10.-Evaluaci%C3%B3n-de-sistemas-TAN-mediante-m%C3%A9tricas-autom%C3%A1ticas)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
