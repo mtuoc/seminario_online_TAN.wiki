@@ -286,9 +286,329 @@ Inicialmente trabajaremos con el modelo por defecto: [wmt21-comet-da](https://un
 COMET se puede instalar directamente con pip:
 
 ```
-pip3 install --upgrade pip  # ensures that pip is current
+pip3 install --upgrade pip
 pip3 install unbabel-comet
 ```
 
 (o pip y con o sin sudo o bien en un entorno virtual de Python).
 
+## 6.2. Evaluación de un sistema
+
+Para evaluar un único sistema podemos utilizar el siguiente comando:
+
+`comet-score -s eval1K.en -r eval1K.es -t eval1K.en-medicina1.es`
+
+Donde con -s indicamos el arhivo que contiene los originales, com -r las referencias y con -t las hipótesis. Como no indicamos el modelo a utilziar utilizará el modelo por defecto (wmt21-comet-da), que si no tenemos descargado todavía, lo descargará automáticamente.
+
+COMET es una métrica neuronal y si lo ejecutamos en un ordenador sin GPU, el cálculo puede tardar un buen rato. Cuando finaliza el cálculo obtenemos:
+
+```
+...
+eval1K.en-medicina1.es  Segment 990     score: 0.7364                                                                   
+eval1K.en-medicina1.es  Segment 991     score: 0.5904                                                                   
+eval1K.en-medicina1.es  Segment 992     score: 0.8717                                                                   
+eval1K.en-medicina1.es  Segment 993     score: 0.6251                                                                   
+eval1K.en-medicina1.es  Segment 994     score: 0.9161                                                                   
+eval1K.en-medicina1.es  Segment 995     score: 0.8898                                                                   
+eval1K.en-medicina1.es  Segment 996     score: 0.8657                                                                   
+eval1K.en-medicina1.es  Segment 997     score: 0.8673                                                                   
+eval1K.en-medicina1.es  Segment 998     score: 0.7433                                                                   
+eval1K.en-medicina1.es  Segment 999     score: 0.8371                                                                   
+eval1K.en-medicina1.es  score: 0.8486 
+```
+
+Es decir un valor para cada segmento y un valor global para todo el conjunto. Podemos volcar la salida a un archivo de la manera habitual:
+
+`comet-score -s eval1K.en -r eval1K.es -t eval1K.en-medicina1.es > evaluationCOMET1.txt`
+
+Y en el archivo tendremos todos los datos.
+
+También podemos forzar a COMET para que nos ofrezca únicamente el valor global de la evaluación:
+
+`comet-score -s eval1K.en -r eval1K.es -t eval1K.en-medicina1.es --quiet --only_system`
+
+
+## 6.3. Comparación de dos o más sistemas
+
+Podemos comparar varios sistemas haciendo:
+
+`comet-compare -s eval1K.en -r eval1K.es -t eval1K.en-OpusMT.es eval1K.en-medicina1.es`
+
+Y el sistema devolverá: IMPORTANTE: dependiendo de la potencia del ordenador y de la disponibilidad o no de unidades GPU es posible que obtengáis errores al ejecutar estos comandos.
+
+```
+`x_name: eval1K.en-OpusMT.es
+y_name: eval1K.en-medicina1.es
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.7166
+ties (%): 0.0000
+x_wins (%): 1.0000
+y_wins (%): 0.0000
+
+Paired T-Test Results:
+statistic: 9.9386
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval1K.en-OpusMT.es outperforms eval1K.en-medicina1.es.
+
+Summary
+If system_x is better than system_y then:
+Null hypothesis rejected according to t-test with p_value=0.05.
+Scores differ significantly across samples.
+system_x \ system_y     eval1K.en-OpusMT.es    eval1K.en-medicina1.es
+----------------------  ---------------------  ------------------------
+eval1K.en-OpusMT.es                            True
+eval1K.en-medicina1.es  False
+```
+
+También podemos comarar más de dos sistemas haciendo: 
+
+`comet-compare -s eval1K.en -r eval1K.es -t eval1K.en-OpusMT.es eval1K.en-medicina1.es eval1K.en-GoogleT.es eval1K.en-DeepL.es`
+
+Que nos devuelve la siguiente información:
+
+```
+x_name: eval1K.en-OpusMT.es
+y_name: eval1K.en-medicina1.es
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.7166
+ties (%): 0.0000
+x_wins (%): 1.0000
+y_wins (%): 0.0000
+
+Paired T-Test Results:
+statistic: 9.9386
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval1K.en-OpusMT.es outperforms eval1K.en-medicina1.es.
+==========================
+x_name: eval1K.en-OpusMT.es
+y_name: eval1K.en-GoogleT.es
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.8368
+ties (%): 0.0267
+x_wins (%): 0.8333
+y_wins (%): 0.1400
+
+Paired T-Test Results:
+statistic: 1.4668
+p_value: 0.1427
+Null hypothesis can't be rejected.
+Both systems have equal averages.
+==========================
+x_name: eval1K.en-OpusMT.es
+y_name: eval1K.en-DeepL.es
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.8331
+ties (%): 0.0233
+x_wins (%): 0.8633
+y_wins (%): 0.1133
+
+Paired T-Test Results:
+statistic: 1.8785
+p_value: 0.0606
+Null hypothesis can't be rejected.
+Both systems have equal averages.
+==========================
+x_name: eval1K.en-medicina1.es
+y_name: eval1K.en-GoogleT.es
+
+Bootstrap Resampling Results:
+x-mean: 0.7166
+y-mean: 0.8368
+ties (%): 0.0000
+x_wins (%): 0.0000
+y_wins (%): 1.0000
+
+Paired T-Test Results:
+statistic: -9.2740
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval1K.en-GoogleT.es outperforms eval1K.en-medicina1.es.
+==========================
+x_name: eval1K.en-medicina1.es
+y_name: eval1K.en-DeepL.es
+
+Bootstrap Resampling Results:
+x-mean: 0.7166
+y-mean: 0.8331
+ties (%): 0.0000
+x_wins (%): 0.0000
+y_wins (%): 1.0000
+
+Paired T-Test Results:
+statistic: -8.4824
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+eval1K.en-DeepL.es outperforms eval1K.en-medicina1.es.
+==========================
+x_name: eval1K.en-GoogleT.es
+y_name: eval1K.en-DeepL.es
+
+Bootstrap Resampling Results:
+x-mean: 0.8368
+y-mean: 0.8331
+ties (%): 0.0700
+x_wins (%): 0.6000
+y_wins (%): 0.3300
+
+Paired T-Test Results:
+statistic: 0.7053
+p_value: 0.4808
+Null hypothesis can't be rejected.
+Both systems have equal averages.
+
+Summary
+If system_x is better than system_y then:
+Null hypothesis rejected according to t-test with p_value=0.05.
+Scores differ significantly across samples.
+system_x \ system_y     eval1K.en-OpusMT.es    eval1K.en-medicina1.es    eval1K.en-GoogleT.es    eval1K.en-DeepL.es
+----------------------  ---------------------  ------------------------  ----------------------  --------------------
+eval1K.en-OpusMT.es                            True                      False                   False
+eval1K.en-medicina1.es  False                                            False                   False
+eval1K.en-GoogleT.es    False                  True                                              False
+eval1K.en-DeepL.es      False                  True                      False
+
+
+
+comet-compare -s eval1K.en -r eval1K.es -t [eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/) [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/) [eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/) [eval1K.en-DeepL.es](http://eval1k.en-deepl.es/)
+
+x_name: [eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/)
+y_name: [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/)
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.7166
+ties (%): 0.0000
+x_wins (%): 1.0000
+y_wins (%): 0.0000
+
+Paired T-Test Results:
+statistic: 9.9386
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+[eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/) outperforms [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/).
+==========================
+x_name: [eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/)
+y_name: [eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/)
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.8368
+ties (%): 0.0267
+x_wins (%): 0.8333
+y_wins (%): 0.1400
+
+Paired T-Test Results:
+statistic: 1.4668
+p_value: 0.1427
+Null hypothesis can't be rejected.
+Both systems have equal averages.
+==========================
+x_name: [eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/)
+y_name: [eval1K.en-DeepL.es](http://eval1k.en-deepl.es/)
+
+Bootstrap Resampling Results:
+x-mean: 0.8471
+y-mean: 0.8331
+ties (%): 0.0233
+x_wins (%): 0.8633
+y_wins (%): 0.1133
+
+Paired T-Test Results:
+statistic: 1.8785
+p_value: 0.0606
+Null hypothesis can't be rejected.
+Both systems have equal averages.
+==========================
+x_name: [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/)
+y_name: [eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/)
+
+Bootstrap Resampling Results:
+x-mean: 0.7166
+y-mean: 0.8368
+ties (%): 0.0000
+x_wins (%): 0.0000
+y_wins (%): 1.0000
+
+Paired T-Test Results:
+statistic: -9.2740
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+[eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/) outperforms [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/).
+==========================
+x_name: [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/)
+y_name: [eval1K.en-DeepL.es](http://eval1k.en-deepl.es/)
+
+Bootstrap Resampling Results:
+x-mean: 0.7166
+y-mean: 0.8331
+ties (%): 0.0000
+x_wins (%): 0.0000
+y_wins (%): 1.0000
+
+Paired T-Test Results:
+statistic: -8.4824
+p_value: 0.0000
+Null hypothesis rejected according to t-test.
+Scores differ significantly across samples.
+[eval1K.en-DeepL.es](http://eval1k.en-deepl.es/) outperforms [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/).
+==========================
+x_name: [eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/)
+y_name: [eval1K.en-DeepL.es](http://eval1k.en-deepl.es/)
+
+Bootstrap Resampling Results:
+x-mean: 0.8368
+y-mean: 0.8331
+ties (%): 0.0700
+x_wins (%): 0.6000
+y_wins (%): 0.3300
+
+Paired T-Test Results:
+statistic: 0.7053
+p_value: 0.4808
+Null hypothesis can't be rejected.
+Both systems have equal averages.
+
+Summary
+If system_x is better than system_y then:
+Null hypothesis rejected according to t-test with p_value=0.05.
+Scores differ significantly across samples.
+system_x \ system_y     [eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/)    [eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/)    [eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/)    [eval1K.en-DeepL.es](http://eval1k.en-deepl.es/)
+----------------------  ---------------------  ------------------------  ----------------------  --------------------
+[eval1K.en-OpusMT.es](http://eval1k.en-opusmt.es/)                            True                      False                   False
+[eval1K.en-medicina1.es](http://eval1k.en-medicina1.es/)  False                                            False                   False
+[eval1K.en-GoogleT.es](http://eval1k.en-googlet.es/)    False                  True                                              False
+[eval1K.en-DeepL.es](http://eval1k.en-deepl.es/)      False                  True                      False
+```
+
+## 6.4. Evaluación sin referencias
+
+COMET dispone también de modelos que permiten evaluar sistemas sin la necesidad de utilizar traducciones de referencia, por ejemplo:
+
+`comet-score -s eval1K.en -t eval1K.en-medicina1.es --model wmt20-comet-qe-da`
+
+Que devolverá:
+
+```
+---
+eval1K.en-medicina1.es Segment 996 score: 0.5278
+eval1K.en-medicina1.es Segment 997 score: 0.0000
+eval1K.en-medicina1.es Segment 998 score: 0.0003
+eval1K.en-medicina1.es Segment 999 score: 0.3095
+eval1K.en-medicina1.es score: 0.4732
+```
