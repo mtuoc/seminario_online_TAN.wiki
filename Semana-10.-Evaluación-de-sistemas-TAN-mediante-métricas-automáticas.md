@@ -273,4 +273,22 @@ Metric signatures
 Consulta la documentación del programa para obtener información adicional y otros métodos de cálculo de la significancia estadística.
 
 
+# 6. COMET
+
+COMET ([https://unbabel.github.io/COMET/html/index.html](https://unbabel.github.io/COMET/html/index.html)) proporciona una serie de herramientas que se pueden utilizar tanto para evaluar sistemas de traducción automática como para entrenar modelos y desarrollar métricas propias.
+
+Es importante tener en cuenta que COMET dispone de una serie de modelos que se pueden descargar del siguiente [enlace]/https://unbabel.github.io/COMET/html/models.html#comet-metrics).
+
+Inicialmente trabajaremos con el modelo por defecto: [wmt21-comet-da](https://unbabel-experimental-models.s3.amazonaws.com/comet/wmt21/wmt21-comet-da.tar.gz); y posteriormente analizaremos nos pocos modelos más.
+
+## 6.1. Instalación de COMET
+
+COMET se puede instalar directamente con pip:
+
+```
+pip3 install --upgrade pip  # ensures that pip is current
+pip3 install unbabel-comet
+```
+
+(o pip y con o sin sudo o bien en un entorno virtual de Python).
 
