@@ -90,7 +90,7 @@ En la versión actual se dispone de diversos modos de tokenización y detokeniza
 ```
 echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py tokenize_j
 They ￭'re the teacher ￭'s best students ￭.
-Echo "They ￭'re the teacher ￭'s best students ￭." | python3 MTUOC_tokenizer_eng.py detokenize_j
+echo "They ￭'re the teacher ￭'s best students ￭." | python3 MTUOC_tokenizer_eng.py detokenize_j
 They're the teacher's best students.
 ```
 
