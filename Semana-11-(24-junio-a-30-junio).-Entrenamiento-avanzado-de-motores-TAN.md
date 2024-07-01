@@ -4,7 +4,7 @@ Durante esta semana vamos a ver algunas técnicas de entrenamiento más avanzada
 
 Durante la semana continuaremos trabajando con el motor de medicina inglés - español con el que estamos trabajando. Ahora veremos la manera de entrenar sistemas que combinen este corpus con corpus más grandes, concretamente utilizaremos el corpus Paracrawl una vez deduplicado y limpiado. Para hacer los experimentos podéis descargar los corpus de los siguientes enlaces:
 
-* medlineEMEA-eng-spa.txt
+* [medlineEMEA-eng-spa.txt.gz](http://lpg.uoc.edu/seminarioTAN/semana_11/medlineEMEA-eng-spa.txt.gz)
 * paracrawl-v6-uniq-clean-eng-spa.txt
 
 Las técnicas que vamos a utilizar esta semana son:
