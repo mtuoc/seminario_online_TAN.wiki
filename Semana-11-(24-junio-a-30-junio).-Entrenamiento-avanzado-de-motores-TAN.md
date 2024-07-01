@@ -37,4 +37,11 @@ Ahora podemos concateanr los corpus antes de preprocesarlo normalmente. Es impor
 
 Ahora podemos utilizar el programa de preprocesamiento como ya sabemos hacerlo. El programa tendrá en cuenta que el tercer campo del corpus de entrada son los pesos y creará un archivo train.weights que contendrá los pesos de cada segmento del corpus train.
 
-Ahora ya podemos configurar el script de entrenamiento teniendo en cuenta lo siguiente.
+Ahora ya podemos configurar el script de entrenamiento teniendo en cuenta que para que el entrenamiento haga uso de los pesos se tienen que editar las siguientes líneas del archivo config-transformer-big.yml (o cualquier otro que utilicéis):
+
+```
+data-weighting: train.weights
+data-weighting-type: sentence
+```
+
+Ahora ya se puede poner en marcha el entrenamiento y una vez acabado montar el servidor MTUOC.
