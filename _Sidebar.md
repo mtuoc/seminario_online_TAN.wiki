@@ -20,5 +20,7 @@
 
 [Semana 10. Evaluación de sistemas TAN mediante métricas automáticas](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-10.-Evaluaci%C3%B3n-de-sistemas-TAN-mediante-m%C3%A9tricas-autom%C3%A1ticas)
 
+[Semana 11. Entrenamiento avanzado de motores TAN](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-11-(24-junio-a-30-junio).-Entrenamiento-avanzado-de-motores-TAN)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
