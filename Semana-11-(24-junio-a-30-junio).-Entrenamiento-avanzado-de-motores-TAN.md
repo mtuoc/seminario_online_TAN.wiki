@@ -22,8 +22,9 @@ Esta vez voy a recomendar una lectura para cada una de las técnicas que vayamos
 
 **Combinación de corpus paralelos**
 
-[Sharami, J. P. R., Shterionov, D., & Spronck, P. (2023, June). A Python Tool for Selecting Domain-Specific Data in Machine Translation. In Proceedings of the 1st Workshop on Open Community-Driven Machine Translation (pp. 29-30).
-# 3. Uso de pesos](https://aclanthology.org/2023.crowdmt-1.4.pdf)
+[Sharami, J. P. R., Shterionov, D., & Spronck, P. (2023, June). A Python Tool for Selecting Domain-Specific Data in Machine Translation. In Proceedings of the 1st Workshop on Open Community-Driven Machine Translation (pp. 29-30).](https://aclanthology.org/2023.crowdmt-1.4.pdf)
+
+# 3. Uso de pesos
 
 En esta actividad vamos a realizar un uso sencillo de los pesos, ya que asignaremos un peso de 1 al corpus de dominio (el medlineEMEA-eng-spa.txt) y 0.5 al general (paracrawl-v6-uniq-clean-eng-spa.txt). Para añadir pesos podemos utilizar el script [MTUOC-addweights.py](https://raw.githubusercontent.com/mtuoc/MTUOC-corpus-preprocessing/main/MTUOC-addweights.py) que se distribuye con [MTUOC-corpus-preprocessing](https://github.com/mtuoc/MTUOC-corpus-preprocessing).
 
