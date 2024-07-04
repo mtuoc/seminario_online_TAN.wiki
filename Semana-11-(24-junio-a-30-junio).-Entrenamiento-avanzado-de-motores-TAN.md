@@ -121,5 +121,52 @@ Para entender un poco más este procedimiento vamos a explicar qué es un modelo
 
 A partir de este modelo de lengua se pueden calcular una serie de medidas estadísticas que comparan una oración o un conjunto de oraciones con este modelo. Una de estas medidas es la perplejidad. Cuanto más baja sea la perplejidad, más se parece la oración a las oraciones definidas por el modelo de lengua, es decir, más se "parece" esta oración a las oraciones del corpus a partir del cual se ha calculado el modelo.
 
+En este apartado vamos a trabajar con la herramienta MTUOC-corpus-combination, que se puede descargar del siguiente enlace: [https://github.com/mtuoc/MTUOC-corpus-combination](https://github.com/mtuoc/MTUOC-corpus-combination). Esta herramienta es capaz de realizar todos los cálculos necesarios que hemos descrito: calcula el modelo de lengua, y crea una base de datos de todos los segmentos del corpus paralelo general con un valor de perplejidad para cada uno. 
 
-En este apartado vamos a trabajar con la herramienta MTUOC-corpus-combination, que se puede descargar del siguiente enlace: [https://github.com/mtuoc/MTUOC-corpus-combination](https://github.com/mtuoc/MTUOC-corpus-combination). Esta herramienta es capaz de realizar todos los cálculos necesarios que hemos descrito: calcula el modelo de lengua, y crea una base de datos de todos los se
+Para utilizar el programa primero es necesario instalar los prerequisitos y tener también instalados los scripts auxiliares del proyecto MTUOC. Después es necesario editar el archivo de configuración *config-corpus-combination.yaml*. Los archivos *yaml* son archivos de texto que se pueden editar en cualquier editor de textos.
+
+```
+[ 1] MTUOC: /MTUOC
+
+[ 2] corpusSPE: corpusSPE-eng-spa.txt
+[ 3] corpusGEN: corpusGEN-eng-spa.txt.gz
+[ 4] corpusSELECTED: corpusSELECTED-eng-spa.txt
+[ 5] corpus_GEN_SEL_LINES: 10000000
+[ 6] corpus_GEN_MAX_READ: -1
+[ 7] from_scores_database: False
+[ 8] scores_database_name: CCMatrix-Sherlock-Holmes-eng-spa.sqlite
+[ 9] valsize: 5000
+[10] evalsize: 5000
+[11] SLcode3: eng
+[12] SLcode2: en
+[13] TLcode3: spa
+[14] TLcode2: es
+
+[15] tokenize_for_language_model_creation: True
+[16] SL_TOKENIZER: MTUOC_tokenizer_eng
+[17] TL_TOKENIZER: MTUOC_tokenizer_spa
+
+[18] VERBOSE: True
+[19] LOG_FILE: combination_log.txt
+```
+
+En [1] indicamos el directorio donde tenemos los componentes del proyecto MTUOC. Si los has puesto en la raíz, lo puedes dejar como está.
+En [2] indicamos el corpus de especialidad (el de menor tamaño). Puede ser tanto un corpus paralelo, como uno monolingüe.
+En [3] indicamos el corpus general (el de gran tamaño). Este necesariamente tiene que ser un corpus paralelo. El corpus puede estar comprimido en gzip.
+En [4] indicamos el nombre que queremos que tenga el corpus resultante.
+En [5] indicamos el número de segmentos paralelos que queremos seleccionar.
+En [6] indicamos el número máximo de líneas que queremos leer del corpus general. El -1 por defecto indica que queremos leer todo el corpus general.
+En [7] *from_scores_database*, si lo ponemos en True significa que ya tenemos calculada la base de datos de *scores* (perplejidades) y que no es necesario calcularla de nuevo. Esto es útil si para los mismos corpus queremos seleccionar fragmentos de diferentes tamaño. La primera vez pondremos *from_scores_database* en False, de manera que se cacularán los *scores* y las siguientes veces lo pondremos en True para ahorrarnos el cálculo de los *scores*.
+En [8] indicamos el nombre que queremos que tenga la base de datos de *scores*.
+En [9] y [10] indicamos el número de segmentos de los fragmentos de validación y evaluación.
+De [11] a [14] indicamos los códigos de lengua de 2 y 3 letras para la lengua de partida y la de llegada.
+En [15] indicamos si queremos tokenizar el corpus para el cálculo del modelo de lengua.
+En [16] y [17] indicamos los tokenizadores para las lenguas de partida y de llegada.
+En [18] indicamos si deseamos obtenre información por pantalla sobre la evolución del proceso.
+En [19] indicamos el nombre del archivo de log.
+
+Una vez configurados todos los parámetros, podemos ejecutar el programa haciendo:
+
+
+
+```python3 MTUOC-corpus-combination.py```
