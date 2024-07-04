@@ -167,6 +167,40 @@ En [19] indicamos el nombre del archivo de log.
 
 Una vez configurados todos los parámetros, podemos ejecutar el programa haciendo:
 
-
-
 ```python3 MTUOC-corpus-combination.py```
+
+Una vez combinado el corpus podemos continuar con el preprocesamiento de los corpus resultantes.
+
+**Preprocesamiento del corpus**
+
+**Entrenamiento del sistema**
+
+**Montaje del servidor MTUOC**
+
+**Evaluación del sistema**
+
+Podemos evaluar y comparar el sistema con los otros sistemas entrenados para medicina procediendo como se explica en el apartado anterior. Una vez traducido podemos obtener la comparación con Sacrebleu escribiendo:
+
+
+
+
+Lo que nos proporciona la tabla de evaluación:
+
+```
+
+╒══════════════════════════════════════╤═════════════════════╤════════════════════╤══════════════════════╕
+│                               System │  BLEU (μ ± 95% CI)  │  TER (μ ± 95% CI)  │  chrF2 (μ ± 95% CI)  │
+╞══════════════════════════════════════╪═════════════════════╪════════════════════╪══════════════════════╡
+│       Baseline: evalMerck-Marian1.es │  31.9 (31.9 ± 1.3)  │ 59.1 (59.1 ± 1.6)  │  56.9 (56.9 ± 1.1)   │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│           evalMerck-MarianWeights.es │  37.7 (37.6 ± 1.4)  │ 51.4 (51.4 ± 1.6)  │  62.5 (62.5 ± 1.1)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│ evalMerck-MarianCorpusCombination.es │  39.5 (39.5 ± 1.4)  │ 49.5 (49.5 ± 1.6)  │  63.6 (63.6 ± 1.1)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+╘══════════════════════════════════════╧═════════════════════╧════════════════════╧══════════════════════╛
+```
+
+Como podemo observar, la técnica de combinación de corpus ha obtenido mejoras en todas las métricas respecto a los sistemas anteriores.
+
+
