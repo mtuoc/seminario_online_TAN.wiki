@@ -173,15 +173,25 @@ Una vez combinado el corpus podemos continuar con el preprocesamiento de los cor
 
 **Preprocesamiento del corpus**
 
+Preprocesaremos el corpus como ya sabemos hacerlo, pero teniendo en cuenta que:
+
+* Al corpus de especialidad le daremos un peso de 1
+* Al corpus seleccionado corpusSELECTED-eng-spa.txt le daremos un peso de 0.5
+
 **Entrenamiento del sistema**
 
+Entrenaremos el sistema de la manera explicada ya en este seminario.
+
 **Montaje del servidor MTUOC**
+
+Una vez finalizado el entrenamiento montaremos el servidor MTUOC. Podéis descargar el servidor ya montado del siguiente enlace: [htpp://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-medicina3-combination-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-medicina3-combination-eng-spa.zip)
 
 **Evaluación del sistema**
 
 Podemos evaluar y comparar el sistema con los otros sistemas entrenados para medicina procediendo como se explica en el apartado anterior. Una vez traducido podemos obtener la comparación con Sacrebleu escribiendo:
 
 
+`sacrebleu evalMerck.es -i evalMerck-Marian1.es evalMerck-MarianWeights.es evalMerck-MarianCorpusCombination.es -m bleu ter chrf --paired-bs -f text`
 
 
 Lo que nos proporciona la tabla de evaluación:
