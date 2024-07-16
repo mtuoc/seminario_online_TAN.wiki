@@ -226,6 +226,43 @@ En este último apartado de esta semana vamos a ver un ejemplo de adapación a d
 
 A continuación vamos a ver todos los archivos necesarios y el procedimiento de entrenamiento:
 
-El motor de traducción que utilizaremos de base es el MTUOC-paracrawl6.0-eng-spa que puedes descargar del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip)
+El motor de traducción que utilizaremos de base es el MTUOC-paracrawl6.0-eng-spa que puedes descargar del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip). De este motor, una vez descomprimido, además de poder utilizarlo para comparar los sistemas, tendréis que utilizar el modelo spmodel.model
 
+También necesitaremos el corpus de medicina que hemos creado durante este seminario, corpus-medicina-eng-spa.txt, que podéis descargar de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt)
+
+Ahora vamos a hacer toda la secuencia de preprocesamiento del corpus, de una forma manual, ya que el modelo de sentencepiece ya lo tenemos.
+
+Empezamos separando el corpus de medicina en texto tabulado por lenguas, haciendo:
+
+```
+cut -f 1 corpus-medicina-eng-spa.txt > corpus-medicina.en
+cut -f 2 corpus-medicina-eng-spa.txt > corpus-medicina.es
+```
+
+Contamos los segmentos, para decidir cómo separamos el corpus en train, val y eval:
+
+```
+wc -l corpus-medicina-eng-spa.txt
+1155905 corpus-medicina-eng-spa.txt
+```
+
+Vamos a tomar los 1000 primeros para evaluación, los 1000 siguientes para validación y el resto para entrenamiento:
+
+```
+head -n 1000 corpus-medicina.en > eval.en
+head -n 1000 corpus-medicina.es > eval.es
+head -n 2000 corpus-medicina.en | tail -n 1000 > val.en
+head -n 2000 corpus-medicina.es | tail -n 1000 > val.es
+tail -n 1153905 corpus-medicina.en > train.en
+tail -n 1153905 corpus-medicina.es > train.es
+```
+
+Y ahora tenemos que aplicar SentencePiece tanto a los conjuntos de entrenamiento como validación (no es necesario aplicarlo al conjunto de evaluación).
+
+```
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < train.en > train.sp.en
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < train.es > train.sp.es
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < val.en > val.sp.en
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < val.es > val.sp.es
+```
 
