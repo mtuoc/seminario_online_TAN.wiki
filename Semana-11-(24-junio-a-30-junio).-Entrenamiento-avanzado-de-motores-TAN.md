@@ -299,3 +299,59 @@ no-restore-corpus: true
 no-reload: true
 ...
 valid-reset-stalled: true
+```
+
+Una vez entrenado el motor podemos montar el servidor MTUOC. Puedes bajar el motor ya montado del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-medicina4-finetuning-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-medicina4-finetuning-eng-spa.zip)
+
+Ahora podemos evaluar el sistema, traduciendo de evaluación inglés:
+
+* [eval.en](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_11/eval.en)
+
+Con el Marian genérico (el entrenado con Paracrawl v6) y el Finetuned, y calcular las métricas de evaluación comparando con el conjunto de evaluación español:
+
+* [eval.es](https://raw.githubusercontent.com/mtuoc/seminario_online_TAN/main/semana_11/eval.es)
+
+Utilizando Sacrebleu, como ya sabemos hacerlo (u opcionalmente con Mateo), y obtenemos los siguientes resultados:
+
+```
+╒═══════════════════════════════════════╤═════════════════════╤════════════════════╤══════════════════════╕
+│                                System │  BLEU (μ ± 95% CI)  │  TER (μ ± 95% CI)  │  chrF2 (μ ± 95% CI)  │
+╞═══════════════════════════════════════╪═════════════════════╪════════════════════╪══════════════════════╡
+│ Baseline: eval.en-MarianParacrawl6.es │  37.4 (37.4 ± 1.5)  │ 55.2 (55.2 ± 2.7)  │  62.0 (62.1 ± 1.3)   │
+├───────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│            eval.en-MarianFinetuned.es │  47.3 (47.4 ± 1.7)  │ 48.5 (48.5 ± 2.3)  │  67.7 (67.7 ± 1.3)   │
+│                                       │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+╘═══════════════════════════════════════╧═════════════════════╧════════════════════╧══════════════════════╛
+```
+
+Como podemos ver, el sistema *finetuned* consigue una mejora próxima a los 10 puntos de BLEU, y también mejoras muy significativas en el resto de métricas.
+
+Ahora podemos evaluar el sistema con el conjunto de evaluación de Merck, como hemos hecho en apartados anteriores, y comparar todos los sistemas entrenados esta semana. Si hacemos esto, no obstante, vemos que el sistema *finetuned* no consigue unos resultados satisfactorios.
+
+```
+╒══════════════════════════════════════╤═════════════════════╤════════════════════╤══════════════════════╕
+│                               System │  BLEU (μ ± 95% CI)  │  TER (μ ± 95% CI)  │  chrF2 (μ ± 95% CI)  │
+╞══════════════════════════════════════╪═════════════════════╪════════════════════╪══════════════════════╡
+│        Baseline: evalMerck-OpusMT.es │  45.6 (45.5 ± 1.5)  │ 45.4 (45.4 ± 1.8)  │  67.4 (67.4 ± 1.1)   │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│           evalMerck-MarianGeneric.es │  39.3 (39.3 ± 1.5)  │ 50.8 (50.8 ± 1.7)  │  63.5 (63.4 ± 1.2)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│                 evalMerck-Marian1.es │  31.9 (31.9 ± 1.3)  │ 59.1 (59.1 ± 1.6)  │  56.9 (56.9 ± 1.1)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│           evalMerck-MarianWeights.es │  37.7 (37.6 ± 1.4)  │ 51.4 (51.4 ± 1.6)  │  62.5 (62.5 ± 1.1)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│ evalMerck-MarianCorpusCombination.es │  39.5 (39.5 ± 1.4)  │ 49.5 (49.5 ± 1.6)  │  63.6 (63.6 ± 1.1)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+├──────────────────────────────────────┼─────────────────────┼────────────────────┼──────────────────────┤
+│      evalMerck.en-MarianFinetuned.es │  27.4 (27.4 ± 1.2)  │ 67.3 (67.3 ± 2.1)  │  53.8 (53.8 ± 1.1)   │
+│                                      │    (p = 0.0010)*    │   (p = 0.0010)*    │    (p = 0.0010)*     │
+╘══════════════════════════════════════╧═════════════════════╧════════════════════╧══════════════════════╛
+```
+
+Si nos fijamos, para el conjunto de evaluación de Merk, que también es del ámbito médico, nuestro sistema *finetuned* incluso consigue peores resultados que el modelo genérico. Aunque es difícil establecer un motivo claro, es posible que se haya producido un *overfitting* del modelo, que se ha adaptado muy bien el corpus de entrenamiento, pero que al cambiar de textos a traducir no consiga hacerlo de forma eficiente.
+
+
+
