@@ -215,3 +215,17 @@ Lo que nos proporciona la tabla de evaluación:
 Como podemo observar, la técnica de combinación de corpus ha obtenido mejoras en todas las métricas respecto a los sistemas anteriores.
 
 
+# 5. Fine-tuning de modelos de traducción para adaptación a dominio
+
+En este último apartado de esta semana vamos a ver un ejemplo de adapación a dominio mediante fine-tuning de un modelo preentrenado. En nuestro caso vamos a tomar un modelo de traducción entrenado con un corpus general y vamos a hacer el fine-tuning de la siguiente manera:
+
+- En el momento del entrenamiento indicaremos en el archivo de configuración que queremos partir de un modelo existente. Esto lo indicaremos en el archivo de configuración, como veremos más adelante.
+- Si estamos utilizando subpalabras, con SentencePiece por ejemplo, es importante preprocesar el corpus de especialidad con el mismo modelo de sentencepiece, de manera que trabajemos con los mismos vocabularios.
+- Nuestro corpus de especialidad se preprocesará utilizando los mismos modelos de subpalabras.
+- Se pondrá una *patience* en el *early stopping* superior a la que utilizamos habitualmente. Por ejemplo, pasaremos de 10 a 20.
+
+A continuación vamos a ver todos los archivos necesarios y el procedimiento de entrenamiento:
+
+El motor de traducción que utilizaremos de base es el MTUOC-paracrawl6.0-eng-spa que puedes descargar del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip)
+
+
