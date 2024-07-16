@@ -224,6 +224,22 @@ En este último apartado de esta semana vamos a ver un ejemplo de adapación a d
 - Nuestro corpus de especialidad se preprocesará utilizando los mismos modelos de subpalabras.
 - Se pondrá una *patience* en el *early stopping* superior a la que utilizamos habitualmente. Por ejemplo, pasaremos de 10 a 20.
 
+Es interesante leer la información de la documentación de Marian a este respecto, que copio aquí:
+
+### Fine-tuning
+A common domain adaptation technique is continued training via fine-tuning of an existing model on new training data.
+
+You can start continued training by copying your model to a new folder and setting the --model option to point to that model. This will reload the model from the path and also overwrite it during the next checkpoint saving. Note that this overrides the model parameters with the model parameters from the file, so the architectures cannot be changed between continued trainings.
+
+This method also works well for normal continued training. You can interrupt your running training, change the training corpus and run the same command you used before for the training to resume. In the case where the training files change, the option --no-restore-corpus should be added to not restore the corpus positions. If your validation data change, consider adding --valid-reset-stalled to reset validation counters. You can also change other training parameters like learning rate or early stopping criteria. If the new training corpus is much smaller, it is usually recommended to decrease the learning rate and validate the model more frequently.
+
+
+### Model pre-training
+A transfer learning technique related to fine-tuning is initializing model weights from a pre-trained model. Marian provides the --pretrained-model model.npz option that will load weight matrices from the pre-trained model that match in name corresponding parameters from the model’s architecture. Matrices that are not present in the pre-trained model are initialized randomly by default.
+
+For instance, you can initialize the decoder of a encoder-decoder translation model with a pre-trained language model or deep models with shallow models.
+----
+
 A continuación vamos a ver todos los archivos necesarios y el procedimiento de entrenamiento:
 
 El motor de traducción que utilizaremos de base es el MTUOC-paracrawl6.0-eng-spa que puedes descargar del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-paracrawl6.0-eng-spa.zip). De este motor, una vez descomprimido, además de poder utilizarlo para comparar los sistemas, tendréis que utilizar el modelo spmodel.model
@@ -266,3 +282,20 @@ spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos <
 spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < val.es > val.sp.es
 ```
 
+A continuación crearemos la alineación para poder hacer guided alignment, haciendo:
+
+```
+paste train.sp.en train.sp.es | sed 's/\t/ ||| /' > train.toalign
+./fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.es.align 2>fwd_err
+```
+
+Ahora ya podemos poner en marcha el entrenamiento, pero antes tomaremos el modelo model.npz del motor general y también los vocabularios vocab-en.yml y vocab-es.yml. Editaremos los siguientes apartados del archivo de configuración del entrenamiento: config-transformer-big.yml
+
+```
+early-stopping: 20
+...
+no-restore-corpus: true
+...
+no-reload: true
+...
+valid-reset-stalled: true
