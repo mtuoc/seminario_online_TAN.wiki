@@ -16,11 +16,11 @@ Además, para las diferentes herramientas de evaluación que trabajaremos, os pr
 
 En el momento de entrenar un sistema de traducción automática acostrumbramos a dividir el corpus en train, val y eval. Este último conjunto, el eval, es el que utilizaremos para llevar a cabo la evaluación automática del sistema. Es muy importante que no hayan segmentos comunes entre estos tres conjuntos de evaluación, y por eso cuando procesamos el corpus eliminamos los segmentos repetidos.
 
-Entonces si tenemos un conjunto de evaluación, por ejemplo, eval.en y eval.es (donde cada segmento de los archivos están relacionados línea a línea) y queremos evaluar un sistema de traducción automática inglés - español, lo que haremos será traducir el archivo eval.es al español con el sistema que queremos evaluar (por ejemplo, un sistema Marian que hemos entrenado). Si llamamos al archivo resultante eval.en-Marian.es (o cualquier otro nombre que queráis), tenemos ahora los siguientes archivos:
+Entonces si tenemos un conjunto de evaluación, por ejemplo, eval.en y eval.es (donde cada segmento de los archivos están relacionados línea a línea) y queremos evaluar un sistema de traducción automática inglés - español, lo que haremos será traducir el archivo eval.en al español con el sistema que queremos evaluar (por ejemplo, un sistema Marian que hemos entrenado). Si llamamos al archivo resultante eval.en-Marian.es (o cualquier otro nombre que queráis), tenemos ahora los siguientes archivos:
 
 * eval.en: es el archivo que contiene los segmentos originales (*source*)
 * eval.es: es el archivo que contiene las traducciones de referencia (*references*)
-* eval.es-Marian.es: el archivo que contiene las traducciones con un sistema de TA que queremos evaluar (*hypotheses*)
+* eval.en-Marian.es: el archivo que contiene las traducciones con un sistema de TA que queremos evaluar (*hypotheses*)
 
 Las métrica automáticas comparan las referencias con las hipótesis para obtener una cifra indicativa de la calidad del sistema.
 
