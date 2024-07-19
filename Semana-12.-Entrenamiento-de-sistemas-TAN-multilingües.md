@@ -13,6 +13,15 @@ Recordad que el aranés es una lengua que se habla en el Valh d'Aran, en Catalu�
 
 # 3. Recursos
 
+Para en entrenamiento de este modelo multilingüe utilizaremos los siguientes recursos:
+
+* **spa-cat**: 5M segmentos aleatorios del paracrawl spa cat, una vez hecho el rescoring.
+* **spa-fra**: 5M segmentos aleatorios del multiparacrawl una vez limpiado
+* **spa-oci**: 1.313.088 segmentos que provienen del NLLB rescored (108.440 segmentos), un corpus de la wikipedia creado a partir de los dumps (55.112 segmentos) y todos los segmentos de la wikipedia occitana bactranslated con Apertium al español (1.151.205 segmentos)
+* **spa-oci_aran**: no disponemos de recursos paralelos y hacemos backtranslation con Apertium del corpus [PILAR ](https://github.com/transducens/PILAR) (297.557 segmentos)
+
+Podéis descargar todos estos recursos del siguiente enlace: 
+
 Cálculo del modelo sentencepiece
 
 spm_train --input=toSP.txt --model_prefix=spmodel --vocab_size=8000 --character_coverage=1  --model_type=bpe --user_defined_symbols="<2arg>,<2ast>,<2oci>,<2oci_aran>,<2glg>,<2por>,<2cat>"
