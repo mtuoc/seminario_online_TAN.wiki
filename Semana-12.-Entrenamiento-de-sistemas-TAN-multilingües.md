@@ -20,7 +20,7 @@ Para en entrenamiento de este modelo multilingüe utilizaremos los siguientes re
 * **spa-oci**: 1.313.088 segmentos que provienen del NLLB rescored (108.440 segmentos), un corpus de la wikipedia creado a partir de los dumps (55.112 segmentos) y todos los segmentos de la wikipedia occitana bactranslated con Apertium al español (1.151.205 segmentos)
 * **spa-oci_aran**: no disponemos de recursos paralelos y hacemos backtranslation con Apertium del corpus [PILAR ](https://github.com/transducens/PILAR) (297.557 segmentos)
 
-Podéis descargar todos estos recursos del siguiente enlace: 
+Podéis descargar todos estos recursos del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_12/corpora.zip](http:://lpg.uoc.edu/seminarioTAN/semana_12/corpora.zip)
 
 Cálculo del modelo sentencepiece
 
