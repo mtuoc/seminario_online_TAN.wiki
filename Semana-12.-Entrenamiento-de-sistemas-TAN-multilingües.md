@@ -106,10 +106,15 @@ spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos <
 spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < val.TL > val.sp.TL
 ```
 
+En este experimento no vamos a realizar guided alignment, aunque también sería posible hacerlo de la manera habitual.
+
 Puedes descargar todos los archivos resultantes del preprocesamiento del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_12/preprocesamiento.zip](http://lpg.uoc.edu/seminarioTAN/semana_12/preprocesamiento.zip)
 
 # 5. Entrenamiento
 
+Tal como tenemos preprocesado el corpus el entrenamiento se realiza de manera normal, sin ningún cambio específico por tratarse de un sistema multilingüe. Intenta preparar el entrenamiento como ya sabemos e intenta poner el entrenamiento en marcha. Si dispones de unidades GPU, completa el entrenamiento, si no, páralo pasado unos minutos.
+
+Puedes descargar el resultado del entrenamiento del siguiente enlace: 
 
 # 6. Montaje y configuración del servidor
 
