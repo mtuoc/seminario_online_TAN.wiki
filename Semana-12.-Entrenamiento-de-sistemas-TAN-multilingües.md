@@ -99,15 +99,20 @@ cut -f 2 train-multiling.txt > train.TL
 
 Ahora ya podemos codificar con SentencePiece los corpus train y val (el eval no es necesario). Podemos escribir:
 
+```
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < train.es > train.sp.es
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < train.TL > train.sp.TL
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < val.es > val.sp.es
+spm_encode --model=spmodel.model --output_format=piece --extra_options=bos:eos < val.TL > val.sp.TL
+```
 
-
+Puedes descargar todos los archivos resultantes del preprocesamiento del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_12/preprocesamiento.zip](http://lpg.uoc.edu/seminarioTAN/semana_12/preprocesamiento.zip)
 
 # 5. Entrenamiento
 
-Cálculo del modelo sentencepiece
 
-spm_train --input=toSP.txt --model_prefix=spmodel --vocab_size=8000 --character_coverage=1  --model_type=bpe --user_defined_symbols="<2arg>,<2ast>,<2oci>,<2oci_aran>,<2glg>,<2por>,<2cat>"
+# 6. Montaje y configuración del servidor
 
-Añadimos prefijos
 
-sed -i -e 's/^/<2arg> /' corpus-spa-arg.txt
+# 7. Evaluación
+
