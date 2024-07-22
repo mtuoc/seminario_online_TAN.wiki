@@ -114,10 +114,53 @@ Puedes descargar todos los archivos resultantes del preprocesamiento del siguien
 
 Tal como tenemos preprocesado el corpus el entrenamiento se realiza de manera normal, sin ningún cambio específico por tratarse de un sistema multilingüe. Intenta preparar el entrenamiento como ya sabemos e intenta poner el entrenamiento en marcha. Si dispones de unidades GPU, completa el entrenamiento, si no, páralo pasado unos minutos.
 
-Puedes descargar el resultado del entrenamiento del siguiente enlace: 
+Puedes descargar el resultado del entrenamiento del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_12/entrenamiento.zip](http://lpg.uoc.edu/seminarioTAN/semana_12/entrenamiento.zip)
 
 # 6. Montaje y configuración del servidor
 
+El servidor se monta y configura de la manera que ya sabemos hacer. Lo único importante a tener en cuenta es que en el archivo config-server.yaml, en la línia
+
+```
+multilingual: <2oci_aran>
+```
+
+Tendremos que indicar el prefijo de la lengua a la que queramos traducir. Al poner en marcha el servidor se traducirá a esta lengua. Si queremos traducir a otra lengua, tendremos que detener el servidor y editar de nuevo el archivo config-server.yaml para indicar el prefijo de la lengua de llegada deseada.
+
+Puedes descargar el servidor ya montado del siguiente enlace: [http://lpg.uoc.edu/seminarioTAN/semana_12/MTUOC-multilingual-oci_aran.zip](http://lpg.uoc.edu/seminarioTAN/semana_12/MTUOC-multilingual-oci_aran.zip)
+
 
 # 7. Evaluación
+
+Para evaluar el sistema haremos como ya sabemos: traduciremos un conjunto de evaluación en español con el sistema entrenado y, si es posible, con otro sistema para tener una comparativa. El conjunto de evaluación tiene que tener también la traducción a las lenguas de llegada deseadas. Os propongo utilizar el conjunto dev del corpus [FLORES](https://github.com/openlanguagedata/flores). Podéis descargar directamente los archivos dev del español, francés, catalán, occitano y aranés de este enlace: [http://lpg.uoc.edu/seminarioTAN/semana_12/flores-dev.zip](http://lpg.uoc.edu/seminarioTAN/semana_12/flores-dev.zip)  
+
+A continuación podemos ver la evaluación para el español-aranés y español-occitano:
+
+**Español-Aranés**
+
+```
+╒══════════════════════════════════════════╤═════════════════════╤══════════════════════╤════════════════════╕
+│                                   System │  BLEU (μ ± 95% CI)  │  chrF2 (μ ± 95% CI)  │  TER (μ ± 95% CI)  │
+╞══════════════════════════════════════════╪═════════════════════╪══════════════════════╪════════════════════╡
+│ Baseline: dev.spa_Latn.Apertium.oci_aran │  38.0 (38.0 ± 1.7)  │  60.0 (60.0 ± 1.6)   │ 56.3 (56.3 ± 2.4)  │
+├──────────────────────────────────────────┼─────────────────────┼──────────────────────┼────────────────────┤
+│             dev.spa_Latn.Marian.oci_aran │  31.2 (31.1 ± 1.5)  │  55.9 (55.9 ± 1.5)   │ 61.9 (61.9 ± 2.3)  │
+│                                          │    (p = 0.0010)*    │    (p = 0.0010)*     │   (p = 0.0010)*    │
+╘══════════════════════════════════════════╧═════════════════════╧══════════════════════╧════════════════════╛
+```
+
+**Español-Occitano** 
+```
+╒═════════════════════════════════════╤═════════════════════╤══════════════════════╤════════════════════╕
+│                              System │  BLEU (μ ± 95% CI)  │  chrF2 (μ ± 95% CI)  │  TER (μ ± 95% CI)  │
+╞═════════════════════════════════════╪═════════════════════╪══════════════════════╪════════════════════╡
+│ Baseline: dev.spa_Latn.Apertium.oci │  13.0 (13.0 ± 0.6)  │  45.6 (45.6 ± 0.6)   │ 77.9 (77.9 ± 1.0)  │
+├─────────────────────────────────────┼─────────────────────┼──────────────────────┼────────────────────┤
+│             dev.spa_Latn.Marian.oci │  13.8 (13.8 ± 0.7)  │  45.7 (45.6 ± 0.6)   │ 75.6 (75.6 ± 0.9)  │
+│                                     │    (p = 0.0010)*    │     (p = 0.2517)     │   (p = 0.0010)*    │
+╘═════════════════════════════════════╧═════════════════════╧══════════════════════╧════════════════════╛
+```
+
+Como podemos ver, para el español-aranés los resultados de Apertium son mejores. Recordemos que para este par de lenguas no teníamos ningún segmento paralelo, y que hemos utilizado backtranlation. En cambio, para el español-occitano, los resultados de nuestro sistema multilingüe son mejores que Apertium, especialmente para BLEU y TER:
+
+
 
