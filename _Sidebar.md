@@ -22,5 +22,7 @@
 
 [Semana 11. Entrenamiento avanzado de motores TAN](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-11-(24-junio-a-30-junio).-Entrenamiento-avanzado-de-motores-TAN)
 
+[Semana 12. Entrenamiento de sistemas TAN multilingües](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-12.-Entrenamiento-de-sistemas-TAN-multiling%C3%BCes)
+
 [Anexo 1. Python, entornos virtuales e instalación de prerequisitos](https://github.com/mtuoc/seminario_online_TAN/wiki/Anexo-1.-Python,-entornos-virtuales-e-instalaci%C3%B3n-de-prerequisitos)
 
