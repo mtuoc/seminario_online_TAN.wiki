@@ -50,7 +50,7 @@ data-weighting-type: sentence
 
 Ahora ya se puede poner en marcha el entrenamiento y una vez acabado montar el servidor MTUOC.
 
-Puedes descargar el motor ya montado en un MTUOC-server desde el siguiente enlace: [MTUOC-medicina2-weights-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-medicina2-weights-eng-spa.zip]
+Puedes descargar el motor ya montado en un MTUOC-server desde el siguiente enlace: [MTUOC-medicina2-weights-eng-spa.zip](http://lpg.uoc.edu/seminarioTAN/semana_11/MTUOC-medicina2-weights-eng-spa.zip)
 
 Ahora para evaluarlo y poder compararlo con el sistema entrenado en la semana 8, vamos a utilizar un conjunto de evaluación creados con los textos de los manuales Merck ([https://www.msdmanuals.com/](https://www.msdmanuals.com/)), ya que de esta manera nos aseguraremos que no hayan segmentos en el conjunto de evaluación que esté en el de entrenamiento de alguno de los sistemas. Al haber procesado los corpus por separado para entrenar estos sistemas, es posible que los conjuntos de evaluación sean diferentes. Podéis descargar estos conjuntos de:
 
